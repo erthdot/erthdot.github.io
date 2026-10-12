@@ -2872,7 +2872,9 @@ renderQuoteItems();
            getDocs, getDoc, setDoc,
            deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
   import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+           GoogleAuthProvider, signInWithPopup,
+           sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
   const app = initializeApp({
     apiKey:            "AIzaSyCyuxzP6OcMNi7MW9cua9ZspvJzAcW-Pjc",
@@ -2891,44 +2893,111 @@ renderQuoteItems();
   // Firestore rules only allow the studio's admin account(s) to write, so sign in once per device.
   function authMsg(e){
     const c=(e&&e.code)||'';
-    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-email') return 'Wrong email or password.';
-    if(c==='auth/operation-not-allowed') return 'Email/Password sign-in is not enabled yet — Firebase console → Authentication → Sign-in method → Email/Password → Enable.';
+    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found') return 'Wrong email or password.';
+    if(c==='auth/invalid-email'||c==='auth/missing-email') return 'Enter a valid email address.';
+    if(c==='auth/operation-not-allowed') return 'That sign-in method is not enabled — Firebase console → Authentication → Sign-in method.';
+    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request') return 'Google sign-in was cancelled.';
+    if(c==='auth/popup-blocked') return 'Your browser blocked the Google pop-up — allow pop-ups for this page and try again.';
+    if(c==='auth/unauthorized-domain') return 'This domain is not authorised — Firebase console → Authentication → Settings → Authorized domains → add "'+location.hostname+'".';
+    if(c==='auth/expired-action-code'||c==='auth/invalid-action-code') return 'That sign-in link has expired or was already used. Request a new one.';
     if(c==='auth/too-many-requests') return 'Too many attempts — wait a minute and try again.';
     if(c==='auth/network-request-failed') return 'No connection — check your internet.';
     return (e&&(e.code||e.message))||'Sign-in failed.';
   }
-  function gate(auth, signInWithEmailAndPassword){
+
+  const EMAIL_KEY='erthdotEmailForSignIn';
+  const fb = { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
+               sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink };
+
+  function gate(auth){
     let el=document.getElementById('fbAuthGate'); if(el) return el;
+    const inp='width:100%;margin-bottom:10px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;';
+    const btnBase='width:100%;padding:13px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px;';
     el=document.createElement('div'); el.id='fbAuthGate';
-    el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;padding:20px;font-family:Montserrat,DM Sans,system-ui,sans-serif;';
+    el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;font-family:Montserrat,DM Sans,system-ui,sans-serif;';
     el.innerHTML='<div style="width:100%;max-width:380px;background:#161616;border:1px solid #2a2a2a;border-radius:10px;padding:30px 26px;color:#e4e4e4;">'
       +'<div style="font-size:11px;letter-spacing:3px;color:#22a060;margin-bottom:10px;">ERTHDOT · LIVE DATABASE</div>'
       +'<div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;">Sign in to save changes</div>'
-      +'<div style="font-size:12px;color:#9a9a9a;line-height:1.6;margin-bottom:18px;">Use the admin account created in Firebase → Authentication. You only need to do this once per device.</div>'
-      +'<input id="fbAuthEmail" type="email" autocomplete="username" placeholder="Admin email" style="width:100%;margin-bottom:10px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;">'
-      +'<input id="fbAuthPass" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;margin-bottom:12px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;">'
-      +'<button id="fbAuthBtn" style="width:100%;padding:13px;background:#1a7a4a;color:#fff;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;">Sign in</button>'
-      +'<div id="fbAuthErr" style="color:#e03c3c;font-size:12px;margin-top:12px;min-height:16px;line-height:1.5;"></div></div>';
+      +'<div style="font-size:12px;color:#9a9a9a;line-height:1.6;margin-bottom:18px;">Sign in with Google, get an email link, or use your admin email and password. You only need to do this once per device.</div>'
+      +'<button id="fbGoogleBtn" type="button" style="'+btnBase+'background:#fff;color:#1f1f1f;border:0;">Continue with Google</button>'
+      +'<div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px;color:#666;font-size:11px;letter-spacing:2px;"><div style="flex:1;height:1px;background:#2a2a2a;"></div>OR<div style="flex:1;height:1px;background:#2a2a2a;"></div></div>'
+      +'<input id="fbAuthEmail" type="email" autocomplete="username" placeholder="Admin email" style="'+inp+'">'
+      +'<input id="fbAuthPass" type="password" autocomplete="current-password" placeholder="Password (not needed for email link)" style="'+inp+'margin-bottom:12px;">'
+      +'<button id="fbAuthBtn" type="button" style="'+btnBase+'background:#1a7a4a;color:#fff;border:0;">Sign in</button>'
+      +'<button id="fbLinkBtn" type="button" style="'+btnBase+'background:transparent;color:#22a060;border:1px solid #1a7a4a;">Email me a sign-in link</button>'
+      +'<div id="fbAuthErr" style="color:#e03c3c;font-size:12px;margin-top:4px;min-height:16px;line-height:1.5;"></div></div>';
     document.body.appendChild(el);
-    const go=async()=>{
-      const err=el.querySelector('#fbAuthErr'), btn=el.querySelector('#fbAuthBtn');
-      err.textContent=''; btn.disabled=true; btn.textContent='Signing in…';
-      try{ await signInWithEmailAndPassword(auth, el.querySelector('#fbAuthEmail').value.trim(), el.querySelector('#fbAuthPass').value); }
-      catch(e){ err.textContent=authMsg(e); }
-      btn.disabled=false; btn.textContent='Sign in';
+
+    const msg=el.querySelector('#fbAuthErr');
+    const say=(t,ok)=>{ msg.style.color=ok?'#22a060':'#e03c3c'; msg.textContent=t; };
+    const busy=(btn,on,label)=>{ btn.disabled=on; btn.textContent=on?label:btn.dataset.label; };
+    ['fbGoogleBtn','fbAuthBtn','fbLinkBtn'].forEach(id=>{ const b=el.querySelector('#'+id); b.dataset.label=b.textContent; });
+
+    // Email + password
+    const goPass=async()=>{
+      const b=el.querySelector('#fbAuthBtn'); say('');
+      const email=el.querySelector('#fbAuthEmail').value.trim(), pass=el.querySelector('#fbAuthPass').value;
+      if(!email||!pass){ say('Enter your email and password, or use Google / the email link.'); return; }
+      busy(b,true,'Signing in…');
+      try{ await fb.signInWithEmailAndPassword(auth,email,pass); }
+      catch(e){ say(authMsg(e)); }
+      busy(b,false);
     };
-    el.querySelector('#fbAuthBtn').addEventListener('click',go);
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+
+    // Google
+    const goGoogle=async()=>{
+      const b=el.querySelector('#fbGoogleBtn'); say('');
+      busy(b,true,'Opening Google…');
+      try{ await fb.signInWithPopup(auth,new fb.GoogleAuthProvider()); }
+      catch(e){ say(authMsg(e)); }
+      busy(b,false);
+    };
+
+    // Email link
+    const goLink=async()=>{
+      const b=el.querySelector('#fbLinkBtn'); say('');
+      const email=el.querySelector('#fbAuthEmail').value.trim();
+      if(!email){ say('Enter your email in the field above first.'); return; }
+      busy(b,true,'Sending…');
+      try{
+        await fb.sendSignInLinkToEmail(auth,email,{ url: location.origin+location.pathname, handleCodeInApp:true });
+        try{ localStorage.setItem(EMAIL_KEY,email); }catch(_){}
+        say('Link sent to '+email+'. Open it in this same browser (check spam if you don\'t see it).',true);
+      }catch(e){ say(authMsg(e)); }
+      busy(b,false);
+    };
+
+    el.querySelector('#fbAuthBtn').addEventListener('click',goPass);
+    el.querySelector('#fbGoogleBtn').addEventListener('click',goGoogle);
+    el.querySelector('#fbLinkBtn').addEventListener('click',goLink);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter') goPass(); });
+    el._say=say;
     return el;
   }
 
   const auth = getAuth(app);
   window.__auth = { auth, signOut: () => signOut(auth) };
-  const _gate = gate(auth, signInWithEmailAndPassword);
+  const _gate = gate(auth);
+
+  // Finish sign-in when the user returns from an emailed link
+  async function finishEmailLink(){
+    if(!fb.isSignInWithEmailLink(auth,location.href)) return;
+    let email=null; try{ email=localStorage.getItem(EMAIL_KEY); }catch(_){}
+    if(!email) email=window.prompt('Confirm your email to finish signing in:');
+    if(!email) return;
+    _gate.style.display='flex';
+    try{
+      await fb.signInWithEmailLink(auth,email.trim(),location.href);
+      try{ localStorage.removeItem(EMAIL_KEY); }catch(_){}
+      history.replaceState(null,'',location.origin+location.pathname);
+    }catch(e){ _gate._say(authMsg(e)); }
+  }
+
   onAuthStateChanged(auth, u => {
     if (u) { _gate.style.display = 'none'; console.log('✅ Firestore ready (signed in)'); window.dispatchEvent(new Event('firestoreReady')); }
     else   { _gate.style.display = 'flex'; }
   });
+  finishEmailLink();
 </script>
 </body>
 </html>
