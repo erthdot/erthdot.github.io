@@ -1058,8 +1058,8 @@ function updateFolderUI(){
 // ═══════════════════════════════════════════
 // SOURCE LOADER — reads actual HTML files from repo folder
 // ═══════════════════════════════════════════
-async function loadSources(){
-  if(!folderHandle) return toast('Set your repo folder first.',true);
+async function loadSources(silent){
+  if(!folderHandle){ if(!silent) toast('Set your repo folder first.',true); return 0; }
   const files=[
     {name:'index.html',key:'src_index'},
     {name:'creator-login.html',key:'src_login'},
@@ -1078,8 +1078,11 @@ async function loadSources(){
     } catch(e){ /* file not found — skip */ }
   }
   checkSrcStatus();
-  toast('Loaded '+loaded+'/'+files.length+' source files.'+(loaded===files.length?' CMS is ready to publish. ✓':''));
-  logAct('Source files loaded: '+loaded+'/'+files.length);
+  if(!silent){
+    toast('Loaded '+loaded+'/'+files.length+' source files.'+(loaded===files.length?' CMS is ready to publish. ✓':''));
+    logAct('Source files loaded: '+loaded+'/'+files.length);
+  }
+  return loaded;
 }
 
 function checkSrcStatus(){
@@ -1107,6 +1110,10 @@ async function doPublish(){
   btn.disabled=true; btn.style.opacity='.5';
   document.getElementById('pub-status').textContent='Publishing...';
   prog(5);
+
+  // Always start from the files currently in the repo folder, so Publish never
+  // writes back an old saved copy over a newer index.html / services.html.
+  try{ await loadSources(true); }catch(e){ console.warn('Could not refresh sources:',e); }
 
   const files=[
     {id:'pf-index', name:'index.html', key:'src_index', builder:buildIndex},
@@ -1660,6 +1667,20 @@ function extractRefs(html){
   return out;
 }
 
+// Is this file on the live site? Images are checked by loading them (works cross-origin);
+// fonts/other files need the live site to allow cross-origin reads, otherwise → null (can't tell).
+const LIVE_BASE='https://erthdot.com/';
+async function liveCheck(path){
+  const url=LIVE_BASE+mediaUrl(path)+'?scan='+Date.now();
+  if(/\.(avif|webp|png|jpe?g|gif|svg|ico)$/i.test(path)){
+    return new Promise(res=>{ const im=new Image(); im.onload=()=>res(true); im.onerror=()=>res(false); im.src=url; });
+  }
+  try{
+    const r=await fetch(url,{method:'GET',cache:'no-store'});
+    return r.ok;
+  }catch(e){ return null; }
+}
+
 async function scanMissing(){
   const box=document.getElementById('scan-out');
   if(!folderHandle){ box.innerHTML='<div class="hint">Set your repo folder first (top bar → Set Repo Folder), then scan.</div>'; return toast('Set your repo folder first.',true); }
@@ -1676,10 +1697,22 @@ async function scanMissing(){
   const all=[]; await walkRepo(folderHandle,'',0,all);
   const stemOf=p=>pathParts(p).pop().split('.')[0].toLowerCase();
   const missing=[], found=[];
-  for(const [p,w] of refs){ const f=await resolveFile(p); (f?found:missing).push({path:p,where:[...w]}); }
+  const liveOnly=[], unverified=[];
+  for(const [p,w] of refs){
+    const f=await resolveFile(p);
+    if(f){ found.push({path:p,where:[...w]}); continue; }
+    // not in the local repo folder — before calling it missing, see if the live site has it
+    const live=await liveCheck(p);
+    if(live===true) liveOnly.push({path:p,where:[...w]});
+    else if(live===null) unverified.push({path:p,where:[...w]});
+    else missing.push({path:p,where:[...w]});
+  }
   missing.forEach(mi=>{ const st=stemOf(mi.path); mi.cands=all.filter(a=>stemOf(a)===st&&a!==mi.path); });
   _scanRows=missing;
-  const head='<div class="hint" style="margin-bottom:12px;font-style:normal;"><strong style="color:'+(missing.length?'var(--red)':'var(--green-light)')+'">'+missing.length+' missing</strong> · '+found.length+' found · '+refs.size+' referenced files checked</div>';
+  const note=(arr,title,col,txt)=>arr.length?'<div class="hint" style="margin:14px 0 6px;font-style:normal;"><strong style="color:'+col+'">'+arr.length+' '+title+'</strong> — '+txt+'</div>'+arr.map(r=>'<div class="srow okrow"><div style="min-width:0;flex:1;"><div class="spath">'+x(r.path)+'</div><div class="suse">Used in: '+x(r.where.join(', '))+'</div></div></div>').join(''):'';
+  const head='<div class="hint" style="margin-bottom:12px;font-style:normal;"><strong style="color:'+(missing.length?'var(--red)':'var(--green-light)')+'">'+missing.length+' missing</strong> · '+found.length+' in repo folder · '+liveOnly.length+' on live site only · '+unverified.length+' could not be verified · '+refs.size+' referenced files checked</div>';
+  const tail=note(liveOnly,'on the live site only','var(--gold)','these load fine on erthdot.com but are not in the repo folder you selected (fonts are often like this). Nothing is broken for visitors.')
+           +note(unverified,'could not be verified','var(--gold)','not in the repo folder, and the live site would not let this page check them. Open the file URL on erthdot.com in a browser to confirm.');
   box.innerHTML=head+(missing.length?missing.map((mi,i)=>`
     <div class="srow">
       <div style="min-width:0;flex:1;"><div class="spath">${x(mi.path)}</div><div class="suse">Used in: ${x(mi.where.join(', '))}</div></div>
@@ -1687,7 +1720,7 @@ async function scanMissing(){
         ${mi.cands.map((c,j)=>`<button class="mbtn pri" onclick="scanCopy(${i},${j})" title="Copy ${x(c)} to ${x(mi.path)}">Use ${x(c)}</button>`).join('')}
         <button class="mbtn" onclick="scanChoose(${i})">Choose file…</button>
       </div>
-    </div>`).join(''):'<div class="srow okrow"><div class="spath">Nothing missing — every referenced file exists in the repo folder.</div></div>');
+    </div>`).join(''):'<div class="srow okrow"><div class="spath">Nothing missing — every referenced file exists in the repo folder or on the live site.</div></div>')+tail;
   logAct('Media scan: '+missing.length+' missing');
 }
 async function scanCopy(i,j){
