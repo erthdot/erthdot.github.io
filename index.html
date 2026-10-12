@@ -1288,7 +1288,20 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   const tags = ['Brand Identity','Logo Design','Company Profile','Social Media',
                 'Brand Identity','Stationery','Logo Design','Brand Kit',
                 'Brand Identity','Logo Design','Company Profile','Social Media'];
-  const exts = ['avif','webp','jpg','jpeg','png'];
+  let folders = ['projects','project'];
+  const exts = ['avif','webp','jpg','jpeg','png','gif','JPG','JPEG','PNG','WEBP','AVIF','GIF'];
+
+  // Checks every folder/extension combination for one image number in parallel
+  // and returns the first that loads (in priority order), or null.
+  async function findImage(index) {
+    const cands = [];
+    for (const f of folders) for (const e of exts) cands.push(`${f}/er-${index}.${e}`);
+    const results = await Promise.all(cands.map(probeImage));
+    const i = results.indexOf(true);
+    if (i < 0) return null;
+    folders = [cands[i].split('/')[0]]; // lock onto the folder that works
+    return cands[i];
+  }
 
   async function probeImage(src) {
     return new Promise(resolve => {
@@ -1300,13 +1313,12 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   }
 
   async function buildGallery() {
-    let index = 1, misses = 0, loaded = 0;
-    while (misses < 6 && index <= 60) {
+    let index = 0, misses = 0, loaded = 0;
+    while (misses < 10 && index <= 100) {
       let found = false;
-      for (const ext of exts) {
-        const src = `projects/er-${index}.${ext}`;
-        const ok  = await probeImage(src);
-        if (ok) {
+      {
+        const src = await findImage(index);
+        if (src) {
           const tag = tags[(loaded) % tags.length];
           const num = String(loaded + 1).padStart(2, '0');
           const el  = document.createElement('div');
@@ -1328,7 +1340,6 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
           loaded++;
           misses = 0;
           found = true;
-          break;
         }
       }
       if (!found) misses++;
