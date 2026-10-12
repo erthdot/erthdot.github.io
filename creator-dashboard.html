@@ -1232,20 +1232,18 @@ const DEFAULT_PROJECTS = [
   ]},
 ];
 
-// Load projects from shared localStorage (synced with CMS), fallback to defaults
+// Local cache only. The live Firestore `previews` collection is the source of truth
+// (see hydrateProjectsFromLive) so the CMS, this dashboard and the phone app all agree.
+const DEMO_IDS = ['ERT-2604-007','ERT-2604-008','ERT-2604-009']; // old hardcoded demo seeds — never pushed live
 function loadProjects() {
   try {
     const raw = localStorage.getItem(PROJ_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      // Allow empty arrays — user may have deleted all projects intentionally
-      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed)) return parsed.filter(p => !DEMO_IDS.includes(p.id));
     }
   } catch(e) {}
-  // First ever load — seed defaults into localStorage so they can be permanently deleted
-  const seed = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
-  localStorage.setItem(PROJ_KEY, JSON.stringify(seed));
-  return seed;
+  return [];
 }
 
 function saveProjects(arr) {
@@ -1574,8 +1572,8 @@ async function pushProjectUpdate() {
   persistProjects(); // sync to shared localStorage
   renderOverviewTable();
   renderAllProjectsTable();
-  await syncProjectToPreview(activeEditorProject); // push live so the client's link reflects this instantly
-  showToast('📲', `Project saved and client notified! Updated to ${pct}%.`);
+  const _ok = await syncProjectToPreview(activeEditorProject); // push live so the client's link reflects this instantly
+  if (_ok) showToast('📲', `Project saved live! Updated to ${pct}%.`);
 }
 
 function markProjectComplete() {
@@ -1893,7 +1891,7 @@ function _db() { return window.__firestoreDb; }
 // and would undo a manual "Unpublish". That was the source of the preview
 // panel feeling glitchy — two flows fighting over the same document.
 async function syncProjectToPreview(p) {
-  if (!_db()) { showToast('⚠', 'Firebase not ready — link will work once it reconnects.'); return; }
+  if (!_db()) { showToast('⚠', 'Live database not ready yet — try again in a moment.'); return false; }
   try {
     const { doc, setDoc, getDoc } = window.__firestoreAPI;
     const ref = doc(_db(), 'previews', p.id);
@@ -1921,7 +1919,8 @@ async function syncProjectToPreview(p) {
       stages:       p.stages || existing.stages || []
     };
     await setDoc(ref, data, { merge: true });
-  } catch (e) { console.error('syncProjectToPreview', e); showToast('⚠', 'Could not push to client link — check connection.'); }
+    return true;
+  } catch (e) { console.error('syncProjectToPreview', e); showToast('⚠', 'NOT saved live: ' + fsErr(e)); return false; }
 }
 
 async function deleteProjectPreview(id) {
@@ -1929,7 +1928,7 @@ async function deleteProjectPreview(id) {
   try {
     const { doc, deleteDoc } = window.__firestoreAPI;
     await deleteDoc(doc(_db(), 'previews', id));
-  } catch (e) { console.error('deleteProjectPreview', e); }
+  } catch (e) { console.error('deleteProjectPreview', e); showToast('⚠', 'Not deleted from live site: ' + fsErr(e)); }
 }
 
 // ── Rename a project's ID / client link ──
@@ -1973,12 +1972,22 @@ async function loadPreviews() {
 }
 
 async function savePreview(preview) {
-  if (!_db()) { showToast('⚠','Firebase not ready'); return; }
+  if (!_db()) { showToast('⚠','Live database not ready'); return false; }
   try {
     const { doc, setDoc } = window.__firestoreAPI;
     const { id, ...data } = preview;
     await setDoc(doc(_db(), 'previews', id), data, { merge: true });
-  } catch(e) { console.error('savePreview', e); showToast('⚠','Save failed — check connection'); }
+    // keep the matching project in step so the next project save doesn't undo this edit
+    const lp = projects.find(p => p.id === id && data.linkedProjectId === id);
+    if (lp) {
+      if (data.progress !== undefined) lp.pct = data.progress;
+      if (data.status) lp.status = data.status;
+      if (data.stages) lp.stages = JSON.parse(JSON.stringify(data.stages));
+      if (data.note !== undefined) lp.note = data.note;
+      persistProjects(); renderOverviewTable();
+    }
+    return true;
+  } catch(e) { console.error('savePreview', e); showToast('⚠','NOT saved live: ' + fsErr(e)); return false; }
 }
 
 async function deletePreviewDoc(id) {
@@ -2398,23 +2407,10 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 });
 
 // ─── CMS SYNC CHECK ──────────────────────────────────────
-function checkCmsSync() {
-  // Re-load projects from shared localStorage (CMS may have updated it)
-  const refreshed = loadProjects();
-  if (JSON.stringify(refreshed) !== JSON.stringify(projects)) {
-    if (confirm('The CMS has updated project data. Pull the latest changes into your dashboard?')) {
-      projects = refreshed;
-      renderOverviewTable();
-      renderAllProjectsTable();
-      renderLinksTable();
-      showToast('✓', 'Projects updated from CMS');
-    }
-  } else {
-    // Count in each source
-    const cmsRaw = localStorage.getItem(PROJ_KEY);
-    const count = cmsRaw ? JSON.parse(cmsRaw).length : 0;
-    showToast('⟳', 'In sync — ' + count + ' project(s). Last checked now.');
-  }
+async function checkCmsSync() {
+  showToast('⟳', 'Reloading projects from the live database…');
+  const ok = await hydrateProjectsFromLive(true);
+  if (ok) showToast('✓', 'Up to date — ' + projects.length + ' project(s) (same data the CMS and client links use).');
 }
 
 // ─── REPO FOLDER WRITING (offline) / GITHUB API (online) ────
@@ -2496,6 +2492,65 @@ async function writeProjectsToGitHub() {
 function persistProjects() {
   saveProjects(projects);
 }
+
+// ═══════════════════════════════════════════════════════════
+// LIVE PROJECT SYNC — Firestore `previews` is the single source of truth.
+// The CMS, this dashboard and the phone app all read/write the same docs, so
+// an edit anywhere shows up everywhere (and on the client's link + homepage).
+// ═══════════════════════════════════════════════════════════
+function fsErr(e) {
+  const c = (e && e.code) || '';
+  if (c === 'permission-denied') return 'not allowed by Firestore rules — sign in with the admin account, and make sure its UID is in the rules.';
+  if (c === 'unavailable' || /network|offline/i.test((e && e.message) || '')) return 'no connection to the live database.';
+  return (e && (e.code || e.message)) || 'unknown error';
+}
+function previewToProject(id, x) {
+  return { id, client: x.clientName || '', pkg: x.package || x.projectTitle || '', pct: x.progress || 0,
+    status: x.status || 'active', started: x.started || '', createdAt: x.createdAt || 0,
+    amountTotal: x.amountTotal || 0, amountPaid: x.amountPaid || 0, note: x.note || '',
+    stages: x.stages || [] };
+}
+let _hydrating = false;
+async function hydrateProjectsFromLive(manual) {
+  if (!_db() || _hydrating) return false;
+  _hydrating = true;
+  try {
+    const { getDocs, collection } = window.__firestoreAPI;
+    const snap = await getDocs(collection(_db(), 'previews'));
+    const live = [];
+    snap.forEach(dc => { const x = dc.data(); if (x.linkedProjectId && x.linkedProjectId === dc.id) live.push(previewToProject(dc.id, x)); });
+
+    // One-time upgrade: projects that only ever existed in this browser get pushed up
+    // (the old hardcoded demo seeds are skipped).
+    if (!localStorage.getItem('erthdot_proj_migrated_v2')) {
+      const liveIds = new Set(live.map(p => p.id));
+      let allOk = true;
+      for (const p of projects) {
+        if (liveIds.has(p.id) || DEMO_IDS.includes(p.id)) continue;
+        if (await syncProjectToPreview(p)) live.push(p); else allOk = false;
+      }
+      if (allOk) localStorage.setItem('erthdot_proj_migrated_v2', '1');
+    }
+
+    live.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    const changed = JSON.stringify(live) !== JSON.stringify(projects);
+    projects = live; saveProjects(projects);
+    if (changed || manual) {
+      renderOverviewTable(); renderAllProjectsTable(); renderLinksTable();
+      const b = document.getElementById('badge-active'); if (b) b.textContent = projects.filter(p => p.status !== 'complete').length;
+    }
+    return true;
+  } catch (e) {
+    console.error('hydrateProjectsFromLive', e);
+    showToast('⚠', 'Could not load live projects: ' + fsErr(e));
+    return false;
+  } finally { _hydrating = false; }
+}
+window.addEventListener('firestoreReady', () => hydrateProjectsFromLive());
+if (window.__firestoreDb) hydrateProjectsFromLive();
+// stay fresh: when the tab/app comes back into view, and every minute — but never while a project is open for editing
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !activeEditorProject) hydrateProjectsFromLive(); });
+setInterval(() => { if (!document.hidden && !activeEditorProject) hydrateProjectsFromLive(); }, 60000);
 
 // ═══════════════════════════════════════════════════════════
 // QUOTATION GENERATOR
@@ -2817,6 +2872,7 @@ renderQuoteItems();
            getDocs, getDoc, setDoc,
            deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
   import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
+  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
   const app = initializeApp({
     apiKey:            "AIzaSyCyuxzP6OcMNi7MW9cua9ZspvJzAcW-Pjc",
@@ -2830,7 +2886,49 @@ renderQuoteItems();
   window.__firestoreDb  = getFirestore(app);
   window.__firestoreAPI = { collection, doc, getDocs, getDoc, setDoc, deleteDoc, query, orderBy };
   window.__storageAPI   = { storage: getStorage(app), ref, uploadBytes, getDownloadURL };
-  console.log('✅ Firestore ready');
+
+  // ── Admin sign-in gate (Firebase Auth) ──
+  // Firestore rules only allow the studio's admin account(s) to write, so sign in once per device.
+  function authMsg(e){
+    const c=(e&&e.code)||'';
+    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-email') return 'Wrong email or password.';
+    if(c==='auth/operation-not-allowed') return 'Email/Password sign-in is not enabled yet — Firebase console → Authentication → Sign-in method → Email/Password → Enable.';
+    if(c==='auth/too-many-requests') return 'Too many attempts — wait a minute and try again.';
+    if(c==='auth/network-request-failed') return 'No connection — check your internet.';
+    return (e&&(e.code||e.message))||'Sign-in failed.';
+  }
+  function gate(auth, signInWithEmailAndPassword){
+    let el=document.getElementById('fbAuthGate'); if(el) return el;
+    el=document.createElement('div'); el.id='fbAuthGate';
+    el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;padding:20px;font-family:Montserrat,DM Sans,system-ui,sans-serif;';
+    el.innerHTML='<div style="width:100%;max-width:380px;background:#161616;border:1px solid #2a2a2a;border-radius:10px;padding:30px 26px;color:#e4e4e4;">'
+      +'<div style="font-size:11px;letter-spacing:3px;color:#22a060;margin-bottom:10px;">ERTHDOT · LIVE DATABASE</div>'
+      +'<div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;">Sign in to save changes</div>'
+      +'<div style="font-size:12px;color:#9a9a9a;line-height:1.6;margin-bottom:18px;">Use the admin account created in Firebase → Authentication. You only need to do this once per device.</div>'
+      +'<input id="fbAuthEmail" type="email" autocomplete="username" placeholder="Admin email" style="width:100%;margin-bottom:10px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;">'
+      +'<input id="fbAuthPass" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;margin-bottom:12px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;">'
+      +'<button id="fbAuthBtn" style="width:100%;padding:13px;background:#1a7a4a;color:#fff;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;">Sign in</button>'
+      +'<div id="fbAuthErr" style="color:#e03c3c;font-size:12px;margin-top:12px;min-height:16px;line-height:1.5;"></div></div>';
+    document.body.appendChild(el);
+    const go=async()=>{
+      const err=el.querySelector('#fbAuthErr'), btn=el.querySelector('#fbAuthBtn');
+      err.textContent=''; btn.disabled=true; btn.textContent='Signing in…';
+      try{ await signInWithEmailAndPassword(auth, el.querySelector('#fbAuthEmail').value.trim(), el.querySelector('#fbAuthPass').value); }
+      catch(e){ err.textContent=authMsg(e); }
+      btn.disabled=false; btn.textContent='Sign in';
+    };
+    el.querySelector('#fbAuthBtn').addEventListener('click',go);
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
+    return el;
+  }
+
+  const auth = getAuth(app);
+  window.__auth = { auth, signOut: () => signOut(auth) };
+  const _gate = gate(auth, signInWithEmailAndPassword);
+  onAuthStateChanged(auth, u => {
+    if (u) { _gate.style.display = 'none'; console.log('✅ Firestore ready (signed in)'); window.dispatchEvent(new Event('firestoreReady')); }
+    else   { _gate.style.display = 'flex'; }
+  });
 </script>
 </body>
 </html>

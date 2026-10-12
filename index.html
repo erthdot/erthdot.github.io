@@ -932,7 +932,7 @@ function toggleTheme(){
 <style>
 /* ── GALLERY — "Earth" section: sky/ocean photo, independent of dark/light theme toggle ── */
 #gallery{
-  background-image:url('gallery-atmosphere.jpg');
+  background-image:url('projects/gallery-atmosphere.jp.jpg')/*cms:atmosphere*/;
   background-size:cover;
   background-position:top center;
   background-repeat:no-repeat;
@@ -1613,7 +1613,7 @@ function toggleTheme(){
           <span class="svc-hub-cta">Browse Packages &rarr;</span>
         </div>
         <div class="svc-hub-visual">
-          <img src="src/logo-design.avif" alt="Logo design concept — geometric mark on a construction grid" loading="lazy">
+          <img data-media="svc-logo" src="projects/logo-design.avif" alt="Logo design concept — geometric mark on a construction grid" loading="lazy">
         </div>
       </a>
 
@@ -1626,7 +1626,7 @@ function toggleTheme(){
           <span class="svc-hub-cta">Browse Packages &rarr;</span>
         </div>
         <div class="svc-hub-visual">
-          <img src="src/brand-kits.avif" alt="Brand kit flat-lay — business card, letterhead and guideline booklet" loading="lazy">
+          <img data-media="svc-brandkit" src="projects/brand-kits.avif" alt="Brand kit flat-lay — business card, letterhead and guideline booklet" loading="lazy">
         </div>
       </a>
 
@@ -1639,7 +1639,7 @@ function toggleTheme(){
           <span class="svc-hub-cta">Browse Packages &rarr;</span>
         </div>
         <div class="svc-hub-visual">
-          <img src="src/social-media.avif" alt="Social media feed mockup on a phone with scheduled posts" loading="lazy">
+          <img data-media="svc-social" src="projects/social-media.avif" alt="Social media feed mockup on a phone with scheduled posts" loading="lazy">
         </div>
       </a>
 
@@ -1652,7 +1652,7 @@ function toggleTheme(){
           <span class="svc-hub-cta">Browse Packages &rarr;</span>
         </div>
         <div class="svc-hub-visual">
-          <img src="src/web-building.avif" alt="Website preview mockup shown in a browser window" loading="lazy">
+          <img data-media="svc-web" src="projects/web-building.avif" alt="Website preview mockup shown in a browser window" loading="lazy">
         </div>
       </a>
     </div>
@@ -2649,12 +2649,14 @@ function mapPreviewToSlide(p) {
 async function loadLiveProjects() {
   if (!window.__firestoreDb || !window.__firestoreAPI) return [];
   try {
-    const { getDocs, collection, query, orderBy } = window.__firestoreAPI;
-    const q = query(collection(window.__firestoreDb, 'previews'), orderBy('createdAt', 'desc'));
+    const { getDocs, collection, query, where } = window.__firestoreAPI;
+    // Only published projects are publicly readable (Firestore rules), so ask for exactly those.
+    const q = query(collection(window.__firestoreDb, 'previews'), where('published', '==', true));
     const snap = await getDocs(q);
     return snap.docs
       .map(d => ({ id: d.id, ...d.data() }))
       .filter(p => p.published)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
       .map(mapPreviewToSlide);
   } catch (e) {
     console.error('loadLiveProjects failed', e);
@@ -2932,7 +2934,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
      above reads real, live projects instead of demo data -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc, query, orderBy }
+  import { getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc, query, orderBy, where }
     from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
   const app = initializeApp({
@@ -2945,7 +2947,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
   });
 
   window.__firestoreDb  = getFirestore(app);
-  window.__firestoreAPI = { collection, doc, getDocs, getDoc, setDoc, addDoc, query, orderBy };
+  window.__firestoreAPI = { collection, doc, getDocs, getDoc, setDoc, addDoc, query, orderBy, where };
   window.dispatchEvent(new Event("firestoreReady"));
 </script>
 </body>
