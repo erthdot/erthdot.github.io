@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+<script>(function(){try{var t=localStorage.getItem('erthdot_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,7 +42,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="https://erthdot.com/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="https://erthdot.com/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://erthdot.com/apple-touch-icon.png">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/montserrat-latin-300-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:italic;font-weight:300;font-display:swap;src:url('/fonts/montserrat-latin-300-italic.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/montserrat-latin-400-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/montserrat-latin-500-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/montserrat-latin-600-normal.woff2') format('woff2');}
+@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');}
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <style>
 :root{
@@ -49,10 +58,73 @@
   --gold:#c8a84b;--black:#090909;--off-black:#0f0f0f;
   --dark-card:#161616;--border:#252525;--text:#e4e4e4;
   --text-muted:#777;--white:#fff;
+  --w02:rgba(255,255,255,.02);--w04:rgba(255,255,255,.04);--w05:rgba(255,255,255,.05);
+  --w06:rgba(255,255,255,.06);--w07:rgba(255,255,255,.07);--w08:rgba(255,255,255,.08);
+  --w12:rgba(255,255,255,.12);--w22:rgba(255,255,255,.22);--w55:rgba(255,255,255,.55);--w60:rgba(255,255,255,.6);
+  --pkg-bg:#ffffff;--pkg-text:#141410;
+  /* Package-category ID colors, from client brand palette */
+  --cat-logo:#EF761B;--cat-logo-soft:rgba(239,118,27,.22);
+  --cat-brandkit:#0B876E;--cat-brandkit-soft:rgba(11,135,110,.24);
+  --cat-social:#389FA4;--cat-social-soft:rgba(56,159,164,.24);
+  --cat-web:#D0EBF4;--cat-web-soft:rgba(208,235,244,.22);
+  --cat-pale:#D0EBF4;
 }
+.cat-logo{--accent:var(--cat-logo);--accent-soft:var(--cat-logo-soft);}
+.cat-brandkit{--accent:var(--cat-brandkit);--accent-soft:var(--cat-brandkit-soft);}
+.cat-social{--accent:var(--cat-social);--accent-soft:var(--cat-social-soft);}
+.cat-web{--accent:var(--cat-web);--accent-soft:var(--cat-web-soft);}
+/* Small color-coded category chip for at-a-glance identification */
+.cat-chip{display:inline-flex;align-items:center;gap:7px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent,var(--text-muted));margin-bottom:12px;}
+.cat-chip .cat-dot{width:9px;height:9px;border-radius:50%;background:var(--accent,var(--text-muted));box-shadow:0 0 0 3px var(--accent-soft,transparent);flex-shrink:0;}
+
+
+/* ═══ LIGHT THEME OVERRIDE ═══
+   Same variable names, flipped palette — everything using var(--...)
+   for color repaints automatically when html[data-theme="light"] is set. */
+html[data-theme="light"]{
+  --black:#f4f7f4;--off-black:#e9f1ec;
+  --dark-card:#ffffff;--border:#d6e1da;--text:#16211a;
+  --text-muted:#59695f;--white:#0f1712;
+  --w02:rgba(15,40,25,.035);--w04:rgba(15,40,25,.05);--w05:rgba(15,40,25,.06);
+  --w06:rgba(15,40,25,.07);--w07:rgba(15,40,25,.08);--w08:rgba(15,40,25,.09);
+  --w12:rgba(15,40,25,.13);--w22:rgba(15,40,25,.22);--w55:rgba(15,40,25,.55);--w60:rgba(15,40,25,.6);
+  --pkg-bg:#132a1e;--pkg-text:#ffffff;
+}
+html,body,
+body *{transition:background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease;}
+
+/* ═══ THEME TOGGLE BUTTON — fixed, always visible while scrolling ═══ */
+#themeToggle{
+  position:fixed;bottom:26px;left:26px;z-index:9998;
+  width:52px;height:52px;border-radius:50%;border:1px solid var(--border);
+  background:var(--dark-card);box-shadow:0 4px 18px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  overflow:hidden;
+}
+#themeToggle:hover{border-color:var(--green);transform:translateY(-2px);}
+#themeToggle svg{width:22px;height:22px;position:absolute;transition:transform .5s cubic-bezier(.68,-0.4,.27,1.4), opacity .35s ease;}
+#themeToggle .icon-sun{color:var(--gold);opacity:0;transform:rotate(-90deg) scale(.4);}
+#themeToggle .icon-moon{color:var(--green-light);opacity:1;transform:rotate(0) scale(1);}
+html[data-theme="light"] #themeToggle .icon-sun{opacity:1;transform:rotate(0) scale(1);}
+html[data-theme="light"] #themeToggle .icon-moon{opacity:0;transform:rotate(90deg) scale(.4);}
+@media (max-width:640px){#themeToggle{width:46px;height:46px;bottom:18px;left:18px;}#themeToggle svg{width:19px;height:19px;}}
+
+/* ═══ PACKAGE BADGE — solid fill, not just text color, so it reads
+   instantly against dark AND light theme alike ═══ */
+.pkg-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--pkg-bg);
+  color:var(--pkg-text);font-family:'Montserrat',sans-serif;font-weight:700;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:5px 12px 5px 10px;border-radius:20px;
+  border:1px solid var(--green-light);
+  box-shadow:0 2px 12px var(--w22);
+  white-space:nowrap;
+}
+.pkg-badge::before{content:'◆';font-size:8px;color:var(--green-light);}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;}
+body{font-family:'Montserrat',sans-serif;background:var(--black);color:var(--text);overflow-x:hidden;line-height:1.6;}
 ::-webkit-scrollbar{width:3px;}
 ::-webkit-scrollbar-track{background:var(--black);}
 ::-webkit-scrollbar-thumb{background:var(--green);border-radius:2px;}
@@ -68,7 +140,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);
 .reveal-right.visible{opacity:1;transform:translateX(0);}
 
 /* THREE.JS CANVAS */
-#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
+  animation:heroCanvasSpinIn .85s cubic-bezier(.22,1,.36,1) both;transform-origin:50% 50%;}
+@keyframes heroCanvasSpinIn{
+  0%{transform:scale(1.5) rotate(-32deg);filter:blur(18px);opacity:.4;}
+  70%{filter:blur(3px);}
+  100%{transform:scale(1) rotate(0deg);filter:blur(0px);opacity:1;}
+}
+@media (prefers-reduced-motion:reduce){
+  #heroCanvas{animation:none;}
+}
 
 /* NAV */
 nav{
@@ -106,21 +187,34 @@ nav.nav-hidden{opacity:0;top:-80px;pointer-events:none;}
 }
 .nav-links a:hover{color:var(--green-light);}
 .nav-links a:hover::after{width:100%;}
+.nav-links a.active{color:var(--green-light);}
+.nav-links a.active::after{width:100%;}
 .nav-right{display:flex;align-items:center;gap:10px;}
 .nav-cta{
-  background:var(--green);color:var(--white);padding:9px 22px;
+  background:var(--green);color:#fff;padding:9px 22px;
   border-radius:4px;font-size:13px;font-weight:500;cursor:pointer;
   border:none;letter-spacing:.5px;transition:all .25s;
-  font-family:'DM Sans',sans-serif;
+  font-family:'Montserrat',sans-serif;
 }
 .nav-cta:hover{background:var(--green-light);transform:translateY(-1px);}
 .nav-creator-btn{
   background:transparent;color:var(--text-muted);padding:9px 16px;
   border-radius:4px;font-size:12px;cursor:pointer;
   border:1px solid var(--border);letter-spacing:.5px;transition:all .25s;
-  font-family:'DM Sans',sans-serif;
+  font-family:'Montserrat',sans-serif;
 }
 .nav-creator-btn:hover{border-color:var(--green);color:var(--green-light);}
+.nav-tools-link{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(34,160,96,0.12);
+  border:1px solid rgba(34,160,96,0.45);
+  border-radius:20px;
+  padding:6px 14px !important;
+  color:var(--green-light) !important;
+}
+.nav-tools-link::after{display:none;}
+.nav-tools-link:hover{background:rgba(34,160,96,0.22);border-color:var(--green-light);}
+.nav-tools-link svg{width:13px;height:13px;stroke:var(--green-light);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
 .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
 .hamburger span{width:22px;height:1.5px;background:var(--text);border-radius:2px;transition:.3s;display:block;}
 .hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
@@ -158,10 +252,10 @@ nav.nav-hidden{opacity:0;top:-80px;pointer-events:none;}
 }
 .hero-inner{max-width:1100px;width:100%;position:relative;z-index:1;}
 .hero-eyebrow{
-  font-family:'Space Mono',monospace;font-size:12px;color:var(--green-light);
+  font-family:'Montserrat',sans-serif;font-size:12px;color:var(--green-light);
   letter-spacing:5px;text-transform:uppercase;margin-bottom:22px;
   display:flex;align-items:center;gap:14px;
-  animation:eyebrowIn .8s .1s ease both;
+  animation:eyebrowIn .8s .65s ease both;
 }
 @keyframes eyebrowIn{from{opacity:0;letter-spacing:12px}to{opacity:1;letter-spacing:5px}}
 .hero-eyebrow::before{content:'';width:40px;height:1px;background:var(--green-light);}
@@ -170,7 +264,7 @@ nav.nav-hidden{opacity:0;top:-80px;pointer-events:none;}
   font-size:clamp(58px,8.5vw,132px);
   line-height:.9;letter-spacing:2px;color:var(--white);
   margin-bottom:26px;
-  animation:titleIn .9s .2s cubic-bezier(.16,1,.3,1) both;
+  animation:titleIn .9s .78s cubic-bezier(.16,1,.3,1) both;
 }
 @keyframes titleIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
 .hero-title .accent{color:var(--green-light);}
@@ -180,23 +274,23 @@ nav.nav-hidden{opacity:0;top:-80px;pointer-events:none;}
 .hero-sub{
   font-size:17px;color:var(--text-muted);max-width:500px;
   line-height:1.75;margin-bottom:44px;font-weight:300;
-  animation:titleIn .9s .35s cubic-bezier(.16,1,.3,1) both;
+  animation:titleIn .9s .92s cubic-bezier(.16,1,.3,1) both;
 }
 .hero-actions{
   display:flex;gap:14px;flex-wrap:wrap;
-  animation:titleIn .9s .45s cubic-bezier(.16,1,.3,1) both;
+  animation:titleIn .9s 1.02s cubic-bezier(.16,1,.3,1) both;
 }
 .btn-primary{
-  background:var(--green);color:var(--white);
+  background:var(--green);color:#fff;
   padding:14px 34px;border-radius:4px;font-size:13px;font-weight:600;
   cursor:pointer;border:none;letter-spacing:.5px;
   transition:all .25s;text-decoration:none;display:inline-block;
-  font-family:'DM Sans',sans-serif;
+  font-family:'Montserrat',sans-serif;
   position:relative;overflow:hidden;
 }
 .btn-primary::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.08) 50%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,var(--w08) 50%,transparent 100%);
   transform:translateX(-100%);transition:transform .5s ease;
 }
 .btn-primary:hover{background:var(--green-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,122,74,.3);}
@@ -206,13 +300,13 @@ nav.nav-hidden{opacity:0;top:-80px;pointer-events:none;}
   padding:14px 34px;border-radius:4px;font-size:13px;font-weight:500;
   cursor:pointer;border:1px solid var(--border);letter-spacing:.5px;
   transition:all .25s;text-decoration:none;display:inline-block;
-  font-family:'DM Sans',sans-serif;
+  font-family:'Montserrat',sans-serif;
 }
 .btn-secondary:hover{border-color:var(--green);color:var(--green-light);transform:translateY(-2px);}
 .hero-stats{
   display:flex;gap:52px;margin-top:64px;
-  padding-top:40px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap;
-  animation:titleIn .9s .55s cubic-bezier(.16,1,.3,1) both;
+  padding-top:40px;border-top:1px solid var(--w06);flex-wrap:wrap;
+  animation:titleIn .9s 1.15s cubic-bezier(.16,1,.3,1) both;
 }
 .stat-num{font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--green-light);letter-spacing:1px;}
 .stat-label{font-size:12px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
@@ -224,22 +318,22 @@ nav.nav-hidden{opacity:0;top:-80px;pointer-events:none;}
   animation:fadeIn .9s .9s ease both;
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.scroll-line{width:3px;height:56px;background:linear-gradient(to bottom,var(--green-light),transparent);border-radius:2px;animation:scrollDrop 1.8s ease infinite;box-shadow:0 0 8px var(--green-light);}
+.scroll-line{width:3px;height:56px;background:var(--green-light);border-radius:2px;animation:scrollDrop 1.8s ease infinite;box-shadow:0 0 8px var(--green-light);}
 @keyframes scrollDrop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes reservePulse{0%,100%{color:var(--white);text-shadow:none;}30%{color:var(--green-light);text-shadow:0 0 24px rgba(74,222,128,.6),0 0 48px rgba(74,222,128,.3);}60%{color:var(--white);text-shadow:none;}80%{color:var(--green-light);text-shadow:0 0 16px rgba(74,222,128,.4);}}
 @keyframes reserveUnderline{0%{width:0;opacity:0;}60%{width:100%;opacity:1;}100%{width:100%;opacity:1;}}
 .reserve-title-animate{animation:reservePulse 2.2s ease forwards;}
-.reserve-title-animate::after{content:'';display:block;height:2px;background:linear-gradient(90deg,var(--green-light),transparent);border-radius:1px;animation:reserveUnderline 1.4s ease .3s forwards;width:0;opacity:0;}
+.reserve-title-animate::after{content:'';display:block;height:2px;background:var(--green-light);border-radius:1px;animation:reserveUnderline 1.4s ease .3s forwards;width:0;opacity:0;}
 @keyframes calAwait{0%{box-shadow:0 0 0 0 rgba(74,222,128,0);}20%{box-shadow:0 0 0 4px rgba(74,222,128,.35);}60%{box-shadow:0 0 0 8px rgba(74,222,128,.15);}100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}}
 .cal-await{animation:calAwait 2.6s ease;border-color:var(--green) !important;}
 @keyframes calLabelBounce{0%,100%{transform:translateY(0);}25%{transform:translateY(-4px);}50%{transform:translateY(0);}75%{transform:translateY(-2px);}}
 .cal-await .cal-month{animation:calLabelBounce .6s ease .5s 2;color:var(--green-light);transition:color .3s;}
-.scroll-text{font-family:'Space Mono',monospace;font-size:9px;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;}
+.scroll-text{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;}
 
 /* SECTIONS */
-section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
+section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);scroll-margin-top:84px;}
 .section-inner{max-width:1100px;margin:0 auto;width:100%;}
-.section-label{font-family:'Space Mono',monospace;font-size:10px;color:var(--green);letter-spacing:5px;text-transform:uppercase;margin-bottom:14px;}
+.section-label{font-family:'Montserrat',sans-serif;font-size:13px;color:var(--green);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;}
 .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4.5vw,64px);color:var(--white);letter-spacing:1px;margin-bottom:16px;}
 .section-sub{font-size:clamp(14px,1.2vw,16px);color:var(--text-muted);max-width:540px;line-height:1.75;margin-bottom:clamp(32px,4vw,56px);}
 
@@ -248,7 +342,7 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 .tab{
   padding:12px 26px;background:none;border:none;border-bottom:2px solid transparent;
   color:var(--text-muted);font-size:12px;cursor:pointer;
-  font-family:'DM Sans',sans-serif;letter-spacing:.5px;margin-bottom:-1px;
+  font-family:'Montserrat',sans-serif;letter-spacing:.5px;margin-bottom:-1px;
   transition:all .25s;white-space:nowrap;
 }
 .tab.active{color:var(--green-light);border-bottom-color:var(--green);}
@@ -277,10 +371,10 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
   }
   .tab{
     scroll-snap-align:start;
-    font-size:11px;
+    font-size:13px;
     padding:10px 18px;
     /* subtle separator between tabs on mobile */
-    border-right:1px solid rgba(255,255,255,0.05);
+    border-right:1px solid var(--w05);
   }
   .tab:last-child{ border-right:none; }
   /* scroll arrow hint — appears on the wrapper */
@@ -307,6 +401,72 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
   }
 }
 
+/* SERVICES HUB — banner-style panels, each split into a copy half and an
+   image half, laid out edge-to-edge like a product-ad grid. Two per row,
+   alternating which side carries the image so the grid reads with rhythm
+   instead of four identical boxes. */
+.svc-hub-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:2px;
+  background:var(--border);border-radius:10px;overflow:hidden;
+}
+.svc-hub-card{
+  --panel-fg:#fff;--panel-fg-soft:rgba(255,255,255,.72);--panel-line:rgba(255,255,255,.22);
+  display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  min-height:300px;text-decoration:none;position:relative;overflow:hidden;
+  background:var(--panel-bg,#111);
+}
+/* alternate which column the copy sits in, image-right vs image-left,
+   to match the asymmetric rhythm of the reference grid */
+.svc-hub-card .svc-hub-copy{order:1;padding:38px 34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;position:relative;z-index:2;}
+.svc-hub-card .svc-hub-visual{order:2;position:relative;overflow:hidden;background:#0a0a0a;}
+.svc-hub-card.img-left .svc-hub-copy{order:2;}
+.svc-hub-card.img-left .svc-hub-visual{order:1;}
+.svc-hub-visual img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+.svc-hub-card:hover .svc-hub-visual img{transform:scale(1.05);}
+/* soft fade where the visual meets the copy panel, so the photo feels
+   anchored to the panel rather than pasted on top of it */
+.svc-hub-card:not(.img-left) .svc-hub-visual::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,var(--panel-bg,#111) 0%,transparent 22%);
+}
+.svc-hub-card.img-left .svc-hub-visual::before{
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(270deg,var(--panel-bg,#111) 0%,transparent 22%);
+}
+.svc-hub-eyebrow{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--panel-fg-soft);margin-bottom:14px;}
+.svc-hub-name{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1.05;letter-spacing:.5px;color:var(--panel-fg);margin-bottom:10px;}
+.svc-hub-desc{font-size:14px;color:var(--panel-fg-soft);line-height:1.55;margin-bottom:20px;max-width:26ch;}
+.svc-hub-from{font-family:'Montserrat',sans-serif;font-size:12.5px;color:var(--panel-fg-soft);font-weight:600;letter-spacing:.3px;margin-bottom:20px;}
+.svc-hub-from b{color:var(--panel-fg);font-weight:700;}
+.svc-hub-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Montserrat',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--panel-bg,#111);background:var(--panel-fg);
+  padding:11px 20px;border-radius:30px;transition:transform .2s,box-shadow .2s;
+}
+.svc-hub-card:hover .svc-hub-cta{transform:translateX(3px);box-shadow:0 6px 20px rgba(0,0,0,.25);}
+.svc-hub-card:focus-visible{outline:3px solid var(--green-light);outline-offset:-3px;}
+@media (prefers-reduced-motion:reduce){
+  .svc-hub-visual img,.svc-hub-cta{transition:none;}
+  .svc-hub-card:hover .svc-hub-visual img{transform:none;}
+  .svc-hub-card:hover .svc-hub-cta{transform:none;}
+}
+.svc-hub-footnote{margin-top:26px;font-size:13px;color:var(--text-muted);}
+.svc-hub-footnote a{color:var(--green-light);text-decoration:none;font-weight:600;}
+.svc-hub-footnote a:hover{text-decoration:underline;}
+@media (max-width:760px){
+  .svc-hub-grid{grid-template-columns:1fr;}
+  .svc-hub-card,.svc-hub-card.img-left{grid-template-columns:1fr;min-height:auto;}
+  .svc-hub-card .svc-hub-visual,.svc-hub-card.img-left .svc-hub-visual{order:1;height:auto;aspect-ratio:4/3;}
+  .svc-hub-card .svc-hub-copy,.svc-hub-card.img-left .svc-hub-copy{order:2;}
+  .svc-hub-card:not(.img-left) .svc-hub-visual::before,.svc-hub-card.img-left .svc-hub-visual::before{
+    background:linear-gradient(0deg,var(--panel-bg,#111) 0%,transparent 26%);
+  }
+}
+
 /* SERVICE CARDS */
 .services-grid{
   display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
@@ -318,13 +478,13 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
   position:relative;overflow:hidden;
 }
 .svc-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--green-dark),var(--green-light));
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;pointer-events:none;
+  background:var(--green-light);
   transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
 }
 .svc-card::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(26,122,74,.06) 0%,transparent 60%);
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:rgba(26,122,74,.05);
   opacity:0;transition:opacity .3s;
 }
 .svc-card:hover{background:#1b1b1b;}
@@ -340,13 +500,17 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 /* SVG icons inside svc-icon */
 .svc-icon svg{width:20px;height:20px;stroke:var(--green-light);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
 .svc-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;color:var(--white);margin-bottom:8px;}
-.svc-desc{font-size:13px;color:var(--text-muted);line-height:1.65;margin-bottom:20px;}
-.svc-price{font-family:'Space Mono',monospace;font-size:20px;color:var(--green-light);font-weight:700;}
-.svc-price small{font-size:12px;color:var(--text-muted);font-family:'DM Sans',sans-serif;display:block;margin-top:2px;}
+.svc-desc{font-size:14.5px;color:var(--text-muted);line-height:1.65;margin-bottom:20px;}
+.svc-list{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:6px;}
+.svc-list li{font-size:14px;color:var(--text-muted);line-height:1.5;padding-left:15px;position:relative;}
+.svc-list li::before{content:'—';position:absolute;left:0;color:var(--green-light);}
+.svc-tagline{display:block;font-size:13px;color:var(--text-dim,var(--text-muted));font-style:italic;}
+.svc-price{font-family:'Montserrat',sans-serif;font-size:20px;color:var(--green-light);font-weight:700;}
+.svc-price small{font-size:12px;color:var(--text-muted);font-family:'Montserrat',sans-serif;display:block;margin-top:2px;}
 .svc-btn{
   margin-top:20px;width:100%;padding:10px;background:var(--green);
-  color:var(--white);border:none;border-radius:4px;font-size:13px;
-  cursor:pointer;transition:background .2s;font-family:'DM Sans',sans-serif;letter-spacing:.3px;
+  color:#fff;border:none;border-radius:4px;font-size:13px;
+  cursor:pointer;transition:background .2s;font-family:'Montserrat',sans-serif;letter-spacing:.3px;
 }
 .svc-btn:hover{background:var(--green-light);}
 .bestseller{
@@ -369,7 +533,7 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 }
 .cal-nav button:hover{border-color:var(--green);color:var(--green-light);}
 .cal-days-header{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:8px;}
-.cal-days-header span{font-size:10px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;padding:8px 0;}
+.cal-days-header span{font-size:11px;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase;padding:8px 0;}
 .cal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
 .cal-day{
   aspect-ratio:1;display:flex;flex-direction:column;align-items:center;
@@ -378,18 +542,18 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 .cal-day:hover:not(.empty):not(.booked){background:rgba(26,122,74,.2);}
 .cal-day.empty{cursor:default;}
 .cal-day.today{border:1px solid var(--green);color:var(--green-light);}
-.cal-day.booked{background:rgba(255,255,255,.02);color:#3a3a3a;cursor:not-allowed;}
-.cal-day.selected{background:var(--green);color:var(--white);}
+.cal-day.booked{background:var(--w02);color:#3a3a3a;cursor:not-allowed;}
+.cal-day.selected{background:var(--green);color:#fff;}
 .slot-dot{width:4px;height:4px;border-radius:50%;margin-top:2px;}
-.booking-legend{display:flex;gap:16px;margin-top:16px;font-size:13px;color:var(--text-muted);flex-wrap:wrap;}
+.booking-legend{display:flex;gap:16px;margin-top:16px;font-size:14px;color:var(--text-muted);flex-wrap:wrap;}
 .legend-item{display:flex;align-items:center;gap:6px;}
 .legend-dot{width:7px;height:7px;border-radius:50%;}
 .form-group{margin-bottom:18px;}
 .form-label{font-size:12px;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;display:block;}
 .form-input,.form-select,.form-textarea{
-  width:100%;padding:12px 16px;background:rgba(255,255,255,.04);
+  width:100%;padding:12px 16px;background:var(--w04);
   border:1px solid var(--border);border-radius:5px;color:var(--text);
-  font-family:'DM Sans',sans-serif;font-size:14px;transition:border-color .2s,background .2s;
+  font-family:'Montserrat',sans-serif;font-size:14px;transition:border-color .2s,background .2s;
 }
 .form-input:focus,.form-select:focus,.form-textarea:focus{
   outline:none;border-color:var(--green);background:rgba(26,122,74,.04);
@@ -399,7 +563,7 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 .date-selected{
   padding:11px 14px;background:rgba(26,122,74,.1);
   border:1px solid var(--green-dark);border-radius:5px;font-size:13px;
-  color:var(--green-light);margin-bottom:16px;font-family:'Space Mono',monospace;
+  color:var(--green-light);margin-bottom:16px;font-family:'Montserrat',sans-serif;
   display:none;
 }
 
@@ -412,17 +576,17 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
   display:flex;align-items:center;justify-content:space-between;
   gap:12px;overflow:hidden;
 }
-.tracker-id{font-family:'Space Mono',monospace;font-size:12px;color:var(--green-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px;}
+.tracker-id{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--green-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px;}
 .tracker-status{font-size:12px;padding:4px 12px;background:rgba(26,122,74,.3);border:1px solid var(--green);border-radius:20px;color:var(--green-light);}
 .tracker-body{padding:28px;}
 .progress-label{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;}
 .progress-label span:last-child{color:var(--green-light);font-weight:700;}
-.progress-bar{height:6px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--green-dark),var(--green-light));border-radius:3px;}
+.progress-bar{height:6px;background:var(--w05);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;background:var(--green-light);border-radius:3px;}
 .stages-list{display:flex;flex-direction:column;gap:8px;margin-top:20px;}
 .stage-item{
   display:flex;align-items:center;gap:12px;padding:11px 14px;
-  background:rgba(255,255,255,.02);border-radius:6px;border:1px solid transparent;
+  background:var(--w02);border-radius:6px;border:1px solid transparent;
 }
 .stage-item.done{border-color:rgba(26,122,74,.25);}
 .stage-item.active{border-color:var(--green);background:rgba(26,122,74,.06);}
@@ -434,27 +598,27 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 .stage-icon.active{background:rgba(26,122,74,.3);border:1px solid var(--green);animation:pulse 2s infinite;}
 .stage-icon svg{width:12px;height:12px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
 .stage-icon.done svg{stroke:white;}
-.stage-icon.pending{background:rgba(255,255,255,.04);border:1px solid var(--border);}
+.stage-icon.pending{background:var(--w04);border:1px solid var(--border);}
 .stage-name{font-size:13px;font-weight:500;}
-.stage-date{margin-left:auto;font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace;}
+.stage-date{margin-left:auto;font-size:12px;color:var(--text-muted);font-family:'Montserrat',sans-serif;}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(26,122,74,.4)}50%{box-shadow:0 0 0 8px rgba(26,122,74,0)}}
 .tracker-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;}
 .tracker-btn{
   padding:9px 16px;background:rgba(26,122,74,.1);border:1px solid rgba(26,122,74,.35);
   border-radius:4px;color:var(--green-light);font-size:13px;cursor:pointer;
-  display:flex;align-items:center;gap:7px;transition:.2s;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;gap:7px;transition:.2s;font-family:'Montserrat',sans-serif;
 }
 .tracker-btn:hover{background:rgba(26,122,74,.2);}
 .tracker-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 .link-box{
   display:flex;align-items:center;gap:10px;padding:11px 14px;
-  background:rgba(255,255,255,.02);border:1px solid var(--border);
+  background:var(--w02);border:1px solid var(--border);
   border-radius:5px;margin-top:12px;
 }
-.link-url{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.copy-btn{background:var(--green);color:var(--white);border:none;padding:7px 14px;border-radius:4px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;transition:background .2s;}
+.link-url{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--text-muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.copy-btn{background:var(--green);color:#fff;border:none;padding:7px 14px;border-radius:4px;font-size:12px;cursor:pointer;white-space:nowrap;font-family:'Montserrat',sans-serif;transition:background .2s;}
 .copy-btn:hover{background:var(--green-light);}
-.expiry{margin-top:10px;font-size:11px;color:var(--text-muted);font-family:'Space Mono',monospace;padding:7px 12px;background:rgba(255,255,255,.02);border-radius:4px;}
+.expiry{margin-top:10px;font-size:12px;color:var(--text-muted);font-family:'Montserrat',sans-serif;padding:7px 12px;background:var(--w02);border-radius:4px;}
 .tracker-lookup{
   background:var(--dark-card);border:1px solid var(--border);
   border-radius:8px;padding:36px;
@@ -464,7 +628,7 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
   border-radius:6px;border:1px solid rgba(26,122,74,.2);margin-top:24px;
 }
 .pwa-note-title{font-size:13px;color:var(--green-light);margin-bottom:7px;font-weight:600;}
-.pwa-note p{font-size:13px;color:var(--text-muted);line-height:1.65;}
+.pwa-note p{font-size:14px;color:var(--text-muted);line-height:1.65;}
 
 /* PROJECT SLIDER */
 .proj-slider-wrap{position:relative;min-width:0;overflow:hidden;}
@@ -473,11 +637,11 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
   margin-bottom:16px;
 }
 .proj-counter{
-  font-family:'Space Mono',monospace;font-size:12px;color:var(--text-muted);letter-spacing:2px;
+  font-family:'Montserrat',sans-serif;font-size:12px;color:var(--text-muted);letter-spacing:2px;
 }
 .proj-nav{display:flex;gap:8px;}
 .proj-nav-btn{
-  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.04);
+  width:36px;height:36px;border-radius:50%;background:var(--w04);
   border:1px solid var(--border);color:var(--text-muted);
   cursor:pointer;display:flex;align-items:center;justify-content:center;
   transition:all .2s;flex-shrink:0;
@@ -524,7 +688,7 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 .step-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:rgba(26,122,74,.18);line-height:1;margin-bottom:12px;transition:color .25s;}
 .process-step:hover .step-num{color:rgba(26,122,74,.4);}
 .step-title{font-size:13px;font-weight:700;margin-bottom:7px;color:var(--white);}
-.step-desc{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.step-desc{font-size:14.5px;color:var(--text-muted);line-height:1.6;}
 
 /* ── MODALS ── */
 .modal-overlay{
@@ -568,27 +732,27 @@ section{padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);}
 .pkg-options{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
 .pkg-option{
   display:flex;align-items:center;gap:14px;padding:13px 16px;
-  background:rgba(255,255,255,.02);border:1px solid var(--border);
+  background:var(--w02);border:1px solid var(--border);
   border-radius:6px;cursor:pointer;transition:.2s;
 }
 .pkg-option:hover,.pkg-option.selected{background:rgba(26,122,74,.1);border-color:var(--green);}
 .pkg-name{font-weight:500;font-size:14px;}
-.pkg-price{margin-left:auto;font-family:'Space Mono',monospace;font-size:13px;color:var(--green-light);}
+.pkg-price{margin-left:auto;font-family:'Montserrat',sans-serif;font-size:13px;color:var(--green-light);}
 .quote-total{
   background:rgba(26,122,74,.08);border:1px solid var(--green-dark);
   border-radius:6px;padding:20px;margin:20px 0;text-align:center;
 }
 .quote-amt{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--green-light);letter-spacing:1px;}
-.quote-sub{font-size:13px;color:var(--text-muted);}
+.quote-sub{font-size:14px;color:var(--text-muted);}
 
 /* FOOTER */
 footer{background:var(--off-black);border-top:1px solid var(--border);padding:60px 44px 32px;}
 .footer-inner{max-width:1100px;margin:0 auto;}
 .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
 .footer-brand span{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--white);display:block;margin-bottom:12px;}
-.footer-brand p{font-size:13px;color:var(--text-muted);line-height:1.75;max-width:230px;}
-.footer-col h4{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--green-light);margin-bottom:18px;}
-.footer-col a{display:block;font-size:13px;color:var(--text-muted);text-decoration:none;margin-bottom:10px;transition:color .2s;}
+.footer-brand p{font-size:14px;color:var(--text-muted);line-height:1.75;max-width:230px;}
+.footer-col h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--green-light);margin-bottom:18px;}
+.footer-col a{display:block;font-size:14px;color:var(--text-muted);text-decoration:none;margin-bottom:10px;transition:color .2s;}
 .footer-col a:hover{color:var(--white);}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:24px;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted);flex-wrap:wrap;gap:12px;}
 .tag{display:inline-block;padding:3px 10px;background:rgba(26,122,74,.14);border:1px solid rgba(26,122,74,.3);border-radius:20px;font-size:12px;color:var(--green-light);margin-right:5px;margin-bottom:5px;}
@@ -597,7 +761,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 .toast{
   position:fixed;bottom:28px;right:28px;z-index:9999;
   background:var(--green-dark);border:1px solid var(--green);
-  border-radius:8px;padding:14px 22px;font-size:13px;color:var(--white);
+  border-radius:8px;padding:14px 22px;font-size:13px;color:#fff;
   transform:translateX(200px);opacity:0;transition:all .35s cubic-bezier(.16,1,.3,1);
   max-width:300px;pointer-events:none;
 }
@@ -606,14 +770,14 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 /* STATIONERY CARDS */
 .ala-grid{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;}
 .ala-card{
-  padding:14px 18px;background:rgba(255,255,255,.02);
+  padding:14px 18px;background:var(--w02);
   border:1px solid var(--border);border-radius:6px;min-width:190px;
   transition:border-color .2s;
 }
 .ala-card:hover{border-color:var(--green-dark);}
 .ala-name{font-weight:600;font-size:14px;margin-bottom:4px;}
-.ala-desc{font-size:13px;color:var(--text-muted);margin-bottom:8px;}
-.ala-price{font-family:'Space Mono',monospace;font-size:15px;color:var(--green-light);}
+.ala-desc{font-size:14px;color:var(--text-muted);margin-bottom:8px;}
+.ala-price{font-family:'Montserrat',sans-serif;font-size:15px;color:var(--green-light);}
 
 /* RESPONSIVE */
 @media(max-width:1200px){
@@ -651,6 +815,19 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 </head>
 <body class="page-enter">
 
+<button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+</button>
+<script>
+function toggleTheme(){
+  const html = document.documentElement;
+  const isLight = html.getAttribute('data-theme') === 'light';
+  if (isLight) { html.removeAttribute('data-theme'); localStorage.setItem('erthdot_theme','dark'); }
+  else { html.setAttribute('data-theme','light'); localStorage.setItem('erthdot_theme','light'); }
+}
+</script>
+
 <!-- NAV -->
 <nav id="mainNav">
   <a class="nav-logo" href="#">
@@ -658,11 +835,12 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
     <span class="nav-brand">ERTHDOT</span>
   </a>
   <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Work</a></li>
+    <li><a href="services.html">Services</a></li>
     <li><a href="#book">Book</a></li>
     <li><a href="#tracker">Track Project</a></li>
     <li><a href="#process">How It Works</a></li>
-    <li><a href="erthdot-tools.html" style="color:var(--green-light);">Tools</a></li>
+    <li><a href="erthdot-tools.html" class="nav-tools-link"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Free Tools</a></li>
   </ul>
   <div class="nav-right">
     <button class="nav-creator-btn" onclick="openClientPreviewPrompt()" style="border-color:rgba(34,160,96,0.3);">View My Project</button>
@@ -677,11 +855,15 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
   <button class="mobile-menu-close" onclick="toggleMobileMenu()">&#10005;</button>
-  <a href="#services" onclick="toggleMobileMenu()">Services</a>
+  <a href="#gallery" onclick="toggleMobileMenu()">Work</a>
+  <a href="services.html" onclick="toggleMobileMenu()">Services</a>
   <a href="#book" onclick="toggleMobileMenu()">Book</a>
   <a href="#tracker" onclick="toggleMobileMenu()">Track Project</a>
   <a href="#process" onclick="toggleMobileMenu()">How It Works</a>
-  <a href="erthdot-tools.html" style="color:var(--green-light);">Tools</a>
+  <a href="erthdot-tools.html" style="color:var(--green-light);display:inline-flex;align-items:center;gap:10px;background:rgba(34,160,96,0.12);border:1px solid rgba(34,160,96,0.45);border-radius:30px;padding:10px 22px;font-size:clamp(16px,4.5vw,20px);">
+    <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--green-light);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    Free Tools
+  </a>
   <a href="#" onclick="toggleMobileMenu(); openQuoteModal();" style="color:var(--green-light);">Get a Quote</a>
 </div>
 
@@ -693,307 +875,15 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
     <h1 class="hero-title">FOR THE<br><span class="accent">LOVE</span><br>OF <span class="stroke">DESIGN.</span></h1>
     <p class="hero-sub">Professional logos, brand kits, company profiles & social media management. Simply designed and emailed. No long meetings.</p>
     <div class="hero-actions">
-      <a href="#services" class="btn-primary">View Packages</a>
+      <a href="services.html" class="btn-primary">View Packages</a>
       <button class="btn-secondary" onclick="openQuoteModal()">Build My Quote &rarr;</button>
     </div>
-    <div class="hero-stats"><div><div class="stat-num">150+</div><div class="stat-label">Brands Created</div></div><div><div class="stat-num">48hr</div><div class="stat-label">Avg Turnaround</div></div><div><div class="stat-num">4</div><div class="stat-label">Service Tiers</div></div><div><div class="stat-num">K800</div><div class="stat-label">Starting From</div></div></div>
-</section>
-
-<!-- SERVICES -->
-<section id="services" style="background:var(--off-black);">
-  <div class="section-inner">
-    <div class="section-label reveal">What We Offer</div>
-    <h2 class="section-title reveal">Pick Your Package</h2>
-    <p class="section-sub reveal">Choose a service below to instantly get a quote and book your slot.</p>
-    <div class="tabs-wrap">
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('logos',this)">Logo Design</button>
-      <button class="tab" onclick="switchTab('brandkits',this)">Company Brand Kits</button>
-      <button class="tab" onclick="switchTab('social',this)">Social Media Mgmt</button>
-    </div>
-    </div>
-
-    <!-- LOGOS -->
-    <div id="tab-logos" class="tab-content active">
-      <div class="services-grid">
-        <div class="svc-card" onclick="selectPackage('logo','Identity Lite','K1,500',1500)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          </div>
-          <div class="svc-name">Identity Lite</div>
-          <div class="svc-desc">2 primary logo concepts, high-res PNG/JPG, basic color palette, 2 revisions. Perfect for individuals and side projects.</div>
-          <div class="svc-price">K1,500 <small>USD $76 &middot; Feb 2026</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('logo','Startup Foundation','K4,000',4000)" onmousemove="cardGlow(event,this)">
-          <div class="bestseller">&#9733; Best Seller</div>
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-          </div>
-          <div class="svc-name">Startup Foundation</div>
-          <div class="svc-desc">3 logo concepts + variations, vector files (AI/SVG/PDF), company profile, social media starter pack, 4 revisions.</div>
-          <div class="svc-price">K4,000 <small>USD $200 &middot; Feb 2026</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('logo','Corporate Growth Suite','K9,500',9500)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-          </div>
-          <div class="svc-name">Corporate Growth Suite</div>
-          <div class="svc-desc">Multiple premium concepts, full communication set, letterhead, email signature, biz card, social media brand kit, mini style guide, 6 revisions.</div>
-          <div class="svc-price">K9,500 <small>USD $486 &middot; Feb 2026</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('logo','Elite Executive','K17,500',17500)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </div>
-          <div class="svc-name">Elite Executive</div>
-          <div class="svc-desc">Everything pack — all logo variants, full corporate stationery, comprehensive brand bible (15+ pages), 30 days social media management, basic website.</div>
-          <div class="svc-price">K17,500+ <small>USD $895+ &middot; Feb 2026</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- BRAND KITS -->
-    <div id="tab-brandkits" class="tab-content">
-      <div class="services-grid">
-        <div class="svc-card" onclick="selectPackage('brandkit','Foundation Kit','K800',800)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-          </div>
-          <div class="svc-name">Foundation Kit</div>
-          <div class="svc-desc">Professional logo design + business card design (front &amp; back). The essential starter.</div>
-          <div class="svc-price">K800 <small>Local price</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('brandkit','Professional Kit','K1,600',1600)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          </div>
-          <div class="svc-name">Professional Kit</div>
-          <div class="svc-desc">Company profile design (up to 4 pages) + letterhead design (digital-ready).</div>
-          <div class="svc-price">K1,600 <small>Local price</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('brandkit','Identity Kit','K2,300',2300)" onmousemove="cardGlow(event,this)">
-          <div class="bestseller">Popular</div>
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          </div>
-          <div class="svc-name">Identity Kit</div>
-          <div class="svc-desc">Professional logo design + company profile design (up to 4 pages).</div>
-          <div class="svc-price">K2,300 <small>Local price</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('brandkit','Full Suite Kit','K3,500',3500)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          </div>
-          <div class="svc-name">Full Suite Kit</div>
-          <div class="svc-desc">Professional logo + company profile (4 pages) + complete stationery documentation set.</div>
-          <div class="svc-price">K3,500 <small>Local price</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-      </div>
-      <div style="margin-top:20px;padding:20px;background:var(--dark-card);border:1px solid var(--border);border-radius:8px;">
-        <h4 style="font-size:14px;color:var(--white);margin-bottom:14px;">Stationery &Agrave; La Carte</h4>
-        <div class="ala-grid">
-          <div class="ala-card"><div class="ala-name">Stationery Quick-Pack</div><div class="ala-desc">Biz Card + Letterhead + Receipt + Invoice + Quotation + 1 Extra</div><div class="ala-price">K350</div></div>
-          <div class="ala-card"><div class="ala-name">Business Card Design</div><div class="ala-desc">Front &amp; back, print-ready files</div><div class="ala-price">K150</div></div>
-          <div class="ala-card"><div class="ala-name">Letterhead / Invoice / Quote</div><div class="ala-desc">Per item, price varies</div><div class="ala-price">Enquire</div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- SOCIAL -->
-    <div id="tab-social" class="tab-content">
-      <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
-        <div class="svc-card" onclick="selectPackage('social','Starter Sprint','K5,000',5000)" onmousemove="cardGlow(event,this)">
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-          </div>
-          <div class="svc-name">Starter Sprint</div>
-          <div class="svc-desc">1 month &middot; 12 Posts + 2 Reels &middot; Up to 2 platforms &middot; Audit &amp; content calendar &middot; Scheduling &amp; posting &middot; Monthly analytics.</div>
-          <div class="svc-price">K5,000 <small>1 month &middot; April 2026</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('social','Growth Momentum','K9,400',9400)" onmousemove="cardGlow(event,this)">
-          <div class="bestseller">Save K600</div>
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          </div>
-          <div class="svc-name">Growth Momentum</div>
-          <div class="svc-desc">2 months &middot; 16 Posts + 4 Reels + 10 Stories &middot; Up to 3 platforms &middot; Action plan &amp; brand theme &middot; Community engagement.</div>
-          <div class="svc-price">K9,400 <small>2 months &mdash; save K600</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-        <div class="svc-card" onclick="selectPackage('social','Market Authority','K17,000',17000)" onmousemove="cardGlow(event,this)">
-          <div class="bestseller">Save K3,000</div>
-          <div class="svc-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div class="svc-name">Market Authority</div>
-          <div class="svc-desc">4 months &middot; 22 Posts + 8 Reels + 15 Stories &middot; Up to 4 platforms &middot; Full multi-channel strategy &middot; Priority design &amp; revisions.</div>
-          <div class="svc-price">K17,000 <small>4 months &mdash; save K3,000</small></div>
-          <button class="svc-btn">Select &amp; Book &rarr;</button>
-        </div>
-      </div>
-      <div style="margin-top:16px;padding:16px 20px;background:var(--dark-card);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text-muted);">
-        <strong style="color:var(--green-light);">Ad Boosting:</strong> Standard (you pay Meta directly) or Managed Budget (K2,000 advance, we handle distribution). Contact <strong style="color:var(--white);">+260971009632</strong>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- BOOKING -->
-<section id="book">
-  <div class="section-inner">
-    <div class="section-label reveal">Book A Slot</div>
-    <h2 class="section-title reveal">Reserve Your Spot</h2>
-    <p class="section-sub reveal">50% deposit secures your booking. Pick a date, choose your service, and we&rsquo;ll get started immediately.</p>
-    <div class="booking-grid">
-      <div class="booking-cal reveal-left">
-        <div class="cal-header">
-          <span class="cal-month" id="calMonthLabel">April 2026</span>
-          <div class="cal-nav">
-            <button onclick="prevMonth()">&#8249;</button>
-            <button onclick="nextMonth()">&#8250;</button>
-          </div>
-        </div>
-        <div class="cal-days-header">
-          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-        </div>
-        <div class="cal-days" id="calDays"></div>
-        <div class="booking-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Available</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#2a2a2a"></div>Booked</div>
-          <div class="legend-item"><div class="legend-dot" style="border:1px solid var(--green);background:none;"></div>Today</div>
-        </div>
-      </div>
-      <div class="booking-form reveal-right">
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:22px;">Your Details</h3>
-        <div id="selectedDateDisplay" class="date-selected"></div>
-        <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input type="text" class="form-input" placeholder="e.g. Chanda Mwale" id="bookingName">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone / WhatsApp</label>
-          <input type="tel" class="form-input" placeholder="+260 9XX XXX XXX" id="bookingPhone">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Service</label>
-          <select class="form-select" id="bookingService">
-            <option value="">&#8212; Select a Service &#8212;</option>
-            <option>Logo: Identity Lite &mdash; K1,500</option>
-            <option>Logo: Startup Foundation &mdash; K4,000</option>
-            <option>Logo: Corporate Growth Suite &mdash; K9,500</option>
-            <option>Logo: Elite Executive &mdash; K17,500</option>
-            <option>Brand Kit: Foundation Kit &mdash; K800</option>
-            <option>Brand Kit: Professional Kit &mdash; K1,600</option>
-            <option>Brand Kit: Identity Kit &mdash; K2,300</option>
-            <option>Brand Kit: Full Suite Kit &mdash; K3,500</option>
-            <option>Social: Starter Sprint &mdash; K5,000</option>
-            <option>Social: Growth Momentum &mdash; K9,400</option>
-            <option>Social: Market Authority &mdash; K17,000</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Brief / Notes (optional)</label>
-          <textarea class="form-textarea" placeholder="Tell us about your brand, industry, style preferences..." id="bookingBrief"></textarea>
-        </div>
-        <button class="btn-primary" style="width:100%;" onclick="submitBooking()">Confirm Booking &rarr;</button>
-        <p style="font-size:13px;color:var(--text-muted);margin-top:12px;text-align:center;">WhatsApp confirmation &amp; payment details within 30 min.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TRACKER -->
-<section id="tracker" style="background:var(--off-black);">
-  <div class="section-inner">
-    <div class="section-label reveal">Client Portal</div>
-    <h2 class="section-title reveal">Track Your Project</h2>
-    <p class="section-sub reveal">Each project gets its own live link. Switch between active projects using the slider below, or enter your code to jump straight to yours.</p>
-
-    <div class="tracker-section">
-      <!-- LEFT: Multi-project slider -->
-      <div class="reveal-left">
-        <div class="proj-slider-wrap">
-          <!-- Thumbnail strip — quick-jump between projects -->
-          <div class="proj-thumb-strip" id="projThumbStrip"></div>
-
-          <!-- Slider header: counter + arrows -->
-          <div class="proj-slider-header">
-            <span class="proj-counter" id="projCounter">1 / 3</span>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="proj-dots" id="projDots"></div>
-              <div class="proj-nav">
-                <button class="proj-nav-btn" id="projPrev" onclick="slideProject(-1)" title="Previous project">
-                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
-                <button class="proj-nav-btn" id="projNext" onclick="slideProject(1)" title="Next project">
-                  <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Slider viewport -->
-          <div class="proj-slider-viewport">
-            <div class="proj-slider-track" id="projSliderTrack">
-              <!-- Slides injected by JS -->
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: Lookup -->
-      <div class="reveal-right" style="position:sticky;top:88px;">
-        <p style="font-size:11px;color:var(--text-muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;">Access Your Project</p>
-        <div class="tracker-lookup">
-          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:8px;">Find Your Project</h3>
-          <p style="font-size:14px;color:var(--text-muted);margin-bottom:26px;">Enter the code from your booking confirmation, or the phone number you used to book.</p>
-          <div class="form-group">
-            <label class="form-label">Project Code</label>
-            <input type="text" class="form-input" placeholder="e.g. ERT-2604-007" id="projectCodeInput">
-          </div>
-          <button class="btn-primary" style="width:100%;margin-bottom:14px;" onclick="lookupProject()">View My Project &rarr;</button>
-          <div style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:14px;">&mdash; or &mdash;</div>
-          <div class="form-group">
-            <label class="form-label">Phone Number Used to Book</label>
-            <input type="tel" class="form-input" placeholder="+260 9XX XXX XXX" id="trackPhone">
-          </div>
-          <button class="btn-secondary" style="width:100%;margin-bottom:24px;" onclick="sendOTP()">Send My Link via WhatsApp</button>
-          <div class="pwa-note">
-            <div class="pwa-note-title">Add Project to Your Phone</div>
-            <p>Your tracker link works as an app. On mobile, open the link then tap <strong style="color:var(--white);">Share &rarr; Add to Home Screen</strong>. No app store needed. The shortcut removes itself when your project is confirmed complete.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process">
-  <div class="section-inner">
-    <div class="section-label reveal">How It Works</div>
-    <h2 class="section-title reveal">Simple. Fast. Professional.</h2>
-    <div class="process-steps reveal">
-      <div class="process-step"><div class="step-num">01</div><div class="step-title">Pick &amp; Quote</div><div class="step-desc">Choose your package and get an instant quote breakdown.</div></div>
-      <div class="process-step"><div class="step-num">02</div><div class="step-title">Book &amp; Deposit</div><div class="step-desc">Select a slot. 50% deposit secures your spot immediately.</div></div>
-      <div class="process-step"><div class="step-num">03</div><div class="step-title">Track Live</div><div class="step-desc">Get your personal project link. Monitor real-time progress.</div></div>
-      <div class="process-step"><div class="step-num">04</div><div class="step-title">Review &amp; Revise</div><div class="step-desc">Revisions included. Approve each stage before we proceed.</div></div>
-      <div class="process-step"><div class="step-num">05</div><div class="step-title">Delivered</div><div class="step-desc">Final files emailed. Balance paid. Tracker link archived.</div></div>
-    </div>
-  </div>
+    <div class="hero-stats"><div><div class="stat-num">150+</div><div class="stat-label">Brands Created</div></div><div><div class="stat-num">48hr</div><div class="stat-label">Avg Turnaround</div></div><div><div class="stat-num">4</div><div class="stat-label">Service Tiers</div></div><div><div class="stat-num">K950</div><div class="stat-label">Starting From</div></div></div>
 </section>
 
 <!-- ══════════ PROJECTS GALLERY ══════════ -->
-<section id="gallery" style="background:var(--black);border-top:1px solid var(--border);overflow:hidden;padding:100px 0 120px;">
+<section id="gallery" style="overflow:hidden;padding:100px 0 120px;position:relative;">
+  <div class="atmosphere-blend" aria-hidden="true"></div>
   <div class="section-inner" style="margin-bottom:64px;">
     <div class="section-label reveal">Selected Work</div>
     <h2 class="section-title reveal">Projects That <span style="color:var(--green-light);">Speak</span></h2>
@@ -1040,6 +930,47 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 </section>
 
 <style>
+/* ── GALLERY — "Earth" section: sky/ocean photo, independent of dark/light theme toggle ── */
+#gallery{
+  background-image:url('projects/gallery-atmosphere.jp.jpg')/*cms:atmosphere*/;
+  background-size:cover;
+  background-position:top center;
+  background-repeat:no-repeat;
+}
+/* Readability tint over the photo — darker near the top (title/ticker), easing off toward the ocean */
+#gallery::before{
+  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(to bottom,
+    rgba(4,10,14,.62) 0%,
+    rgba(6,16,20,.4) 28%,
+    rgba(4,18,22,.28) 55%,
+    rgba(3,14,20,.4) 100%);
+}
+/* The "outer space → atmosphere" edge — an uneven, cloud-shaped bleed instead of a hard line,
+   so the hero's black feels like it's genuinely breaking apart into sky as you scroll. */
+.atmosphere-blend{
+  position:absolute;top:-2px;left:0;right:0;height:clamp(160px,22vw,320px);
+  z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 240px 100px at 6% 45%,  var(--black) 58%, transparent 62%),
+    radial-gradient(ellipse 320px 130px at 24% 65%, var(--black) 55%, transparent 60%),
+    radial-gradient(ellipse 200px 90px  at 40% 30%, var(--black) 60%, transparent 64%),
+    radial-gradient(ellipse 300px 120px at 58% 60%, var(--black) 56%, transparent 61%),
+    radial-gradient(ellipse 260px 110px at 76% 35%, var(--black) 58%, transparent 63%),
+    radial-gradient(ellipse 320px 140px at 94% 55%, var(--black) 55%, transparent 60%),
+    linear-gradient(to bottom, var(--black) 0%, var(--black) 18%, transparent 92%);
+}
+#gallery .section-label{color:var(--green-light);}
+#gallery .section-title{color:var(--white);text-shadow:0 2px 18px rgba(0,0,0,.5);}
+#gallery .section-title span{color:var(--green-light) !important;}
+#gallery .section-sub{color:rgba(255,255,255,.75);}
+#gallery .gal-ticker-wrap{border-color:rgba(255,255,255,.18);}
+#gallery .gal-ticker{color:rgba(255,255,255,.7);}
+#gallery .gal-dot{color:var(--green-light);}
+#gallery .gal-hint{color:rgba(255,255,255,.85);}
+#gallery .gal-progress-track{background:rgba(255,255,255,.18);}
+#gallery .gal-progress-label{color:rgba(255,255,255,.75);}
+
 /* ── GALLERY ─────────────────────────────────────── */
 .gal-ticker-wrap{
   overflow:hidden;white-space:nowrap;
@@ -1048,7 +979,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 }
 .gal-ticker{
   display:inline-flex;gap:28px;align-items:center;
-  font-family:'Space Mono',monospace;font-size:10px;
+  font-family:'Montserrat',sans-serif;font-size:12px;
   letter-spacing:3px;color:var(--text-muted);
   animation:galTick 22s linear infinite;
 }
@@ -1118,7 +1049,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   width:100%;padding:22px 24px;
 }
 .gal-tag{
-  font-family:'Space Mono',monospace;font-size:11px;
+  font-family:'Montserrat',sans-serif;font-size:12px;
   letter-spacing:2px;text-transform:uppercase;
   color:var(--green-light);
   transform:translateY(10px);opacity:0;
@@ -1128,21 +1059,21 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 .gal-item:hover .gal-tag{transform:translateY(0);opacity:1;}
 .gal-num{
   font-family:'Bebas Neue',sans-serif;font-size:52px;
-  color:rgba(255,255,255,0.07);line-height:1;
+  color:var(--w07);line-height:1;
   transform:translateY(10px);
   transition:transform .45s .05s cubic-bezier(.16,1,.3,1), color .45s ease;
 }
 .gal-item.gal-active .gal-num,
 .gal-item:hover .gal-num{
   transform:translateY(0);
-  color:rgba(255,255,255,0.22);
+  color:var(--w22);
 }
 
 /* Drag-skew shimmer — pseudo overlay that appears when dragging fast */
 .gal-img-wrap::after{
   content:'';
   position:absolute;inset:0;
-  background:linear-gradient(105deg,transparent 40%,rgba(34,160,96,0.07) 50%,transparent 60%);
+  background:var(--w04);
   opacity:0;
   transform:translateX(-100%);
   border-radius:8px;
@@ -1175,7 +1106,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   width:auto;height:auto;
   object-fit:contain;
   border-radius:6px;
-  border:1px solid rgba(255,255,255,0.08);
+  border:1px solid var(--w08);
   box-shadow:0 40px 120px rgba(0,0,0,0.8);
   transform:scale(0.88);
   transition:transform .4s cubic-bezier(.16,1,.3,1);
@@ -1185,7 +1116,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 #galLbClose{
   position:fixed;top:24px;right:28px;
   background:none;border:none;
-  color:rgba(255,255,255,0.55);
+  color:var(--w55);
   font-size:32px;line-height:1;
   cursor:pointer;z-index:10000;
   transition:color .2s ease, transform .2s ease;
@@ -1194,7 +1125,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 #galLbClose:hover{color:#fff;transform:scale(1.2);}
 #galLbTag{
   position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
-  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;
+  font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:2px;
   text-transform:uppercase;color:var(--green-light);
   opacity:0;transition:opacity .4s ease .2s;
   white-space:nowrap;
@@ -1207,9 +1138,9 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 }
 .gal-lb-arr{
   pointer-events:all;
-  background:rgba(255,255,255,0.06);
-  border:1px solid rgba(255,255,255,0.12);
-  color:rgba(255,255,255,0.6);
+  background:var(--w06);
+  border:1px solid var(--w12);
+  color:var(--w60);
   width:44px;height:44px;border-radius:50%;
   font-size:20px;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
@@ -1225,7 +1156,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   border-radius:50%;
   background:var(--green);
   color:var(--white);
-  font-family:'Space Mono',monospace;
+  font-family:'Montserrat',sans-serif;
   font-size:10px;letter-spacing:2px;
   display:flex;align-items:center;justify-content:center;
   pointer-events:none;
@@ -1240,7 +1171,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 /* Idle hint pulse — shows when no interaction for 3s */
 .gal-hint{
   position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
-  font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;
+  font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:2px;
   color:var(--text-muted);text-transform:uppercase;
   display:flex;align-items:center;gap:10px;
   opacity:0;transition:opacity .6s ease;pointer-events:none;z-index:5;
@@ -1264,7 +1195,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   width:0%;border-radius:1px;
 }
 .gal-progress-label{
-  font-family:'Space Mono',monospace;font-size:10px;
+  font-family:'Montserrat',sans-serif;font-size:12px;
   letter-spacing:2px;color:var(--text-muted);
   min-width:52px;text-align:right;
 }
@@ -1479,7 +1410,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
         item.querySelector('.gal-tag').style.transform   = 'translateY(0)';
         item.querySelector('.gal-tag').style.opacity     = '1';
         item.querySelector('.gal-num').style.transform   = 'translateY(0)';
-        item.querySelector('.gal-num').style.color       = 'rgba(255,255,255,0.22)';
+        item.querySelector('.gal-num').style.color       = 'var(--w22)';
       } else if (isTouch) {
         item.querySelector('.gal-overlay').style.opacity = '';
         item.querySelector('.gal-tag').style.transform   = '';
@@ -1677,6 +1608,216 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   <div id="galLbTag"></div>
 </div>
 
+<!-- SERVICES -->
+<section id="services" style="background:var(--off-black);">
+  <div class="section-inner">
+    <div class="section-label reveal">What We Offer</div>
+    <h2 class="section-title reveal">Pick Your Package</h2>
+    <p class="section-sub reveal">Every service, every rate card, all in one place — browse the shop and book straight from there.</p>
+    <div class="svc-hub-grid reveal">
+      <a class="svc-hub-card" style="--panel-bg:#EF761B;--panel-fg:#0f0800;--panel-fg-soft:rgba(15,8,0,.62);" href="services.html#logos">
+        <div class="svc-hub-copy">
+          <div class="svc-hub-eyebrow">Identity</div>
+          <div class="svc-hub-name">Logo Design</div>
+          <div class="svc-hub-desc">Concepts, revisions &amp; full brand marks built to hold up anywhere.</div>
+          <div class="svc-hub-from">Packages from <b>K1,500</b></div>
+          <span class="svc-hub-cta">Browse Packages &rarr;</span>
+        </div>
+        <div class="svc-hub-visual">
+          <img data-media="svc-logo" src="projects/logo-design.avif" alt="Logo design concept — geometric mark on a construction grid" loading="lazy">
+        </div>
+      </a>
+
+      <a class="svc-hub-card" style="--panel-bg:#f4f1ea;--panel-fg:#141410;--panel-fg-soft:rgba(20,20,16,.6);" href="services.html#brandkits">
+        <div class="svc-hub-copy">
+          <div class="svc-hub-eyebrow">Brand Systems</div>
+          <div class="svc-hub-name">Company Brand Kits</div>
+          <div class="svc-hub-desc">Profiles, stationery &amp; identity bundles that travel together.</div>
+          <div class="svc-hub-from">Packages from <b>K950</b></div>
+          <span class="svc-hub-cta">Browse Packages &rarr;</span>
+        </div>
+        <div class="svc-hub-visual">
+          <img data-media="svc-brandkit" src="projects/brand-kits.avif" alt="Brand kit flat-lay — business card, letterhead and guideline booklet" loading="lazy">
+        </div>
+      </a>
+
+      <a class="svc-hub-card" style="--panel-bg:#0c2426;--panel-fg:#ffffff;--panel-fg-soft:rgba(255,255,255,.65);" href="services.html#social">
+        <div class="svc-hub-copy">
+          <div class="svc-hub-eyebrow">Content &amp; Growth</div>
+          <div class="svc-hub-name">Social Media Mgmt</div>
+          <div class="svc-hub-desc">Content, scheduling &amp; growth plans run for you, week to week.</div>
+          <div class="svc-hub-from">Packages from <b>K5,000</b></div>
+          <span class="svc-hub-cta">Browse Packages &rarr;</span>
+        </div>
+        <div class="svc-hub-visual">
+          <img data-media="svc-social" src="projects/social-media.avif" alt="Social media feed mockup on a phone with scheduled posts" loading="lazy">
+        </div>
+      </a>
+
+      <a class="svc-hub-card" style="--panel-bg:#dcefe9;--panel-fg:#0f2b22;--panel-fg-soft:rgba(15,43,34,.62);" href="services.html#websites">
+        <div class="svc-hub-copy">
+          <div class="svc-hub-eyebrow">Web</div>
+          <div class="svc-hub-name">Web Building</div>
+          <div class="svc-hub-desc">Websites, domain &amp; hosting sorted — live and ready to sell.</div>
+          <div class="svc-hub-from">Packages from <b>K7,500</b></div>
+          <span class="svc-hub-cta">Browse Packages &rarr;</span>
+        </div>
+        <div class="svc-hub-visual">
+          <img data-media="svc-web" src="projects/web-building.avif" alt="Website preview mockup shown in a browser window" loading="lazy">
+        </div>
+      </a>
+    </div>
+    <div class="svc-hub-footnote reveal">Or skip straight to a quote — <a href="#" onclick="openQuoteModal();return false;">build one here &rarr;</a></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book">
+  <div class="section-inner">
+    <div class="section-label reveal">Book A Slot</div>
+    <h2 class="section-title reveal">Reserve Your Spot</h2>
+    <p class="section-sub reveal">50% deposit secures your booking. Pick a date, choose your service, and we&rsquo;ll get started immediately.</p>
+    <div class="booking-grid">
+      <div class="booking-cal reveal-left">
+        <div class="cal-header">
+          <span class="cal-month" id="calMonthLabel">April 2026</span>
+          <div class="cal-nav">
+            <button onclick="prevMonth()">&#8249;</button>
+            <button onclick="nextMonth()">&#8250;</button>
+          </div>
+        </div>
+        <div class="cal-days-header">
+          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+        <div class="booking-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Available</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#2a2a2a"></div>Booked</div>
+          <div class="legend-item"><div class="legend-dot" style="border:1px solid var(--green);background:none;"></div>Today</div>
+        </div>
+      </div>
+      <div class="booking-form reveal-right">
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:22px;">Your Details</h3>
+        <div id="selectedDateDisplay" class="date-selected"></div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="e.g. Chanda Mwale" id="bookingName">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone / WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="+260 9XX XXX XXX" id="bookingPhone">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Service</label>
+          <select class="form-select" id="bookingService">
+            <option value="">&#8212; Select a Service &#8212;</option>
+            <option>Logo: Identity Lite &mdash; K1,500</option>
+            <option>Logo: Startup Foundation &mdash; K4,000</option>
+            <option>Logo: Corporate Growth Suite &mdash; K9,500</option>
+            <option>Logo: Elite Executive &mdash; K17,500</option>
+            <option>Brand Kit: Foundation Kit &mdash; K950</option>
+            <option>Brand Kit: Company Profile &mdash; K1,500</option>
+            <option>Brand Kit: Professional Kit &mdash; K1,900</option>
+            <option>Brand Kit: Identity Kit &mdash; K2,300</option>
+            <option>Brand Kit: Full Suite Kit &mdash; K3,500</option>
+            <option>Social: Starter Sprint &mdash; K5,000</option>
+            <option>Social: Growth Momentum &mdash; K9,400</option>
+            <option>Social: Market Authority &mdash; K17,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Brief / Notes (optional)</label>
+          <textarea class="form-textarea" placeholder="Tell us about your brand, industry, style preferences..." id="bookingBrief"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="submitBooking()">Confirm Booking &rarr;</button>
+        <p style="font-size:13px;color:var(--text-muted);margin-top:12px;text-align:center;">WhatsApp confirmation &amp; payment details within 30 min.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKER -->
+<section id="tracker" style="background:var(--off-black);">
+  <div class="section-inner">
+    <div class="section-label reveal">Client Portal</div>
+    <h2 class="section-title reveal">Track Your Project</h2>
+    <p class="section-sub reveal">Each project gets its own live link. Switch between active projects using the slider below, or enter your code to jump straight to yours.</p>
+
+    <div class="tracker-section">
+      <!-- LEFT: Multi-project slider -->
+      <div class="reveal-left">
+        <div class="proj-slider-wrap">
+          <!-- Thumbnail strip — quick-jump between projects -->
+          <div class="proj-thumb-strip" id="projThumbStrip"></div>
+
+          <!-- Slider header: counter + arrows -->
+          <div class="proj-slider-header">
+            <span class="proj-counter" id="projCounter">1 / 3</span>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="proj-dots" id="projDots"></div>
+              <div class="proj-nav">
+                <button class="proj-nav-btn" id="projPrev" onclick="slideProject(-1)" title="Previous project">
+                  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="proj-nav-btn" id="projNext" onclick="slideProject(1)" title="Next project">
+                  <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slider viewport -->
+          <div class="proj-slider-viewport">
+            <div class="proj-slider-track" id="projSliderTrack">
+              <!-- Slides injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Lookup -->
+      <div class="reveal-right" style="position:sticky;top:88px;">
+        <p style="font-size:13px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Access Your Project</p>
+        <div class="tracker-lookup">
+          <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:8px;">Find Your Project</h3>
+          <p style="font-size:14px;color:var(--text-muted);margin-bottom:26px;">Enter the code from your booking confirmation, or the phone number you used to book.</p>
+          <div class="form-group">
+            <label class="form-label">Project Code</label>
+            <input type="text" class="form-input" placeholder="e.g. ERT-2604-007" id="projectCodeInput">
+          </div>
+          <button class="btn-primary" style="width:100%;margin-bottom:14px;" onclick="lookupProject()">View My Project &rarr;</button>
+          <div style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:14px;">&mdash; or &mdash;</div>
+          <div class="form-group">
+            <label class="form-label">Phone Number Used to Book</label>
+            <input type="tel" class="form-input" placeholder="+260 9XX XXX XXX" id="trackPhone">
+          </div>
+          <button class="btn-secondary" style="width:100%;margin-bottom:24px;" onclick="sendOTP()">Send My Link via WhatsApp</button>
+          <div class="pwa-note">
+            <div class="pwa-note-title">Add Project to Your Phone</div>
+            <p>Your tracker link works as an app. On mobile, open the link then tap <strong style="color:var(--white);">Share &rarr; Add to Home Screen</strong>. No app store needed. The shortcut removes itself when your project is confirmed complete.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-label reveal">How It Works</div>
+    <h2 class="section-title reveal">Simple. Fast. Professional.</h2>
+    <div class="process-steps reveal">
+      <div class="process-step"><div class="step-num">01</div><div class="step-title">Pick &amp; Quote</div><div class="step-desc">Choose your package and get an instant quote breakdown.</div></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-title">Book &amp; Deposit</div><div class="step-desc">Select a slot. 50% deposit secures your spot immediately.</div></div>
+      <div class="process-step"><div class="step-num">03</div><div class="step-title">Track Live</div><div class="step-desc">Get your personal project link. Monitor real-time progress.</div></div>
+      <div class="process-step"><div class="step-num">04</div><div class="step-title">Review &amp; Revise</div><div class="step-desc">Revisions included. Approve each stage before we proceed.</div></div>
+      <div class="process-step"><div class="step-num">05</div><div class="step-title">Delivered</div><div class="step-desc">Final files emailed. Balance paid. Tracker link archived.</div></div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ══════════ PROMO STRIP ══════════ -->
 <section id="promo" style="background:var(--promo-bg);border-top:1px solid var(--promo-border);border-bottom:1px solid var(--promo-border);padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);">
 <style>
@@ -1709,13 +1850,13 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 .promo-card:hover{background:#071213;}
 .promo-card::before{
   content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:linear-gradient(90deg,var(--cyan-dark),var(--cyan-light));
+  background:var(--cyan-light);
   transform:scaleX(0);transform-origin:left;
   transition:transform .4s ease;
 }
 .promo-card:hover::before{transform:scaleX(1);}
 .promo-eyebrow{
-  font-family:'Space Mono',monospace;font-size:10px;
+  font-family:'Montserrat',sans-serif;font-size:12px;
   letter-spacing:3px;text-transform:uppercase;
   color:var(--cyan);margin-bottom:14px;
   display:flex;align-items:center;gap:10px;
@@ -1746,14 +1887,18 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 }
 .promo-tool-pill{
   display:flex;align-items:center;gap:8px;
-  padding:8px 16px;
-  background:var(--cyan-muted);
-  border:1px solid rgba(14,165,176,0.25);
+  padding:10px 18px;
+  background:rgba(14,165,176,0.16);
+  border:1px solid rgba(14,165,176,0.4);
   border-radius:30px;
-  font-family:'Space Mono',monospace;
-  font-size:11px;letter-spacing:1px;
+  font-family:'Montserrat',sans-serif;
+  font-size:13px;font-weight:600;letter-spacing:0.5px;
   color:var(--cyan-light);
   transition:background .2s,border-color .2s;
+}
+@media(max-width:640px){
+  .promo-tools-list{gap:12px;}
+  .promo-tool-pill{padding:12px 18px;font-size:13.5px;width:100%;}
 }
 .promo-tool-pill:hover{background:rgba(14,165,176,0.2);border-color:var(--cyan);}
 .promo-tool-pill svg{width:13px;height:13px;stroke:var(--cyan-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
@@ -1764,7 +1909,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   background:var(--cyan-muted);
   border:1px solid var(--cyan);
   border-radius:30px;
-  font-family:'Space Mono',monospace;
+  font-family:'Montserrat',sans-serif;
   font-size:10px;letter-spacing:2px;
   color:var(--cyan-light);
   margin-bottom:14px;
@@ -1774,38 +1919,6 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   0%,100%{box-shadow:0 0 0 0 rgba(14,165,176,0.3)}
   50%{box-shadow:0 0 0 8px rgba(14,165,176,0)}
 }
-
-/* AI card — coming soon badge */
-.coming-soon-badge{
-  display:inline-flex;align-items:center;gap:7px;
-  padding:5px 14px;
-  background:rgba(200,168,75,0.1);
-  border:1px solid rgba(200,168,75,0.35);
-  border-radius:20px;
-  font-family:'Space Mono',monospace;font-size:10px;
-  letter-spacing:2px;color:var(--gold);
-  margin-bottom:16px;
-}
-.coming-soon-badge::before{
-  content:'';width:6px;height:6px;border-radius:50%;
-  background:var(--gold);animation:pulseDot 1.6s ease infinite;
-}
-@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.3}}
-
-.ai-features{
-  display:flex;flex-direction:column;gap:10px;margin-top:18px;
-}
-.ai-feature{
-  display:flex;align-items:flex-start;gap:12px;
-  font-size:13px;color:var(--text-muted);line-height:1.55;
-}
-.ai-feature-icon{
-  width:22px;height:22px;border-radius:50%;
-  background:rgba(200,168,75,0.1);border:1px solid rgba(200,168,75,0.3);
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;margin-top:1px;
-}
-.ai-feature-icon svg{width:11px;height:11px;stroke:var(--gold);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
 
 /* ── Subscribe form ── */
 .promo-subscribe{
@@ -1831,7 +1944,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   border-radius:5px;
   padding:13px 16px;
   color:var(--white);
-  font-family:'DM Sans',sans-serif;font-size:14px;
+  font-family:'Montserrat',sans-serif;font-size:14px;
   transition:border-color .2s,background .2s;
   outline:none;
 }
@@ -1844,14 +1957,14 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   background:var(--cyan);color:var(--black);
   border:none;border-radius:5px;
   padding:13px 26px;
-  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;
+  font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;
   cursor:pointer;white-space:nowrap;
   transition:background .2s,transform .15s;
   letter-spacing:.3px;
 }
 .btn-cyan:hover{background:var(--cyan-light);transform:translateY(-1px);}
 .subscribe-note{
-  font-family:'Space Mono',monospace;font-size:10px;
+  font-family:'Montserrat',sans-serif;font-size:12px;
   letter-spacing:1px;color:var(--text-muted);
 }
 .subscribe-perks{
@@ -1911,42 +2024,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
           <div class="promo-free-badge">100% FREE</div>
           <br>
           <a href="erthdot-tools.html" class="btn-cyan" style="display:inline-block;text-decoration:none;">Open Tools &rarr;</a>
-          <p style="font-size:11px;color:var(--text-muted);margin-top:12px;font-family:'Space Mono',monospace;letter-spacing:1px;">No account needed</p>
-        </div>
-      </div>
-
-      <!-- AI WHATSAPP SECRETARY CARD -->
-      <div class="promo-card" style="grid-column:1 / -1;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;">
-          <div>
-            <div class="coming-soon-badge">Coming Soon</div>
-            <div class="promo-title">WhatsApp <span style="color:var(--gold);">AI Secretary</span></div>
-            <p class="promo-body">Your business, always on. Our AI-powered WhatsApp agent answers customer questions, generates accurate quotations, and handles enquiries 24/7 — even when you're out of network, in a meeting, or simply offline.</p>
-            <p class="promo-body" style="margin-top:-10px;">Built for Zambian businesses that want to stay connected to their customers without being chained to their phones. The AI knows your pricing, your services, and your brand voice — so every reply sounds like you.</p>
-          </div>
-          <div>
-            <div class="ai-features">
-              <div class="ai-feature">
-                <div class="ai-feature-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-                <div><strong style="color:var(--white);display:block;margin-bottom:2px;">Instant FAQ Replies</strong>Automatically answers your most common customer questions — pricing, turnaround times, what you offer — in seconds.</div>
-              </div>
-              <div class="ai-feature">
-                <div class="ai-feature-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-                <div><strong style="color:var(--white);display:block;margin-bottom:2px;">Live Quotation Engine</strong>Customers describe what they need; the AI pulls your real pricing and sends a professional quote — no back-and-forth needed.</div>
-              </div>
-              <div class="ai-feature">
-                <div class="ai-feature-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-                <div><strong style="color:var(--white);display:block;margin-bottom:2px;">24 / 7 Availability</strong>Never miss a lead. When you're out of coverage or after hours, the secretary keeps working — every enquiry gets a response.</div>
-              </div>
-              <div class="ai-feature">
-                <div class="ai-feature-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-                <div><strong style="color:var(--white);display:block;margin-bottom:2px;">Your Brand Voice</strong>Trained on your business — your tone, your prices, your services. Customers won't know it's AI unless you tell them.</div>
-              </div>
-            </div>
-            <div style="margin-top:24px;padding:16px 20px;background:rgba(200,168,75,0.06);border:1px solid rgba(200,168,75,0.2);border-radius:8px;">
-              <p style="font-size:13px;color:var(--text-muted);line-height:1.65;">Be first in line when we launch — subscribe below to get early access pricing and launch updates.</p>
-            </div>
-          </div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:12px;font-family:'Montserrat',sans-serif;letter-spacing:1px;">No account needed</p>
         </div>
       </div>
 
@@ -1957,7 +2035,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
       <div class="subscribe-text">
         <div class="promo-eyebrow">Stay in the Loop</div>
         <div class="promo-title">Join the <span style="color:var(--cyan-light);">Promo Wishlist</span></div>
-        <p>Get early access to the AI Secretary, exclusive launch discounts, free design tips, and Erthdot promotions — straight to your inbox. No spam, ever.</p>
+        <p>Early access, launch discounts, and free design tips — no spam.</p>
         <div class="subscribe-perks" style="margin-top:16px;">
           <span class="subscribe-perk">Early access pricing</span>
           <span class="subscribe-perk">Launch-day discounts</span>
@@ -2045,10 +2123,11 @@ async function handleSubscribe(){
       </div>
       <div class="footer-col">
         <h4>Services</h4>
-        <a href="#services">Logo Design</a>
-        <a href="#services">Company Brand Kits</a>
-        <a href="#services">Social Media Mgmt</a>
-        <a href="#services">Stationery</a>
+        <a href="services.html#logos">Logo Design</a>
+        <a href="services.html#brandkits">Company Brand Kits</a>
+        <a href="services.html#social">Social Media Mgmt</a>
+        <a href="services.html#websites">Web Building</a>
+        <a href="services.html#brandkits">Stationery</a>
       </div>
       <div class="footer-col">
         <h4>Client Portal</h4>
@@ -2084,6 +2163,7 @@ async function handleSubscribe(){
         <option value="logo">Logo Design</option>
         <option value="brandkit">Company Brand Kits</option>
         <option value="social">Social Media Management</option>
+        <option value="website">Web Building</option>
         <option value="ala">A La Carte Stationery</option>
       </select>
     </div>
@@ -2132,7 +2212,32 @@ async function handleSubscribe(){
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
   geo.setAttribute('color', new THREE.BufferAttribute(colors,3));
-  const mat = new THREE.PointsMaterial({size:.18, vertexColors:true, transparent:true, opacity:.7});
+  // Point sprites render as hard-edged squares by default, and the renderer's
+  // antialias flag doesn't apply to them. Drawing a soft radial falloff into a
+  // small canvas and using it as the sprite map gives round, feathered points.
+  function makeParticleSprite(){
+    const c = document.createElement('canvas');
+    c.width = c.height = 64;
+    const g = c.getContext('2d');
+    const grd = g.createRadialGradient(32,32,0,32,32,32);
+    grd.addColorStop(0,   'rgba(255,255,255,1)');
+    grd.addColorStop(0.35,'rgba(255,255,255,0.85)');
+    grd.addColorStop(0.7, 'rgba(255,255,255,0.25)');
+    grd.addColorStop(1,   'rgba(255,255,255,0)');
+    g.fillStyle = grd;
+    g.fillRect(0,0,64,64);
+    const tex = new THREE.CanvasTexture(c);
+    tex.minFilter = THREE.LinearMipMapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
+    return tex;
+  }
+  const mat = new THREE.PointsMaterial({
+    size:.38, vertexColors:true, transparent:true, opacity:.65,
+    map: makeParticleSprite(),
+    depthWrite:false,
+    blending: THREE.AdditiveBlending
+  });
   const particles = new THREE.Points(geo, mat);
   scene.add(particles);
 
@@ -2300,6 +2405,27 @@ const io = new IntersectionObserver(entries=>{
 },{threshold:.12});
 reveals.forEach(r=>io.observe(r));
 
+// ─── NAV SCROLL-SPY ────────────────────────────────────
+// Highlights the nav link for whichever section is currently in view, so
+// it's always clear where you are on the page.
+(function(){
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if (!navAnchors.length) return;
+  const sections = navAnchors
+    .map(a => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  if (!sections.length) return;
+  const spyIO = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navAnchors.forEach(a => a.classList.remove('active'));
+      const match = navAnchors.find(a => a.getAttribute('href') === '#' + entry.target.id);
+      if (match) match.classList.add('active');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  sections.forEach(s => spyIO.observe(s));
+})();
+
 // ─── CARD GLOW ─────────────────────────────────────────
 function cardGlow(e,el){
   const r=el.getBoundingClientRect();
@@ -2370,8 +2496,9 @@ document.addEventListener('DOMContentLoaded',function(){
 // ─── QUOTE MODAL ───────────────────────────────────────
 const packages={
   logo:[{name:'Identity Lite',price:'K1,500',num:1500},{name:'Startup Foundation',price:'K4,000',num:4000},{name:'Corporate Growth Suite',price:'K9,500',num:9500},{name:'Elite Executive',price:'K17,500+',num:17500}],
-  brandkit:[{name:'Foundation Kit',price:'K800',num:800},{name:'Professional Kit',price:'K1,600',num:1600},{name:'Identity Kit',price:'K2,300',num:2300},{name:'Full Suite Kit',price:'K3,500',num:3500}],
+  brandkit:[{name:'Foundation Kit',price:'K950',num:950},{name:'Company Profile',price:'K1,500',num:1500},{name:'Professional Kit',price:'K1,900',num:1900},{name:'Identity Kit',price:'K2,300',num:2300},{name:'Full Suite Kit',price:'K3,500',num:3500}],
   social:[{name:'Starter Sprint — 1 month',price:'K5,000',num:5000},{name:'Growth Momentum — 2 months',price:'K9,400',num:9400},{name:'Market Authority — 4 months',price:'K17,000',num:17000}],
+  website:[{name:'Website Basic',price:'K7,500',num:7500}],
   ala:[{name:'Stationery Quick-Pack',price:'K350',num:350},{name:'Business Card Design',price:'K150',num:150},{name:'Letterhead / Invoice / Quote',price:'Enquire',num:0}]
 };
 function openQuoteModal(){
@@ -2429,6 +2556,20 @@ function selectPackage(cat,name,price,num){
   setTimeout(()=>{document.querySelectorAll('.pkg-option').forEach(el=>{if(el.querySelector('.pkg-name').textContent===name)el.click();});},80);
 }
 
+// ─── DEEP LINK FROM SERVICES/SHOP PAGE ─────────────────
+// services.html "Select & Book" buttons send ?svc=cat&name=..&price=..&num=..#book
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  const svc = params.get('svc');
+  if(!svc) return;
+  const name = params.get('name')||'';
+  const price = params.get('price')||'';
+  const num = parseInt(params.get('num'))||0;
+  window.addEventListener('DOMContentLoaded', ()=>{
+    setTimeout(()=>selectPackage(svc,name,price,num), 400);
+  });
+})();
+
 // ─── BOOKING ───────────────────────────────────────────
 function submitBooking(){
   const name=document.getElementById('bookingName').value.trim();
@@ -2439,19 +2580,35 @@ function submitBooking(){
   if(!selectedDate){showToast('Please select a date from the calendar.');return;}
   const dateStr=monthNames[currentDate.getMonth()]+' '+selectedDate+', '+currentDate.getFullYear();
 
-  // ── Save booking to localStorage so Creator Dashboard can see it ──
+  // ── Save booking to Firestore so the Creator Dashboard sees it on ANY
+  //    device — localStorage only persisted on the visitor's own phone/
+  //    browser, which the designer's dashboard (a different device) never
+  //    reads, so bookings never actually reached the dashboard before. ──
+  const bookingId = 'BK-'+Date.now();
   const booking = {
-    id: 'BK-'+Date.now(),
+    id: bookingId,
     name, phone, service, brief,
     date: dateStr,
     submittedAt: new Date().toISOString(),
     status: 'Pending'
   };
-  try {
-    const existing = JSON.parse(localStorage.getItem('erthdot_bookings')||'[]');
-    existing.unshift(booking);
-    localStorage.setItem('erthdot_bookings', JSON.stringify(existing));
-  } catch(e){ console.warn('Could not save booking locally:', e); }
+  (async () => {
+    try {
+      if (!window.__firestoreDb || !window.__firestoreAPI) throw new Error('Firestore not ready');
+      const { doc, setDoc } = window.__firestoreAPI;
+      await setDoc(doc(window.__firestoreDb, 'bookings', bookingId), booking);
+    } catch(e) {
+      console.warn('Could not save booking to Firestore, falling back to local only:', e);
+      // Fallback so the visitor's own submission isn't silently lost if
+      // Firestore is briefly unreachable — the designer can still recover
+      // it by asking the client, and it avoids a false "success" then loss.
+      try {
+        const existing = JSON.parse(localStorage.getItem('erthdot_bookings')||'[]');
+        existing.unshift(booking);
+        localStorage.setItem('erthdot_bookings', JSON.stringify(existing));
+      } catch(e2){ console.warn('Could not save booking locally either:', e2); }
+    }
+  })();
 
   // Clear form fields
   document.getElementById('bookingName').value='';
@@ -2467,45 +2624,56 @@ function submitBooking(){
   },1000);
 }
 
-// ─── MULTI-PROJECT SLIDER ─────────────────────────────
-const demoProjects = [
-  {
-    id:'ERT-2604-007', client:'Chanda Mwale',
-    pkg:'Startup Foundation', pct:65, status:'In Progress',
-    statusColor:'var(--green-light)',
-    stages:[
-      {name:'Requirements Gathered',    status:'done',   date:'Apr 18'},
-      {name:'Concept Design Started',   status:'done',   date:'Apr 19'},
-      {name:'First Draft — Under Review',status:'active', date:'Now'},
-      {name:'Revisions & Refinement',    status:'pending',date:'—'},
-      {name:'Final Files Delivered',     status:'pending',date:'—'},
-    ]
-  },
-  {
-    id:'ERT-2604-008', client:'Lufuno Brands',
-    pkg:'Corporate Growth Suite', pct:30, status:'In Progress',
-    statusColor:'var(--green-light)',
-    stages:[
-      {name:'Brief & Brand Assets',      status:'done',   date:'Apr 20'},
-      {name:'Mood Board & Direction',    status:'active', date:'Now'},
-      {name:'Logo Concept Development',  status:'pending',date:'—'},
-      {name:'Full Communication Set',    status:'pending',date:'—'},
-      {name:'Brand Kit Delivery',        status:'pending',date:'—'},
-    ]
-  },
-  {
-    id:'ERT-2604-009', client:'Zima Ventures',
-    pkg:'Identity Lite', pct:90, status:'Final Review',
-    statusColor:'var(--gold)',
-    stages:[
-      {name:'Brief & Assets Collected',  status:'done',   date:'Apr 15'},
-      {name:'2 Logo Concepts Drafted',   status:'done',   date:'Apr 16'},
-      {name:'Client Review Round 1',     status:'done',   date:'Apr 18'},
-      {name:'Final Refinement',          status:'active', date:'Now'},
-      {name:'Files Packaged & Sent',     status:'pending',date:'—'},
-    ]
+// ─── MULTI-PROJECT SLIDER — LIVE DATA (Firestore) ──────
+// Real projects are created/edited by the designer in the Creator Dashboard
+// and saved to the "previews" Firestore collection. Only published previews
+// (p.published === true) show up here — nothing below is hardcoded/demo data.
+let demoProjects = []; // populated by loadLiveProjects(); kept name for min. diff w/ rest of file
+
+const STATUS_LABELS = {
+  progress: 'In Progress',
+  active:   'In Progress',   // dashboard writes 'active' — same meaning as 'progress'
+  review:   'Final Review',
+  done:     'Completed',
+  complete: 'Completed'      // dashboard writes 'complete' — same meaning as 'done'
+};
+const STATUS_COLORS = {
+  progress: 'var(--green-light)',
+  active:   'var(--green-light)',
+  review:   'var(--gold)',
+  done:     'var(--green-light)',
+  complete: 'var(--green-light)'
+};
+
+function mapPreviewToSlide(p) {
+  return {
+    id: p.id,
+    client: p.clientName || 'Client',
+    pkg: p.package || '—',
+    pct: p.progress || 0,
+    status: STATUS_LABELS[p.status] || p.status || 'In Progress',
+    statusColor: STATUS_COLORS[p.status] || 'var(--green-light)',
+    stages: (p.stages || []).map(s => ({ name: s.name, status: s.status, date: s.date || '—' }))
+  };
+}
+
+async function loadLiveProjects() {
+  if (!window.__firestoreDb || !window.__firestoreAPI) return [];
+  try {
+    const { getDocs, collection, query, where } = window.__firestoreAPI;
+    // Only published projects are publicly readable (Firestore rules), so ask for exactly those.
+    const q = query(collection(window.__firestoreDb, 'previews'), where('published', '==', true));
+    const snap = await getDocs(q);
+    return snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(p => p.published)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+      .map(mapPreviewToSlide);
+  } catch (e) {
+    console.error('loadLiveProjects failed', e);
+    return [];
   }
-];
+}
 
 let currentSlide = 0;
 
@@ -2524,7 +2692,7 @@ function buildSlide(p) {
       <div class="tracker-header">
         <div>
           <div class="tracker-id">PROJECT #${p.id}</div>
-          <div style="font-size:13px;color:rgba(255,255,255,.55);margin-top:2px;">${p.pkg}</div>
+          <div class="pkg-badge" style="margin-top:6px;">${p.pkg}</div>
         </div>
         <div class="tracker-status" style="border-color:${p.statusColor};color:${p.statusColor};">&#9679; ${p.status}</div>
       </div>
@@ -2534,7 +2702,7 @@ function buildSlide(p) {
         </div>
         <div class="progress-label"><span>Overall Progress</span><span style="color:${p.statusColor};">${p.pct}%</span></div>
         <div class="progress-bar">
-          <div class="progress-fill" style="width:${p.pct}%;background:linear-gradient(90deg,var(--green-dark),${p.statusColor});"></div>
+          <div class="progress-fill" style="width:${p.pct}%;background:${p.statusColor};"></div>
         </div>
         <div class="stages-list">
           ${p.stages.map(s => `
@@ -2549,13 +2717,13 @@ function buildSlide(p) {
             <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             Copy Link
           </button>
-          <button class="tracker-btn" onclick="installPWA()">
+          <button class="tracker-btn" onclick="installPWA('${p.id}')">
             <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
             Add to Phone
           </button>
         </div>
         <div class="link-box">
-          <div class="link-url">erthdot.com/track/${p.id}</div>
+          <div class="link-url">erthdot.com/client-preview.html?id=${p.id}</div>
           <button class="copy-btn" onclick="copyLink('${p.id}')">Copy</button>
         </div>
         <div class="expiry">Link auto-archives 30 days after project sign-off.</div>
@@ -2569,6 +2737,16 @@ function buildSlider() {
   const dots  = document.getElementById('projDots');
   const thumbs = document.getElementById('projThumbStrip');
   if (!track) return;
+
+  if (!demoProjects.length) {
+    track.innerHTML = `<div class="proj-slide"><div class="tracker-demo" style="display:flex;align-items:center;justify-content:center;min-height:280px;text-align:center;padding:32px;">
+      <p style="color:var(--text-muted);font-size:14px;">No active projects yet. Once your designer publishes your project, it'll appear here — or use the lookup on the right with your project code.</p>
+    </div></div>`;
+    dots.innerHTML = ''; thumbs.innerHTML = '';
+    const counter = document.getElementById('projCounter');
+    if (counter) counter.textContent = '0 / 0';
+    return;
+  }
 
   track.innerHTML  = demoProjects.map(p => buildSlide(p)).join('');
   dots.innerHTML   = demoProjects.map((_,i) => `<div class="proj-dot${i===0?' active':''}" onclick="goToSlide(${i})"></div>`).join('');
@@ -2643,42 +2821,58 @@ document.addEventListener('keydown', e => {
   }, {passive:true});
 })();
 
-buildSlider();
+// Build slider once Firestore is ready, then refresh live data
+async function initLiveTracker() {
+  demoProjects = await loadLiveProjects();
+  currentSlide = 0;
+  buildSlider();
+}
+window.addEventListener('firestoreReady', initLiveTracker);
+buildSlider(); // render empty/loading state immediately, replaced once Firestore resolves
 
 // ─── TRACKER HELPERS ──────────────────────────────────
-function copyTrackerLink(){ copyLink('ERT-2604-007'); }
-function lookupProject(){
+function copyTrackerLink(){ if(demoProjects[0]) copyLink(demoProjects[0].id); }
+
+async function lookupProject(){
   const c=document.getElementById('projectCodeInput').value.trim();
   if(!c){showToast('Please enter your project code.');return;}
 
-  // 1. Search live projects saved by Creator Dashboard
-  try {
-    const saved = JSON.parse(localStorage.getItem('erthdot_projects')||'[]');
-    const match = saved.find(p => (p.id||'').toLowerCase()===c.toLowerCase());
-    if(match){
-      showToast('✓ Project '+c+' found. Progress: '+(match.pct||0)+'%');
-      document.getElementById('tracker').scrollIntoView({behavior:'smooth'});
-      return;
-    }
-  } catch(e){}
-
-  // 2. Fall back to demo projects in the slider
+  // 1. Check the slider — projects already loaded from Firestore
   const idx = demoProjects.findIndex(p => p.id.toLowerCase() === c.toLowerCase());
-  if(idx >= 0){ goToSlide(idx); document.getElementById('tracker').scrollIntoView({behavior:'smooth'}); showToast('Found — showing project '+c); }
-  else { showToast('No project found for code "'+c+'". Double-check the code from your confirmation message.'); }
+  if(idx >= 0){ goToSlide(idx); document.getElementById('tracker').scrollIntoView({behavior:'smooth'}); showToast('Found — showing project '+c); return; }
+
+  // 2. Not in the slider (e.g. unpublished or older project) — query Firestore directly
+  if (window.__firestoreDb && window.__firestoreAPI) {
+    try {
+      const { doc, getDoc } = window.__firestoreAPI;
+      const snap = await getDoc(doc(window.__firestoreDb, 'previews', c.toUpperCase()));
+      if (snap.exists()) {
+        window.location.href = `client-preview.html?id=${encodeURIComponent(c.toUpperCase())}`;
+        return;
+      }
+    } catch(e){ console.error('lookupProject firestore error', e); }
+  }
+
+  showToast('No project found for code "'+c+'". Double-check the code from your confirmation message.');
 }
+
 function sendOTP(){
   const p=document.getElementById('trackPhone').value.trim();
   if(!p){showToast('Please enter your phone number.');return;}
-  // Look up bookings by phone to confirm we have a record
-  try {
-    const bookings = JSON.parse(localStorage.getItem('erthdot_bookings')||'[]');
-    const found = bookings.find(b => b.phone.replace(/\s/g,'')===p.replace(/\s/g,''));
-    if(found){ showToast('Your booking was found. Project link will be sent to your WhatsApp!'); }
-    else { showToast('Phone number not found. Please use the number you booked with.'); return; }
-  } catch(e){ showToast('Project link sent to your WhatsApp!'); }
+  const clean = p.replace(/\s/g,'');
+  const msg = encodeURIComponent(`Hi, I'd like my Erthdot project tracker link. My number used to book: ${clean}`);
+  window.open(`https://wa.me/260971009632?text=${msg}`, '_blank');
+  showToast('Opening WhatsApp — send the message and we\'ll reply with your link.');
 }
-function installPWA(){showToast('Open your project link on mobile > Share > Add to Home Screen.');}
+
+function installPWA(id){
+  const targetId = id || (demoProjects[0] && demoProjects[0].id);
+  if (targetId) {
+    window.location.href = `client-preview.html?id=${encodeURIComponent(targetId)}`;
+    return;
+  }
+  showToast('Open your project link on mobile > Share > Add to Home Screen.');
+}
 function showToast(msg){
   const t=document.getElementById('toast');
   document.getElementById('toastMsg').textContent=msg;
@@ -2691,39 +2885,56 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
   });
 });
 
-// ─── FORMAT-AGNOSTIC GALLERY IMAGE FALLBACK ──────────────────────────────────
-// If an image fails to load, automatically try other common formats in order.
-// This means you can drop any image format into /project/ and it will just work.
+// ─── FORMAT-AGNOSTIC IMAGE FALLBACK (whole site) ─────────────────────────────
+// Any <img> pointing into projects/ (or project/) that fails to load is retried
+// with every other common format — and the sibling folder name — until one works.
+// Uses a capture-phase listener, so it also covers images added later by scripts.
 (function(){
-  const FORMATS = ['avif','webp','png','jpg','jpeg','svg'];
+  const EXTS = ['avif','webp','jpg','jpeg','png','gif','svg','JPG','JPEG','PNG','WEBP','AVIF','GIF'];
+  const RE   = /^(?:\.\/)?(projects?)\/(.*)\.([A-Za-z0-9]+)(\?.*)?$/;
 
-  function tryNextFormat(img) {
-    const src = img.src;
-    // Extract current extension
-    const match = src.match(/^(.*\.)([\w]+)(\?.*)?$/);
-    if (!match) return;
-    const base = match[1];  // path up to and including last dot
-    const ext  = match[2].toLowerCase();
-    const query = match[3] || '';
-
-    const currentIdx = FORMATS.indexOf(ext);
-    if (currentIdx === -1 || currentIdx === FORMATS.length - 1) {
-      // No more formats to try — show a styled placeholder
-      img.onerror = null;
-      img.style.opacity = '0.15';
-      img.alt = img.alt + ' (not found)';
-      return;
-    }
-
-    const nextExt = FORMATS[currentIdx + 1];
-    img.onerror = () => tryNextFormat(img);
-    img.src = base + nextExt + query;
+  function candidates(folder, name) {
+    const other = folder === 'projects' ? 'project' : 'projects';
+    const list = [];
+    [folder, other].forEach(f => EXTS.forEach(e => list.push(f + '/' + name + '.' + e)));
+    return list;
   }
 
-  // Attach fallback to all gallery images
-  document.querySelectorAll('#galTrack img').forEach(img => {
-    img.onerror = () => tryNextFormat(img);
-  });
+  document.addEventListener('error', function(ev){
+    const img = ev.target;
+    if (!img || img.tagName !== 'IMG') return;
+    const m = (img.getAttribute('src') || '').match(RE);
+    if (!m) return;
+    const tried = new Set((img.dataset.tried || '').split('|').filter(Boolean));
+    tried.add(m[1] + '/' + m[2] + '.' + m[3]);
+    const next = candidates(m[1], m[2]).find(p => !tried.has(p));
+    if (!next) {
+      img.style.opacity = '0.15';
+      img.alt = (img.alt || '') + ' (not found)';
+      return;
+    }
+    tried.add(next);
+    img.dataset.tried = Array.from(tried).join('|');
+    img.src = next + (m[4] || '');
+  }, true);
+
+  // Gallery section background photo: if the CSS file name doesn't exist, try other formats.
+  (function(){
+    const g = document.getElementById('gallery');
+    if (!g) return;
+    const cs = getComputedStyle(g).backgroundImage;
+    const mm = cs && cs.match(/url\(["']?(.*?)["']?\)/);
+    if (!mm) return;
+    const probe = src => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; });
+    probe(mm[1]).then(async ok => {
+      if (ok) return;
+      const bases = ['projects/gallery-atmosphere', 'project/gallery-atmosphere'];
+      for (const b of bases) for (const e of EXTS) {
+        const src = b + '.' + e;
+        if (await probe(src)) { g.style.backgroundImage = "url('" + src + "')"; return; }
+      }
+    });
+  })();
 })();
 </script>
 
@@ -2735,16 +2946,37 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
     <div class="modal-title">View Your Project</div>
     <div class="modal-sub" style="margin-bottom:22px;">Enter the preview link or ID sent to you by your designer.</div>
     <input type="text" id="clientPreviewInput"
-      style="width:100%; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text); padding:12px 16px; border-radius:6px; font-family:'Space Mono',monospace; font-size:12px; letter-spacing:1px; outline:none; margin-bottom:14px;"
+      style="width:100%; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text); padding:12px 16px; border-radius:6px; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:1px; outline:none; margin-bottom:14px;"
       placeholder="Paste your link or ID here..."
       onkeydown="if(event.key==='Enter') goToClientPreview()">
     <button onclick="goToClientPreview()"
-      style="width:100%; padding:13px; background:var(--green); color:#fff; border:none; border-radius:6px; font-family:'DM Sans',sans-serif; font-weight:600; font-size:14px; cursor:pointer; transition:background .2s;"
+      style="width:100%; padding:13px; background:var(--green); color:#fff; border:none; border-radius:6px; font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; cursor:pointer; transition:background .2s;"
       onmouseover="this.style.background='var(--green-light)'" onmouseout="this.style.background='var(--green)'">
       Open Preview →
     </button>
-    <div style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-top:16px;">Your link looks like: erthdot.com/client-preview.html?id=PV-XXXXX</div>
+    <div style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-top:16px;">Your link looks like: erthdot.com/client-preview.html?id=PV-XXXXX</div>
   </div>
 </div>
+
+<!-- FIREBASE MODULE — same project as Creator Dashboard, so the tracker
+     above reads real, live projects instead of demo data -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, doc, getDocs, getDoc, setDoc, addDoc, query, orderBy, where }
+    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey:            "AIzaSyCyuxzP6OcMNi7MW9cua9ZspvJzAcW-Pjc",
+    authDomain:        "erthdot26-website.firebaseapp.com",
+    projectId:         "erthdot26-website",
+    storageBucket:     "erthdot26-website.firebasestorage.app",
+    messagingSenderId: "597989992823",
+    appId:             "1:597989992823:web:2f5704da8f7e52c0715972"
+  });
+
+  window.__firestoreDb  = getFirestore(app);
+  window.__firestoreAPI = { collection, doc, getDocs, getDoc, setDoc, addDoc, query, orderBy, where };
+  window.dispatchEvent(new Event("firestoreReady"));
+</script>
 </body>
 </html>
