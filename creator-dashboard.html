@@ -10,13 +10,6 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Erthdot — Creator Dashboard</title>
-
-<!-- INSTALLABLE ADMIN APP — designer's mobile control panel -->
-<link rel="manifest" href="dashboard-manifest.json">
-<meta name="theme-color" content="#090909">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Erthdot Studio">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -167,22 +160,6 @@
   .form-label { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; display: block; }
   .form-input, .form-select, .form-textarea { width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; transition: border-color 0.2s; }
   .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--green); }
-  .quote-totals { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-top: 16px; }
-  .quote-totals-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-muted); padding: 5px 0; }
-  .quote-totals-row span:last-child { color: var(--text); font-family: 'Space Mono', monospace; }
-  .quote-totals-grand { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 10px; font-size: 15px; }
-  .quote-totals-grand span { color: var(--white) !important; font-weight: 700; }
-  .quote-totals-grand span:last-child { color: var(--green-light) !important; }
-  .qitem-input { width: 100%; padding: 6px 8px; background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 12px; }
-  .qitem-del { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 15px; }
-  .qitem-del:hover { color: var(--red); }
-  .qh-card { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
-  .qh-card-title { font-size: 13px; color: var(--white); font-weight: 600; margin-bottom: 2px; }
-  .qh-card-meta { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
-  .qh-card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
-  .qh-card-actions button { background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 4px; padding: 4px 8px; font-size: 11px; cursor: pointer; }
-  .qh-card-actions button:hover { border-color: var(--green); color: var(--green-light); }
-  @media (max-width: 900px) { .quote-grid { grid-template-columns: 1fr !important; } }
   .form-select option { background: var(--off-black); }
   .form-textarea { min-height: 80px; resize: vertical; }
 
@@ -251,8 +228,6 @@
   .pv-card-title { font-family:'Bebas Neue',sans-serif; font-size:17px; letter-spacing:1px; color:var(--white); margin-bottom:2px; }
   .pv-card-client { font-size:12px; color:var(--text-muted); }
   .pv-pub-badge { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; padding:3px 9px; border-radius:3px; text-transform:uppercase; flex-shrink:0; margin-top:2px; }
-  .pkg-badge{display:inline-flex;align-items:center;gap:5px;background:#ffffff;color:#12120f;font-family:'Space Mono',monospace;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:16px;border:1px solid var(--green-light,#22a060);box-shadow:0 2px 10px rgba(255,255,255,.12);white-space:nowrap;}
-  .pkg-badge::before{content:'◆';font-size:7px;color:var(--green-light,#22a060);}
   .pv-pub-badge.live { background:rgba(34,160,96,0.1); color:var(--green-light); border:1px solid rgba(34,160,96,0.2); }
   .pv-pub-badge.draft { background:rgba(100,100,100,0.08); color:var(--text-muted); border:1px solid var(--border); }
   .pv-card-body { padding:10px 18px; }
@@ -286,23 +261,13 @@
 
   @media (max-width: 1100px) { .stats-row { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 860px) {
-    .sidebar { transform: translateX(-100%); transition: 0.3s; z-index: 10000; }
-    .sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,.5); }
+    .sidebar { transform: translateX(-100%); transition: 0.3s; }
+    .sidebar.open { transform: translateX(0); }
     .main { margin-left: 0; }
     .editor-grid, .two-col { grid-template-columns: 1fr; }
     .topbar { padding: 14px 20px; }
     .content { padding: 20px; }
-    #menuToggle { display: flex !important; align-items:center; justify-content:center; }
-    .stats-row { grid-template-columns: 1fr 1fr !important; }
-    table { display: block; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
-    .quote-grid { grid-template-columns: 1fr !important; }
   }
-  @media (max-width: 860px) {
-    /* dim backdrop behind the open sidebar so it reads as an overlay, not a layout shift */
-    .sidebar.open::after { content:''; }
-  }
-  #sidebarBackdrop { display:none; position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:9999; }
-  #sidebarBackdrop.show { display:block; }
 </style>
 </head>
 <body>
@@ -333,7 +298,6 @@
   <div class="sidebar-section-label">Tools</div>
   <ul class="sidebar-nav">
     <li><a onclick="showPage('editor')" id="nav-editor"><span class="nav-icon">✎</span> Project Editor</a></li>
-    <li><a onclick="showPage('quotes')" id="nav-quotes"><span class="nav-icon">🧾</span> Quotations</a></li>
     <li><a onclick="showPage('previews')" id="nav-previews"><span class="nav-icon">◉</span> Client Previews</a></li>
     <li><a onclick="showPage('notifications')" id="nav-notifications"><span class="nav-icon">🔔</span> Notifications</a></li>
     <li><a onclick="showPage('links')" id="nav-links"><span class="nav-icon">🔗</span> Tracker Links</a></li>
@@ -343,8 +307,6 @@
   <div class="sidebar-divider"></div>
   <ul class="sidebar-nav">
     <li><a href="index.html" target="_blank"><span class="nav-icon">↗</span> View Public Site</a></li>
-    <li id="installAppNavItem" style="display:none;"><a onclick="installDashboardApp()"><span class="nav-icon">📲</span> Install This App</a></li>
-    <li><a href="erthdot-admin.apk" download><span class="nav-icon">⬇</span> Download Admin APK</a></li>
   </ul>
 
   <div class="sidebar-user">
@@ -356,7 +318,6 @@
     <button class="logout-btn" onclick="logout()" title="Sign out">⏻</button>
   </div>
 </aside>
-<div id="sidebarBackdrop" onclick="toggleSidebar()"></div>
 
 <!-- MAIN -->
 <div class="main" id="mainContent">
@@ -371,10 +332,6 @@
       <button class="topbar-notif" onclick="showPage('notifications')">🔔<div class="notif-dot"></div></button>
       <button id="dashCheckCmsBtn" onclick="checkCmsSync()" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:8px 13px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:0.2s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">⟳ Check CMS</button>
       <button id="dashFolderBtn" onclick="dashPickFolder()" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:8px 13px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:0.2s;max-width:160px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'" title="Set repo folder to write project data offline">📁 <span id="dashFolderLabel">Set Repo Folder</span></button>
-      <button onclick="exportDashReport()" style="display:flex;align-items:center;gap:6px;background:rgba(100,180,255,0.1);border:1px solid rgba(100,180,255,0.25);color:#64b4ff;padding:8px 13px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:0.2s;" title="Download offline HTML report" onmouseover="this.style.background='rgba(100,180,255,0.2)'" onmouseout="this.style.background='rgba(100,180,255,0.1)'">
-        <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Export Report
-      </button>
       <button class="btn-sm btn-green" onclick="openNewProjectModal()">+ New Project</button>
     </div>
   </div>
@@ -465,7 +422,6 @@
               <option value="review">In Review</option>
               <option value="complete">Complete</option>
             </select>
-            <button class="btn-sm btn-outline" onclick="syncAllProjectsToLive()" title="Push every project here to the live homepage / client links — use this once after updating, to bring older projects online">↻ Sync All to Live Site</button>
             <button class="btn-sm btn-green" onclick="openNewProjectModal()">+ New</button>
           </div>
         </div>
@@ -505,6 +461,9 @@
                 <label class="form-label">Active Projects</label>
                 <select class="form-select" id="editorProjectSelect" onchange="loadProjectIntoEditor()">
                   <option value="">— Choose a project —</option>
+                  <option value="0">Chanda Mwale — ERT-2604-007</option>
+                  <option value="1">Lufuno Brands — ERT-2604-008</option>
+                  <option value="2">Zima Ventures — ERT-2604-009</option>
                 </select>
               </div>
             </div>
@@ -534,39 +493,6 @@
                   <div class="progress-val" id="editorProgressVal">65%</div>
                 </div>
               </div>
-              <div class="form-group" style="margin-top:18px; margin-bottom:0;">
-                <label class="form-label">Package / Service Name</label>
-                <select class="form-select" id="editorPkgSelect" onchange="onEditorPkgSelectChange()">
-                  <option>Identity Lite — K1,500</option>
-                  <option>Startup Foundation — K4,000</option>
-                  <option>Corporate Growth Suite — K9,500</option>
-                  <option>Elite Executive — K17,500</option>
-                  <option>Foundation Kit — K800</option>
-                  <option>Professional Kit — K1,600</option>
-                  <option>Identity Kit — K2,300</option>
-                  <option>Full Suite Kit — K3,500</option>
-                  <option>Starter Sprint — K5,000</option>
-                  <option>Growth Momentum — K9,400</option>
-                  <option>Market Authority — K17,000</option>
-                  <option value="__custom__">✏ Custom Package — type your own…</option>
-                </select>
-                <input type="text" class="form-input" id="editorPkgCustom" placeholder="e.g. Wedding Branding Bundle" style="display:none; margin-top:8px;" oninput="onEditorPkgCustomInput()">
-              </div>
-              <div class="editor-grid" style="margin-top:18px;">
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label">Total Package Price (K)</label>
-                  <input type="number" class="form-input" id="editorTotal" min="0" oninput="onPaymentEditorChange()">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label">Amount Paid (K)</label>
-                  <input type="number" class="form-input" id="editorPaid" min="0" oninput="onPaymentEditorChange()">
-                </div>
-              </div>
-              <div style="font-size:12px; color:var(--text-muted); margin-top:8px;">Balance due (shown to client): <strong id="editorBalanceOut" style="color:#fff;">K0</strong></div>
-              <div class="form-group" style="margin-top:14px; margin-bottom:0;">
-                <label class="form-label">Note to Client (shown on their tracker page)</label>
-                <textarea class="form-textarea" id="editorClientNote" placeholder="e.g. First logo concepts are ready for your review!" oninput="if(activeEditorProject) activeEditorProject.note=this.value"></textarea>
-              </div>
             </div>
           </div>
 
@@ -575,7 +501,7 @@
             <div class="panel-header"><div class="panel-title">🔗 Client Tracker Link</div></div>
             <div class="panel-body">
               <div class="link-box">
-                <div class="link-url" id="editorTrackerLink">erthdot.com/client-preview.html?id=ERT-2604-007</div>
+                <div class="link-url" id="editorTrackerLink">erthdot.com/track/ERT-2604-007</div>
                 <button class="copy-btn" onclick="copyEditorLink()">Copy</button>
               </div>
               <div class="link-actions">
@@ -583,15 +509,7 @@
                 <button class="link-action-btn" onclick="generateQR()">📷 QR Code</button>
                 <button class="link-action-btn danger" onclick="deactivateLink()">🗑 Deactivate Link</button>
               </div>
-              <div style="font-size:11px; color:var(--text-dim); margin-top:10px; font-family:'Space Mono',monospace;">This is the real, working link your client should tap. It opens live on their phone or laptop.</div>
-              <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-                <label class="form-label">Rename Project / Custom Client ID</label>
-                <div style="display:flex; gap:8px;">
-                  <input type="text" class="form-input" id="editorNewId" placeholder="e.g. CHANDA-LOGO or ERT-2604-007" style="flex:1;">
-                  <button class="link-action-btn" style="white-space:nowrap;" onclick="renameProjectId()">Rename →</button>
-                </div>
-                <div style="font-size:11px; color:var(--text-dim); margin-top:8px;">Changes the ID in the client's link (letters, numbers, dashes only). The old link stops working — send the client the new one after renaming.</div>
-              </div>
+              <div style="font-size:11px; color:var(--text-dim); margin-top:10px; font-family:'Space Mono',monospace;">Link expires on project sign-off · auto-archived after 30 days</div>
             </div>
           </div>
         </div>
@@ -694,123 +612,6 @@
       </div>
       <div class="pv-grid" id="pvGrid">
         <div class="pv-empty" id="pvEmpty" style="grid-column:1/-1;">No preview rooms yet. Create one to get started.</div>
-      </div>
-    </div>
-
-    <!-- ═══ QUOTATION GENERATOR PAGE ═══ -->
-    <div class="page" id="page-quotes">
-      <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:22px; align-items:start;" class="quote-grid">
-        <!-- BUILDER -->
-        <div class="panel">
-          <div class="panel-header"><div class="panel-title">🧾 New Quotation</div></div>
-          <div class="panel-body">
-            <div class="two-col">
-              <div class="form-group">
-                <label class="form-label">Client Name</label>
-                <input type="text" class="form-input" id="qClientName" placeholder="e.g. Chanda Mwale">
-              </div>
-              <div class="form-group">
-                <label class="form-label">Phone / WhatsApp</label>
-                <input type="tel" class="form-input" id="qClientPhone" placeholder="+260 9XX XXX XXX">
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Client Email (optional)</label>
-              <input type="email" class="form-input" id="qClientEmail" placeholder="client@email.com">
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Quick-Add From Price List</label>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <select class="form-select" id="qCategorySelect" style="flex:1; min-width:140px;" onchange="populateQuotePackageSelect()">
-                  <option value="">— Category —</option>
-                  <option value="logo">Logo Design</option>
-                  <option value="brandkit">Company Brand Kits</option>
-                  <option value="social">Social Media Management</option>
-                  <option value="ala">À La Carte Stationery</option>
-                </select>
-                <select class="form-select" id="qPackageSelect" style="flex:1.4; min-width:180px;"><option value="">— Package —</option></select>
-                <button class="btn-sm btn-green" onclick="addPackageAsQuoteItem()">+ Add</button>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Line Items</label>
-              <table class="proj-table" id="quoteItemsTable">
-                <thead><tr><th>Description</th><th style="width:70px;">Qty</th><th style="width:110px;">Unit Price (K)</th><th style="width:100px;">Line Total</th><th style="width:36px;"></th></tr></thead>
-                <tbody id="quoteItemsBody"></tbody>
-              </table>
-              <button class="btn-sm btn-outline" style="margin-top:10px;" onclick="addBlankQuoteItem()">+ Add Custom Line Item</button>
-            </div>
-
-            <div class="two-col">
-              <div class="form-group">
-                <label class="form-label">Discount</label>
-                <div style="display:flex; gap:8px;">
-                  <input type="number" class="form-input" id="qDiscountVal" placeholder="0" min="0" value="0" oninput="recalcQuoteTotals()" style="flex:1;">
-                  <select class="form-select" id="qDiscountType" style="width:90px;" onchange="recalcQuoteTotals()">
-                    <option value="pct">%</option>
-                    <option value="flat">K flat</option>
-                  </select>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="form-label">Deposit Required</label>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <input type="number" class="form-input" id="qDepositPct" placeholder="50" min="0" max="100" value="50" oninput="recalcQuoteTotals()" style="flex:1;">
-                  <span style="color:var(--text-muted); font-size:13px;">%</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Notes / Terms (optional)</label>
-              <textarea class="form-textarea" id="qNotes" rows="2" placeholder="e.g. Valid for 14 days. Turnaround begins after deposit received."></textarea>
-            </div>
-
-            <div class="form-group">
-              <div style="display:flex; align-items:center; justify-content:space-between;">
-                <label class="form-label" style="margin-bottom:0;">Studio Address (shown on the quotation)</label>
-                <label style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); cursor:pointer;">
-                  <input type="checkbox" id="qAddressEnabled" onchange="onAddressToggle()" style="cursor:pointer;"> Show on quote
-                </label>
-              </div>
-              <input type="text" class="form-input" id="qAddress" placeholder="e.g. Plot 12, Kabulonga Road, Lusaka" style="margin-top:8px;" oninput="localStorage.setItem('erthdot_address', this.value)" disabled>
-              <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">Off by default — tick the box to include your address on quotations. Saved automatically once entered.</div>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Payment Details (shown on the quotation)</label>
-              <textarea class="form-textarea" id="qPaymentDetails" rows="3" placeholder="e.g. MTN Mobile Money: 0971 009 632 (Erthdot Design Studio)&#10;Bank: Zanaco, Acc Name: Erthdot Design Studio, Acc No: 0123456789, Branch: Cairo Road" oninput="localStorage.setItem('erthdot_payment_details', this.value)"></textarea>
-              <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">Saved automatically — fills in for every future quotation until you change it.</div>
-            </div>
-
-            <div class="quote-totals">
-              <div class="quote-totals-row"><span>Subtotal</span><span id="qSubtotalOut">K0</span></div>
-              <div class="quote-totals-row"><span>Discount</span><span id="qDiscountOut">K0</span></div>
-              <div class="quote-totals-row quote-totals-grand"><span>Total</span><span id="qTotalOut">K0</span></div>
-              <div class="quote-totals-row"><span>Deposit Due Now (<span id="qDepositPctLabel">50</span>%)</span><span id="qDepositOut">K0</span></div>
-              <div class="quote-totals-row"><span>Balance on Completion</span><span id="qBalanceOut">K0</span></div>
-            </div>
-
-            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
-              <button class="btn-sm btn-green" onclick="saveQuotation()">💾 Save Quotation</button>
-              <button class="btn-sm btn-outline" onclick="copyQuoteText()">📋 Copy as Text</button>
-              <button class="btn-sm btn-outline" onclick="sendQuoteWhatsApp()">📲 Send via WhatsApp</button>
-              <button class="btn-sm btn-outline" onclick="printQuote()">🖨 Download / Print PDF</button>
-              <button class="btn-sm btn-outline" onclick="resetQuoteForm()">↺ Clear Form</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- HISTORY -->
-        <div class="panel">
-          <div class="panel-header"><div class="panel-title">Saved Quotations</div></div>
-          <div class="panel-body" style="padding:14px;">
-            <div id="quotesHistoryEmpty" style="color:var(--text-muted); font-size:13px; padding:10px 4px;">No quotations saved yet.</div>
-            <div id="quotesHistoryList" style="display:flex; flex-direction:column; gap:10px;"></div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -920,7 +721,7 @@
     </div>
     <div class="form-group">
       <label class="form-label">Service / Package</label>
-      <select class="form-select" id="npService" onchange="onNpServiceChange()">
+      <select class="form-select" id="npService">
         <option>Identity Lite — K1,500</option>
         <option>Startup Foundation — K4,000</option>
         <option>Corporate Growth Suite — K9,500</option>
@@ -932,9 +733,7 @@
         <option>Starter Sprint — K5,000</option>
         <option>Growth Momentum — K9,400</option>
         <option>Market Authority — K17,000</option>
-        <option value="__custom__">✏ Custom Package — type your own…</option>
       </select>
-      <input type="text" class="form-input" id="npServiceCustom" placeholder="e.g. Wedding Branding Bundle — K2,750" style="display:none; margin-top:8px;">
     </div>
     <div class="editor-grid">
       <div class="form-group">
@@ -947,16 +746,6 @@
           <option value="yes">Yes — 50% paid</option>
           <option value="no">No — pending</option>
         </select>
-      </div>
-    </div>
-    <div class="editor-grid">
-      <div class="form-group">
-        <label class="form-label">Total Package Price (K)</label>
-        <input type="number" class="form-input" id="npTotal" min="0" placeholder="e.g. 4000">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Amount Paid So Far (K)</label>
-        <input type="number" class="form-input" id="npPaid" min="0" placeholder="e.g. 2000">
       </div>
     </div>
     <div class="form-group">
@@ -1037,7 +826,6 @@
           <select class="form-select" id="addItemType" onchange="onAddTypeChange()">
             <option value="image">🖼 Image (URL)</option>
             <option value="video">▶ Video (URL)</option>
-            <option value="pdf">📄 File / Document (URL)</option>
             <option value="link">🔗 Link</option>
             <option value="website">🌐 Embedded Website</option>
           </select>
@@ -1050,15 +838,6 @@
       <div class="form-group" style="margin-bottom:10px;">
         <label class="form-label" id="addItemUrlLabel">URL</label>
         <input type="url" class="form-input" id="addItemUrl" placeholder="https://...">
-      </div>
-      <!-- Direct upload from device — previously the only way to add a file
-           was to paste a URL, meaning files had to already be hosted
-           somewhere else first. This uploads straight to Firebase Storage
-           and fills the URL field automatically once done. -->
-      <div class="form-group" style="margin-bottom:10px;">
-        <label class="form-label">Or upload a file from this device</label>
-        <input type="file" class="form-input" id="addItemFile" onchange="uploadPreviewFile()" accept="image/*,video/*,application/pdf">
-        <div id="addItemUploadStatus" style="font-size:11px;color:var(--text-muted);margin-top:6px;"></div>
       </div>
       <button class="btn-sm" style="background:var(--border-light); color:var(--text); border:none;" onclick="addPreviewItem()">+ Add to Preview</button>
     </div>
@@ -1089,10 +868,6 @@
     <button onclick="shareViaWhatsApp()" style="width:100%; padding:13px; background:#25d366; border:none; border-radius:6px; color:#fff; font-family:'DM Sans',sans-serif; font-weight:600; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
       <span>📲</span> Send via WhatsApp
     </button>
-    <div style="background:var(--dark-card); border:1px solid var(--border); border-radius:6px; padding:14px 16px; margin-top:14px;">
-      <div style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--green-light); text-transform:uppercase; margin-bottom:6px;">📲 Install as an app on their phone</div>
-      <div style="font-size:12px; color:var(--text-muted); line-height:1.6;">This link is a real installable shortcut. When your client opens it and taps <strong style="color:var(--text);">Add to Home Screen</strong> (iPhone) or accepts the <strong style="color:var(--text);">Install</strong> prompt (Android), it creates an icon on their phone that opens straight into THEIR project — no ID entry, ever. The WhatsApp message above already includes that instruction.</div>
-    </div>
     <div style="font-family:'Space Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--text-dim); text-transform:uppercase; text-align:center; margin-top:14px;">Anyone with this link can view the preview</div>
   </div>
 </div>
@@ -1101,58 +876,8 @@
 <div class="toast" id="toast"><span id="toastIcon"></span> <span id="toastMsg"></span></div>
 
 <script>
-// ─── INSTALL AS APP (mobile admin PWA) ─────────────────
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-}
-
-let _deferredInstallPrompt = null;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  _deferredInstallPrompt = e;
-  const item = document.getElementById('installAppNavItem');
-  if (item) item.style.display = '';
-});
-
-// iOS Safari never fires beforeinstallprompt, so the nav item stayed hidden
-// forever on iPhone and there was no way to discover "Add to Home Screen".
-// Show the item on iOS too (and skip it if already installed/standalone).
-const _isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-const _isStandalone = window.navigator.standalone === true ||
-                      window.matchMedia('(display-mode: standalone)').matches;
-if (_isIOS && !_isStandalone) {
-  const item = document.getElementById('installAppNavItem');
-  if (item) item.style.display = '';
-}
-
-async function installDashboardApp() {
-  if (_deferredInstallPrompt) {
-    _deferredInstallPrompt.prompt();
-    await _deferredInstallPrompt.userChoice;
-    _deferredInstallPrompt = null;
-    document.getElementById('installAppNavItem').style.display = 'none';
-    return;
-  }
-  // iOS Safari has no install prompt API — guide manually
-  showToast('📲', 'On iPhone: tap the Share icon, then "Add to Home Screen".');
-}
-
-window.addEventListener('appinstalled', () => {
-  const item = document.getElementById('installAppNavItem');
-  if (item) item.style.display = 'none';
-  showToast('✓', 'Erthdot Studio installed! Find it on your home screen.');
-});
-
 // ─── AUTH CHECK ─────────────────────────────────────────
 window.addEventListener('DOMContentLoaded', () => {
-  const savedPayDetails = localStorage.getItem('erthdot_payment_details');
-  if (savedPayDetails) { const el = document.getElementById('qPaymentDetails'); if (el) el.value = savedPayDetails; }
-  const savedAddress = localStorage.getItem('erthdot_address');
-  if (savedAddress) { const el = document.getElementById('qAddress'); if (el) el.value = savedAddress; }
-  if (localStorage.getItem('erthdot_address_enabled') === '1') {
-    const chk = document.getElementById('qAddressEnabled');
-    if (chk) { chk.checked = true; document.getElementById('qAddress').disabled = false; }
-  }
   setTimeout(() => {
     // Check sessionStorage first, then fall back to localStorage persistent session
     let session = sessionStorage.getItem('erthdot_creator');
@@ -1232,18 +957,16 @@ const DEFAULT_PROJECTS = [
   ]},
 ];
 
-// Local cache only. The live Firestore `previews` collection is the source of truth
-// (see hydrateProjectsFromLive) so the CMS, this dashboard and the phone app all agree.
-const DEMO_IDS = ['ERT-2604-007','ERT-2604-008','ERT-2604-009']; // old hardcoded demo seeds — never pushed live
+// Load projects from shared localStorage (synced with CMS), fallback to defaults
 function loadProjects() {
   try {
     const raw = localStorage.getItem(PROJ_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed.filter(p => !DEMO_IDS.includes(p.id));
+      if (Array.isArray(parsed) && parsed.length) return parsed;
     }
   } catch(e) {}
-  return [];
+  return JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
 }
 
 function saveProjects(arr) {
@@ -1258,12 +981,10 @@ function initDashboard() {
   renderOverviewTable();
   renderAllProjectsTable();
   renderLinksTable();
-  populateEditorSelect();
-  if (typeof renderBookings === 'function') renderBookings();
 }
 
 // ─── PAGES ───────────────────────────────────────────────
-const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', editor:'Project Editor', quotes:'Quotation Generator', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
+const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
 
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1272,13 +993,7 @@ function showPage(name) {
   const navEl = document.getElementById('nav-' + name);
   if (navEl) navEl.classList.add('active');
   document.getElementById('pageTitle').textContent = pageTitles[name] || '';
-  if (name === 'account')   populateAccountPage();
-  if (name === 'previews')  { if (typeof renderPreviews  === 'function') renderPreviews(); }
-  if (name === 'bookings')  { if (typeof renderBookings  === 'function') renderBookings(); }
-  if (name === 'editor')    populateEditorSelect();   // always fresh when navigating to editor
-  if (name === 'projects')  renderAllProjectsTable(); // refresh on tab visit
-  if (name === 'links')     renderLinksTable();
-  if (name === 'quotes')    { populateQuoteCategorySelect(); renderQuotesHistory(); }
+  if (name === 'account') populateAccountPage();
 }
 
 function populateAccountPage() {
@@ -1329,7 +1044,7 @@ function renderOverviewTable() {
   tbody.innerHTML = projects.map(p => `
     <tr>
       <td><div class="proj-name">${p.client}</div></td>
-      <td><div class="pkg-badge" style="font-size:10px;">${p.pkg}</div></td>
+      <td><div class="proj-meta" style="color:var(--text-muted);font-size:13px;">${p.pkg}</div></td>
       <td>
         <div class="mini-bar"><div class="mini-fill" style="width:${p.pct}%"></div></div>
         <div style="font-size:11px;color:var(--text-muted);margin-top:3px;">${p.pct}%</div>
@@ -1340,27 +1055,13 @@ function renderOverviewTable() {
   `).join('');
 }
 
-function populateEditorSelect(preserveId) {
-  const sel = document.getElementById('editorProjectSelect');
-  if (!sel) return;
-  const prev = preserveId || sel.value; // keep selection if possible
-  sel.innerHTML = '<option value="">— Choose a project —</option>' +
-    projects.map((p, i) => `<option value="${i}">${p.client} — ${p.id}</option>`).join('');
-  // restore previous selection by index that still matches same project id
-  if (prev !== '' && prev !== undefined) {
-    const matchIdx = projects.findIndex((p, i) => String(i) === String(prev) || p.id === prev);
-    if (matchIdx >= 0) sel.value = String(matchIdx);
-  }
-}
-
 function renderAllProjectsTable() {
   const tbody = document.getElementById('allProjectsBody');
-  populateEditorSelect();
   tbody.innerHTML = projects.map(p => `
     <tr>
       <td><div class="proj-name">${p.client}</div></td>
       <td><div class="proj-code">${p.id}</div></td>
-      <td><div class="pkg-badge" style="font-size:9px;">${p.pkg}</div></td>
+      <td><div class="proj-meta" style="color:var(--text-muted);font-size:12px;">${p.pkg}</div></td>
       <td>
         <div class="mini-bar" style="width:80px;"><div class="mini-fill" style="width:${p.pct}%"></div></div>
         <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${p.pct}%</div>
@@ -1439,52 +1140,10 @@ function loadProjectIntoEditor() {
   document.getElementById('editorProgressVal').textContent = p.pct + '%';
   const done = p.stages.filter(s => s.status === 'done').length;
   document.getElementById('editorStagesDone').textContent = `${done}/${p.stages.length}`;
-  document.getElementById('editorTrackerLink').textContent = `erthdot.com/client-preview.html?id=${p.id}`;
-  document.getElementById('editorNewId').value = '';
-  document.getElementById('editorNewId').placeholder = p.id;
-  document.getElementById('editorTotal').value = p.amountTotal || '';
-  document.getElementById('editorPaid').value  = p.amountPaid  || '';
-  document.getElementById('editorClientNote').value = p.note || '';
-  setEditorPkgField(p.pkg || '');
-  onPaymentEditorChange();
+  document.getElementById('editorTrackerLink').textContent = `erthdot.com/track/${p.id}`;
 
   renderEditorStages(p.stages);
   updateNotifPreview(p.pct, p.client, p.id);
-}
-
-function setEditorPkgField(pkgValue) {
-  const sel = document.getElementById('editorPkgSelect');
-  const custom = document.getElementById('editorPkgCustom');
-  const presetOptions = Array.from(sel.options).map(o => o.value).filter(v => v !== '__custom__');
-  if (presetOptions.includes(pkgValue)) {
-    sel.value = pkgValue;
-    custom.style.display = 'none';
-    custom.value = '';
-  } else {
-    sel.value = '__custom__';
-    custom.style.display = '';
-    custom.value = pkgValue;
-  }
-}
-function onEditorPkgSelectChange() {
-  const sel = document.getElementById('editorPkgSelect');
-  const custom = document.getElementById('editorPkgCustom');
-  custom.style.display = sel.value === '__custom__' ? '' : 'none';
-  if (sel.value === '__custom__') { custom.focus(); if (activeEditorProject) activeEditorProject.pkg = custom.value.trim(); }
-  else if (activeEditorProject) activeEditorProject.pkg = sel.value;
-}
-function onEditorPkgCustomInput() {
-  if (activeEditorProject) activeEditorProject.pkg = document.getElementById('editorPkgCustom').value.trim();
-}
-
-function onPaymentEditorChange() {
-  if (!activeEditorProject) return;
-  const total = parseFloat(document.getElementById('editorTotal').value) || 0;
-  const paid  = parseFloat(document.getElementById('editorPaid').value)  || 0;
-  activeEditorProject.amountTotal = total;
-  activeEditorProject.amountPaid  = paid;
-  const balance = Math.max(0, total - paid);
-  document.getElementById('editorBalanceOut').textContent = 'K' + balance.toLocaleString();
 }
 
 function renderEditorStages(stages) {
@@ -1541,39 +1200,14 @@ function updateNotifPreview(pct, client, id) {
     `<strong>📲 Notification Preview:</strong> "Hi ${client || 'there'}! Your Erthdot project is now <strong>${pct}%</strong> complete. Current stage: ${activeStageName}. Track your project: erthdot.com/track/${id}"`;
 }
 
-function collectEditorStages() {
-  // Read the current stage rows from the DOM and write back into activeEditorProject
-  if (!activeEditorProject) return;
-  const rows = document.querySelectorAll('#stagesEditorList .stage-row');
-  activeEditorProject.stages = Array.from(rows).map(row => {
-    const inputs = row.querySelectorAll('input');
-    const sel    = row.querySelector('select');
-    const rawStatus = sel ? sel.value.toLowerCase() : 'pending';
-    const status = rawStatus.includes('done') ? 'done'
-                 : rawStatus.includes('active') ? 'active' : 'pending';
-    return {
-      name: inputs[0] ? inputs[0].value.trim() : '',
-      pct:  inputs[1] ? parseInt(inputs[1].value) || 0 : 0,
-      status
-    };
-  });
-}
-
-async function pushProjectUpdate() {
+function pushProjectUpdate() {
   if (!activeEditorProject) { showToast('⚠', 'Select a project first.'); return; }
   const pct = document.getElementById('editorSlider').value;
   activeEditorProject.pct = parseInt(pct);
-  activeEditorProject.note = document.getElementById('editorClientNote').value.trim();
-  onPaymentEditorChange(); // captures editorTotal/editorPaid into activeEditorProject
-  collectEditorStages(); // read stage edits from DOM
-  // Write back into the projects array so the in-memory copy is updated
-  const idx = projects.findIndex(p => p.id === activeEditorProject.id);
-  if (idx >= 0) projects[idx] = activeEditorProject;
   persistProjects(); // sync to shared localStorage
   renderOverviewTable();
   renderAllProjectsTable();
-  const _ok = await syncProjectToPreview(activeEditorProject); // push live so the client's link reflects this instantly
-  if (_ok) showToast('📲', `Project saved live! Updated to ${pct}%.`);
+  showToast('📲', `Client notified! Project updated to ${pct}%.`);
 }
 
 function markProjectComplete() {
@@ -1588,33 +1222,15 @@ function markProjectComplete() {
 function openNewProjectModal() { document.getElementById('newProjectModal').classList.add('open'); }
 function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
-function onNpServiceChange() {
-  const sel = document.getElementById('npService');
-  const custom = document.getElementById('npServiceCustom');
-  custom.style.display = sel.value === '__custom__' ? '' : 'none';
-  if (sel.value === '__custom__') custom.focus();
-}
-function currentNpServiceValue() {
-  const sel = document.getElementById('npService');
-  if (sel.value === '__custom__') return document.getElementById('npServiceCustom').value.trim();
-  return sel.value;
-}
-
-async function createNewProject() {
+function createNewProject() {
   const name = document.getElementById('npName').value.trim();
   const phone = document.getElementById('npPhone').value.trim();
-  const service = currentNpServiceValue();
-  const total = parseFloat(document.getElementById('npTotal').value) || 0;
-  const paid  = parseFloat(document.getElementById('npPaid').value)  || 0;
-  const notes = document.getElementById('npNotes').value.trim();
+  const service = document.getElementById('npService').value;
   if (!name || !phone) { showToast('⚠', 'Name and phone required.'); return; }
-  if (!service) { showToast('⚠', 'Enter a package name.'); return; }
   const code = 'ERT-' + Date.now().toString().slice(-7);
   const newProj = {
     id: code, client: name, pkg: service, pct: 0, status: 'active',
     started: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),
-    createdAt: Date.now(),
-    amountTotal: total, amountPaid: paid, note: notes,
     stages: [
       {name:'Requirements Gathering', pct:10, status:'active'},
       {name:'Concept Development', pct:40, status:'pending'},
@@ -1633,27 +1249,19 @@ async function createNewProject() {
   showToast('✓', `Project created! Code: ${code}`);
   document.getElementById('npName').value = '';
   document.getElementById('npPhone').value = '';
-  document.getElementById('npServiceCustom').value = '';
-  document.getElementById('npServiceCustom').style.display = 'none';
-  document.getElementById('npService').selectedIndex = 0;
-  document.getElementById('npTotal').value = '';
-  document.getElementById('npPaid').value = '';
-  document.getElementById('npNotes').value = '';
-  await syncProjectToPreview(newProj); // pushes it live — this is what makes it appear on the homepage & client link right away
 }
 
 // ─── LINK TOOLS ──────────────────────────────────────────
-function clientLinkFor(id) { return `https://erthdot.com/client-preview.html?id=${encodeURIComponent(id)}`; }
-function copyLink(id) { navigator.clipboard.writeText(clientLinkFor(id)).then(() => showToast('📋', `Link copied for ${id}`)); }
+function copyLink(id) { navigator.clipboard.writeText(`https://erthdot.com/track/${id}`).then(() => showToast('📋', `Link copied for ${id}`)); }
 function copyEditorLink() { if (!activeEditorProject) return; copyLink(activeEditorProject.id); }
 function sendLinkWhatsApp() {
   if (!activeEditorProject) return;
-  const link = clientLinkFor(activeEditorProject.id);
-  window.open(`https://wa.me/?text=Hi! Track your Erthdot project here: ${link} — open it and tap "Add to Home Screen" to install it as an app.`, '_blank');
+  const link = `https://erthdot.com/track/${activeEditorProject.id}`;
+  window.open(`https://wa.me/?text=Hi! Track your Erthdot project here: ${link}`, '_blank');
 }
 function sendLinkForProject(id, client) {
-  const link = clientLinkFor(id);
-  window.open(`https://wa.me/?text=Hi ${client}! Track your Erthdot project here: ${link} — open it and tap "Add to Home Screen" to install it as an app.`, '_blank');
+  const link = `https://erthdot.com/track/${id}`;
+  window.open(`https://wa.me/?text=Hi ${client}! Track your Erthdot project here: ${link}`, '_blank');
 }
 function generateQR() { showToast('📷', 'QR code generation — connect a QR library in production.'); }
 function deactivateLink() {
@@ -1664,28 +1272,10 @@ function deactivateLinkForProject(id) {
   if (confirm(`Deactivate link for ${id}?`)) showToast('🗑', `Link ${id} deactivated.`);
 }
 function archiveProject(id) {
-  if (confirm(`Delete project ${id}? It will be permanently removed.`)) {
+  if (confirm(`Archive project ${id}? It will be removed from the active list.`)) {
     const idx = projects.findIndex(p => p.id === id);
-    if (idx >= 0) {
-      projects.splice(idx, 1);
-      saveProjects(projects); // persist deletion — won't come back on reload
-      deleteProjectPreview(id); // also remove the live client-facing doc
-      renderOverviewTable();
-      renderAllProjectsTable(); // also repopulates editor select
-      renderLinksTable();
-      // If the deleted project was open in the editor, clear it
-      const sel = document.getElementById('editorProjectSelect');
-      if (sel) {
-        sel.value = '';
-        activeEditorProject = null;
-      }
-      ['editorDetailsPanel','editorStagesPanel','editorLinkPanel','completePanel'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-      document.getElementById('badge-active').textContent = projects.filter(p => p.status !== 'complete').length;
-    }
-    showToast('🗑', `Project ${id} deleted.`);
+    if (idx >= 0) { projects.splice(idx, 1); renderAllProjectsTable(); renderOverviewTable(); renderLinksTable(); }
+    showToast('📁', `Project ${id} archived.`);
   }
 }
 function convertBookingToProject(name, pkg) {
@@ -1696,101 +1286,15 @@ function convertBookingToProject(name, pkg) {
   openNewProjectModal();
 }
 
+// ─── BOOKINGS — render from localStorage ────────────────
+const BOOKING_KEY = 'erthdot_bookings';
+function getBookings(){ try{ return JSON.parse(localStorage.getItem(BOOKING_KEY)||'[]'); }catch(e){ return []; } }
+function saveBookings(arr){ localStorage.setItem(BOOKING_KEY, JSON.stringify(arr)); }
 
-// ═══════════════════════════════════════
-// OFFLINE REPORT EXPORT
-// ═══════════════════════════════════════
-function exportDashReport(){
-  const projs = projects || [];
-  const bookings = _bookingsCache || []; // live Firestore bookings (loaded whenever the Bookings page was last viewed)
-  const now = new Date();
-  const dateStr = now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  const esc = s => String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const statusBadge = s => {
-    const col = s==='active'||s==='In Progress'?'#7fff7a':s==='review'||s==='Final Review'?'#ffd700':s==='complete'||s==='Complete'?'#aaa':'#888';
-    return `<span style="background:${col}22;color:${col};border:1px solid ${col}44;border-radius:3px;padding:2px 7px;font-size:10px;font-weight:600;">${esc(s)}</span>`;
-  };
-  const projRows = projs.map(p=>`<tr>
-    <td style="font-family:monospace;color:#7fff7a;">${esc(p.id)}</td>
-    <td><strong>${esc(p.client)}</strong></td>
-    <td>${esc(p.pkg)}</td>
-    <td><div style="display:flex;align-items:center;gap:8px;"><div style="flex:1;background:#222;border-radius:4px;height:6px;overflow:hidden;min-width:60px;"><div style="height:100%;background:#7fff7a;width:${p.pct}%;"></div></div><span style="font-size:11px;color:#7fff7a;">${p.pct}%</span></div></td>
-    <td>${statusBadge(p.status)}</td>
-    <td style="font-size:11px;color:#888;">${esc(p.started||'—')}</td>
-    <td style="font-size:11px;">${(p.stages||[]).map(s=>{const ic=s.status==='done'?'✓':s.status==='active'?'↻':'○';const col=s.status==='done'?'#7fff7a':s.status==='active'?'#ffd700':'#555';return `<div style="color:${col};margin-bottom:2px;">${ic} ${esc(s.name)}</div>`;}).join('')}</td>
-  </tr>`).join('');
-  const bookingRows = bookings.map(b=>`<tr>
-    <td style="font-family:monospace;font-size:11px;color:#888;">${esc(b.id||'—')}</td>
-    <td><strong>${esc(b.name)}</strong></td>
-    <td>${esc(b.phone)}</td>
-    <td>${esc(b.service)}</td>
-    <td>${esc(b.date)}</td>
-    <td>${statusBadge(b.status||'Pending')}</td>
-    <td style="font-size:11px;color:#888;">${esc((b.brief||'').slice(0,80))}</td>
-  </tr>`).join('');
-  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Erthdot Dashboard Report — ${dateStr}</title>
-<style>*{box-sizing:border-box;margin:0;padding:0;}body{font-family:'Segoe UI',system-ui,sans-serif;background:#0a0a0a;color:#e0e0e0;padding:40px;}h1{font-size:28px;margin-bottom:4px;color:#fff;}.sub{color:#777;font-size:13px;margin-bottom:40px;}h2{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#7fff7a;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #222;}section{margin-bottom:48px;}table{width:100%;border-collapse:collapse;font-size:13px;}th{text-align:left;padding:10px 14px;background:#141414;color:#888;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #222;}td{padding:12px 14px;border-bottom:1px solid #1a1a1a;vertical-align:top;}tr:hover td{background:#0f0f0f;}.empty{color:#555;font-size:13px;padding:20px 0;}@media print{body{background:#fff;color:#000;}td,th{border-color:#ddd;}h2{color:#000;}}</style>
-</head><body>
-<h1>Erthdot Studio — Dashboard Report</h1>
-<div class="sub">Generated ${dateStr} &nbsp;·&nbsp; ${projs.length} project(s) &nbsp;·&nbsp; ${bookings.length} booking(s)</div>
-<section><h2>Active Projects</h2>${projs.length?`<table><thead><tr><th>ID</th><th>Client</th><th>Package</th><th>Progress</th><th>Status</th><th>Started</th><th>Stages</th></tr></thead><tbody>${projRows}</tbody></table>`:'<div class="empty">No projects.</div>'}</section>
-<section><h2>Client Bookings</h2>${bookings.length?`<table><thead><tr><th>Booking ID</th><th>Name</th><th>Phone</th><th>Service</th><th>Date</th><th>Status</th><th>Brief</th></tr></thead><tbody>${bookingRows}</tbody></table>`:'<div class="empty">No bookings.</div>'}</section>
-</body></html>`;
-  const blob = new Blob([html],{type:'text/html'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href=url; a.download='erthdot-dashboard-report-'+now.toISOString().slice(0,10)+'.html'; a.click();
-  URL.revokeObjectURL(url);
-  showToast('📄','Report downloaded ✓');
-}
-
-// ─── BOOKINGS — read/write Firestore's `bookings` collection ─────
-// Previously this read/wrote localStorage only, which is per-device —
-// a visitor booking on their own phone never reached the dashboard on
-// the designer's separate device. Now both sides read/write the same
-// Firestore collection, same pattern as `previews`.
-let _bookingsCache = []; // last-loaded bookings, indexed same as rendered rows
-
-async function getBookings(){
-  if (!window.__firestoreDb || !window.__firestoreAPI) return _bookingsCache;
-  try {
-    const { collection, getDocs, query, orderBy } = window.__firestoreAPI;
-    const q = query(collection(window.__firestoreDb, 'bookings'), orderBy('submittedAt','desc'));
-    const snap = await getDocs(q);
-    _bookingsCache = snap.docs.map(d => ({ ...d.data(), _docId: d.id }));
-    return _bookingsCache;
-  } catch(e) {
-    console.warn('Could not load bookings from Firestore:', e);
-    return _bookingsCache;
-  }
-}
-
-async function saveBookingStatus(idx, status){
-  const b = _bookingsCache[idx];
-  if (!b) return;
-  b.status = status;
-  if (!window.__firestoreDb || !window.__firestoreAPI) return;
-  try {
-    const { doc, setDoc } = window.__firestoreAPI;
-    await setDoc(doc(window.__firestoreDb, 'bookings', b._docId || b.id), b, { merge: true });
-  } catch(e) { showToast('⚠','Could not update booking — check connection.'); }
-}
-
-async function removeBooking(idx){
-  const b = _bookingsCache[idx];
-  if (!b) return;
-  _bookingsCache.splice(idx, 1);
-  if (!window.__firestoreDb || !window.__firestoreAPI) return;
-  try {
-    const { doc, deleteDoc } = window.__firestoreAPI;
-    await deleteDoc(doc(window.__firestoreDb, 'bookings', b._docId || b.id));
-  } catch(e) { showToast('⚠','Could not delete booking — check connection.'); }
-}
-
-async function renderBookings(){
+function renderBookings(){
   const container = document.getElementById('bookings-list');
   if(!container) return;
-  const bookings = await getBookings();
+  const bookings = getBookings();
 
   // Update nav badge
   const badge = document.getElementById('badge-bookings');
@@ -1822,24 +1326,22 @@ async function renderBookings(){
     </div>`).join('');
 }
 
-async function convertBookingFromData(idx){
-  const b = _bookingsCache[idx];
+function convertBookingFromData(idx){
+  const b = getBookings()[idx];
   if(!b) return;
   document.getElementById('npName').value = b.name;
   document.getElementById('npService').value = b.service;
   openNewProjectModal();
-  await saveBookingStatus(idx, 'Confirmed');
-  renderBookings();
+  // Mark booking as confirmed
+  const arr = getBookings(); arr[idx].status='Confirmed'; saveBookings(arr); renderBookings();
 }
-async function markBookingConfirmed(idx){
-  await saveBookingStatus(idx, 'Confirmed');
-  renderBookings();
+function markBookingConfirmed(idx){
+  const arr=getBookings(); arr[idx].status='Confirmed'; saveBookings(arr); renderBookings();
   showToast('✓','Booking marked as Confirmed.');
 }
-async function deleteBooking(idx){
+function deleteBooking(idx){
   if(!confirm('Remove this booking?')) return;
-  await removeBooking(idx);
-  renderBookings();
+  const arr=getBookings(); arr.splice(idx,1); saveBookings(arr); renderBookings();
 }
 
 function markAllRead() { showToast('✓', 'All notifications marked as read.'); }
@@ -1863,103 +1365,7 @@ const PREVIEW_BASE_URL = 'https://erthdot.com/client-preview.html?id=';
 // so the regular (non-module) script functions can call it.
 // The module script at the bottom of this file sets window._db.
 
-// ── One-time / on-demand backfill: push every local Project live ──
-// Projects created before this update (or created while offline) may
-// exist only in this browser's storage. This walks the whole list and
-// syncs each one, so they all appear on the homepage and get working
-// client links without having to open and re-save each one by hand.
-async function syncAllProjectsToLive() {
-  if (!projects.length) { showToast('⚠', 'No projects to sync.'); return; }
-  if (!_db()) { showToast('⚠', 'Firebase not ready — try again in a moment.'); return; }
-  showToast('↻', `Syncing ${projects.length} project(s)…`);
-  let ok = 0;
-  for (const p of projects) {
-    try { await syncProjectToPreview(p); ok++; } catch(e) { console.error(e); }
-  }
-  showToast('✓', `Synced ${ok}/${projects.length} project(s) to the live site.`);
-}
-
 function _db() { return window.__firestoreDb; }
-
-// ── Keep a Project's client-facing preview doc in sync with Firestore ──
-// This is what makes a Project actually show up on the homepage tracker
-// and on the client's link — Projects alone only live in this browser's
-// localStorage, so without this sync a "new project" never appears live.
-// IMPORTANT: this merges with whatever's already in Firestore rather than
-// blindly overwriting — otherwise saving a Project's progress/payment would
-// silently wipe out any files/images added via the Client Previews panel,
-// and would undo a manual "Unpublish". That was the source of the preview
-// panel feeling glitchy — two flows fighting over the same document.
-async function syncProjectToPreview(p) {
-  if (!_db()) { showToast('⚠', 'Live database not ready yet — try again in a moment.'); return false; }
-  try {
-    const { doc, setDoc, getDoc } = window.__firestoreAPI;
-    const ref = doc(_db(), 'previews', p.id);
-    let existing = {};
-    try { const snap = await getDoc(ref); if (snap.exists()) existing = snap.data(); } catch(e) {}
-
-    const total = p.amountTotal || 0;
-    const paid  = p.amountPaid  || 0;
-    const data = {
-      ...existing, // preserve items/files and anything else Client Previews manages
-      clientName:   p.client,
-      projectTitle: p.pkg || existing.projectTitle || 'Design Project',
-      package:      p.pkg || '',
-      started:      p.started || existing.started || '',
-      createdAt:    p.createdAt || existing.createdAt || Date.now(),
-      progress:     p.pct || 0,
-      status:       p.status || 'active',
-      published:    (typeof existing.published === 'boolean') ? existing.published : true,
-      note:         p.note || '',
-      items:        existing.items || [],
-      linkedProjectId: p.id,
-      amountTotal:  total,
-      amountPaid:   paid,
-      balanceDue:   Math.max(0, total - paid),
-      stages:       p.stages || existing.stages || []
-    };
-    await setDoc(ref, data, { merge: true });
-    return true;
-  } catch (e) { console.error('syncProjectToPreview', e); showToast('⚠', 'NOT saved live: ' + fsErr(e)); return false; }
-}
-
-async function deleteProjectPreview(id) {
-  if (!_db()) return;
-  try {
-    const { doc, deleteDoc } = window.__firestoreAPI;
-    await deleteDoc(doc(_db(), 'previews', id));
-  } catch (e) { console.error('deleteProjectPreview', e); showToast('⚠', 'Not deleted from live site: ' + fsErr(e)); }
-}
-
-// ── Rename a project's ID / client link ──
-// Firestore doc IDs can't be edited in place, so this copies the preview
-// to a new doc under the new ID, deletes the old one, and updates the
-// project everywhere it's referenced locally.
-async function renameProjectId() {
-  if (!activeEditorProject) { showToast('⚠', 'Select a project first.'); return; }
-  const raw = document.getElementById('editorNewId').value.trim();
-  if (!raw) { showToast('⚠', 'Enter a new ID first.'); return; }
-  const newId = raw.toUpperCase().replace(/[^A-Z0-9-]/g, '-').replace(/-+/g,'-').replace(/^-|-$/g,'');
-  if (!newId) { showToast('⚠', 'Use letters, numbers and dashes only.'); return; }
-  const oldId = activeEditorProject.id;
-  if (newId === oldId) { showToast('⚠', 'That is already the current ID.'); return; }
-  if (projects.some(p => p.id === newId)) { showToast('⚠', `${newId} is already in use.`); return; }
-
-  activeEditorProject.id = newId;
-  const idx = projects.findIndex(p => p.id === oldId || p === activeEditorProject);
-  if (idx >= 0) projects[idx] = activeEditorProject;
-
-  await syncProjectToPreview(activeEditorProject); // create new doc under newId
-  await deleteProjectPreview(oldId);                // remove old doc so it 404s cleanly
-
-  persistProjects();
-  renderOverviewTable();
-  renderAllProjectsTable();
-  renderLinksTable();
-  loadProjectIntoEditor(); // refreshes editorTrackerLink, editorNewId, etc. for the renamed project
-  showToast('✓', `Renamed to ${newId} — send the client the new link.`);
-  copyLink(newId);
-}
 
 async function loadPreviews() {
   if (!_db()) return [];
@@ -1972,22 +1378,12 @@ async function loadPreviews() {
 }
 
 async function savePreview(preview) {
-  if (!_db()) { showToast('⚠','Live database not ready'); return false; }
+  if (!_db()) { showToast('⚠','Firebase not ready'); return; }
   try {
     const { doc, setDoc } = window.__firestoreAPI;
     const { id, ...data } = preview;
-    await setDoc(doc(_db(), 'previews', id), data, { merge: true });
-    // keep the matching project in step so the next project save doesn't undo this edit
-    const lp = projects.find(p => p.id === id && data.linkedProjectId === id);
-    if (lp) {
-      if (data.progress !== undefined) lp.pct = data.progress;
-      if (data.status) lp.status = data.status;
-      if (data.stages) lp.stages = JSON.parse(JSON.stringify(data.stages));
-      if (data.note !== undefined) lp.note = data.note;
-      persistProjects(); renderOverviewTable();
-    }
-    return true;
-  } catch(e) { console.error('savePreview', e); showToast('⚠','NOT saved live: ' + fsErr(e)); return false; }
+    await setDoc(doc(_db(), 'previews', id), data);
+  } catch(e) { console.error('savePreview', e); showToast('⚠','Save failed — check connection'); }
 }
 
 async function deletePreviewDoc(id) {
@@ -2066,12 +1462,9 @@ async function createPreview() {
   const projectTitle = document.getElementById('pvNewTitle').value.trim();
   if (!clientName) { showToast('⚠', 'Client name is required.'); return; }
 
+  const id    = 'PV-' + Date.now().toString(36).toUpperCase();
   const code  = document.getElementById('pvNewCode').value.trim();
   const matchedProj = code ? projects.find(p => p.id === code) : null;
-  // If this links to a real Project, reuse the Project's own doc ID so we
-  // don't end up with two separate cards (one auto-synced, one manual) for
-  // the same client — that duplication was making the panel feel broken.
-  const id = matchedProj ? matchedProj.id : ('PV-' + Date.now().toString(36).toUpperCase());
 
   const newPreview = {
     clientName,
@@ -2199,44 +1592,6 @@ function onAddTypeChange() {
     website: 'https://example.com  (embedded in iframe)'
   };
   input.placeholder = placeholders[type] || 'https://...';
-}
-
-// Uploads a file straight from the device to Firebase Storage, then fills
-// the URL field with the resulting download link so "+ Add to Preview"
-// works exactly as before — this just replaces "go host it somewhere and
-// paste the link" with a direct upload.
-async function uploadPreviewFile() {
-  const input  = document.getElementById('addItemFile');
-  const status = document.getElementById('addItemUploadStatus');
-  const file   = input.files && input.files[0];
-  if (!file) return;
-  if (!_editingPreviewData) { showToast('⚠','Open a preview to edit first.'); input.value=''; return; }
-  if (!window.__storageAPI) { status.textContent = 'Upload not available — Storage failed to load.'; input.value=''; return; }
-
-  status.textContent = `Uploading ${file.name}…`;
-  try {
-    const { storage, ref, uploadBytes, getDownloadURL } = window.__storageAPI;
-    const path = `previews/${_editingPreviewData.id}/${Date.now()}_${file.name}`;
-    const fileRef = ref(storage, path);
-    await uploadBytes(fileRef, file);
-    const url = await getDownloadURL(fileRef);
-    document.getElementById('addItemUrl').value = url;
-    // Best-guess the type from the file so the dropdown doesn't need manual fixing
-    const typeSel = document.getElementById('addItemType');
-    if (file.type.startsWith('image/')) typeSel.value = 'image';
-    else if (file.type.startsWith('video/')) typeSel.value = 'video';
-    else if (file.type === 'application/pdf') typeSel.value = 'pdf';
-    onAddTypeChange();
-    if (!document.getElementById('addItemCaption').value) {
-      document.getElementById('addItemCaption').value = file.name.replace(/\.[^.]+$/, '');
-    }
-    status.textContent = `✓ Uploaded — click "+ Add to Preview" to attach it.`;
-  } catch (e) {
-    console.error(e);
-    status.textContent = 'Upload failed: ' + e.message;
-  } finally {
-    input.value = '';
-  }
 }
 
 async function addPreviewItem() {
@@ -2376,7 +1731,7 @@ async function shareViaWhatsApp() {
   const snap = await getDoc(doc(_db(), 'previews', currentShareId));
   const p    = snap.exists() ? snap.data() : {};
   const name = p.clientName ? p.clientName.split(' ')[0] : 'there';
-  const msg  = `Hi ${name}! Your project preview from Erthdot is ready 🎉\n\nView it here: ${link}\n\nTip: open the link, then tap "Add to Home Screen" (iPhone) or "Install" (Android) to save it as an app on your phone — it'll open straight to your project every time, no ID needed.`;
+  const msg  = `Hi ${name}! Your project preview from Erthdot is ready. View it here: ${link}`;
   window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
 }
 
@@ -2385,32 +1740,42 @@ function esc(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
-// previews and bookings are triggered inside showPage directly (see definition above)
+// init previews when page shown
+const _origShowPage = showPage;
+function showPage(name) {
+  _origShowPage(name);
+  if (name === 'previews') renderPreviews();
+  if (name === 'bookings') renderBookings();
+}
 
-// bookings rendered on page nav and after initDashboard
+// ── Render bookings on initial load ──
+renderBookings();
 
 // ─── MOBILE SIDEBAR ──────────────────────────────────────
-function toggleSidebar() {
-  document.getElementById('sidebar').classList.toggle('open');
-  document.getElementById('sidebarBackdrop').classList.toggle('show');
-}
-// Close the mobile sidebar automatically after picking a page, so the nav
-// doesn't stay open covering the screen once the user has navigated.
-document.addEventListener('click', (e) => {
-  if (window.innerWidth > 860) return;
-  const link = e.target.closest('.sidebar-nav a');
-  if (link) toggleSidebar();
-});
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
 
 document.querySelectorAll('.modal-overlay').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
 });
 
 // ─── CMS SYNC CHECK ──────────────────────────────────────
-async function checkCmsSync() {
-  showToast('⟳', 'Reloading projects from the live database…');
-  const ok = await hydrateProjectsFromLive(true);
-  if (ok) showToast('✓', 'Up to date — ' + projects.length + ' project(s) (same data the CMS and client links use).');
+function checkCmsSync() {
+  // Re-load projects from shared localStorage (CMS may have updated it)
+  const refreshed = loadProjects();
+  if (JSON.stringify(refreshed) !== JSON.stringify(projects)) {
+    if (confirm('The CMS has updated project data. Pull the latest changes into your dashboard?')) {
+      projects = refreshed;
+      renderOverviewTable();
+      renderAllProjectsTable();
+      renderLinksTable();
+      showToast('✓', 'Projects updated from CMS');
+    }
+  } else {
+    // Count in each source
+    const cmsRaw = localStorage.getItem(PROJ_KEY);
+    const count = cmsRaw ? JSON.parse(cmsRaw).length : 0;
+    showToast('⟳', 'In sync — ' + count + ' project(s). Last checked now.');
+  }
 }
 
 // ─── REPO FOLDER WRITING (offline) / GITHUB API (online) ────
@@ -2492,377 +1857,6 @@ async function writeProjectsToGitHub() {
 function persistProjects() {
   saveProjects(projects);
 }
-
-// ═══════════════════════════════════════════════════════════
-// LIVE PROJECT SYNC — Firestore `previews` is the single source of truth.
-// The CMS, this dashboard and the phone app all read/write the same docs, so
-// an edit anywhere shows up everywhere (and on the client's link + homepage).
-// ═══════════════════════════════════════════════════════════
-function fsErr(e) {
-  const c = (e && e.code) || '';
-  if (c === 'permission-denied') return 'not allowed by Firestore rules — sign in with the admin account, and make sure its UID is in the rules.';
-  if (c === 'unavailable' || /network|offline/i.test((e && e.message) || '')) return 'no connection to the live database.';
-  return (e && (e.code || e.message)) || 'unknown error';
-}
-function previewToProject(id, x) {
-  return { id, client: x.clientName || '', pkg: x.package || x.projectTitle || '', pct: x.progress || 0,
-    status: x.status || 'active', started: x.started || '', createdAt: x.createdAt || 0,
-    amountTotal: x.amountTotal || 0, amountPaid: x.amountPaid || 0, note: x.note || '',
-    stages: x.stages || [] };
-}
-let _hydrating = false;
-async function hydrateProjectsFromLive(manual) {
-  if (!_db() || _hydrating) return false;
-  _hydrating = true;
-  try {
-    const { getDocs, collection } = window.__firestoreAPI;
-    const snap = await getDocs(collection(_db(), 'previews'));
-    const live = [];
-    snap.forEach(dc => { const x = dc.data(); if (x.linkedProjectId && x.linkedProjectId === dc.id) live.push(previewToProject(dc.id, x)); });
-
-    // One-time upgrade: projects that only ever existed in this browser get pushed up
-    // (the old hardcoded demo seeds are skipped).
-    if (!localStorage.getItem('erthdot_proj_migrated_v2')) {
-      const liveIds = new Set(live.map(p => p.id));
-      let allOk = true;
-      for (const p of projects) {
-        if (liveIds.has(p.id) || DEMO_IDS.includes(p.id)) continue;
-        if (await syncProjectToPreview(p)) live.push(p); else allOk = false;
-      }
-      if (allOk) localStorage.setItem('erthdot_proj_migrated_v2', '1');
-    }
-
-    live.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    const changed = JSON.stringify(live) !== JSON.stringify(projects);
-    projects = live; saveProjects(projects);
-    if (changed || manual) {
-      renderOverviewTable(); renderAllProjectsTable(); renderLinksTable();
-      const b = document.getElementById('badge-active'); if (b) b.textContent = projects.filter(p => p.status !== 'complete').length;
-    }
-    return true;
-  } catch (e) {
-    console.error('hydrateProjectsFromLive', e);
-    showToast('⚠', 'Could not load live projects: ' + fsErr(e));
-    return false;
-  } finally { _hydrating = false; }
-}
-window.addEventListener('firestoreReady', () => hydrateProjectsFromLive());
-if (window.__firestoreDb) hydrateProjectsFromLive();
-// stay fresh: when the tab/app comes back into view, and every minute — but never while a project is open for editing
-document.addEventListener('visibilitychange', () => { if (!document.hidden && !activeEditorProject) hydrateProjectsFromLive(); });
-setInterval(() => { if (!document.hidden && !activeEditorProject) hydrateProjectsFromLive(); }, 60000);
-
-// ═══════════════════════════════════════════════════════════
-// QUOTATION GENERATOR
-// Real prices, same numbers used on the public site's quote
-// builder — kept in sync manually since they live in two files.
-// ═══════════════════════════════════════════════════════════
-const QUOTE_PACKAGES = {
-  logo:     [{name:'Identity Lite',price:1500},{name:'Startup Foundation',price:4000},{name:'Corporate Growth Suite',price:9500},{name:'Elite Executive',price:17500}],
-  brandkit: [{name:'Foundation Kit',price:800},{name:'Professional Kit',price:1600},{name:'Identity Kit',price:2300},{name:'Full Suite Kit',price:3500}],
-  social:   [{name:'Starter Sprint — 1 month',price:5000},{name:'Growth Momentum — 2 months',price:9400},{name:'Market Authority — 4 months',price:17000}],
-  ala:      [{name:'Stationery Quick-Pack',price:350},{name:'Business Card Design',price:150},{name:'Letterhead / Invoice / Quote',price:0}]
-};
-
-let quoteItems = []; // {desc, qty, price}
-
-function populateQuoteCategorySelect() {
-  populateQuotePackageSelect();
-}
-
-function populateQuotePackageSelect() {
-  const cat = document.getElementById('qCategorySelect').value;
-  const pkgSel = document.getElementById('qPackageSelect');
-  pkgSel.innerHTML = '<option value="">— Package —</option>';
-  if (!cat || !QUOTE_PACKAGES[cat]) return;
-  QUOTE_PACKAGES[cat].forEach((p, i) => {
-    pkgSel.innerHTML += `<option value="${i}">${esc(p.name)} — K${p.price.toLocaleString()}</option>`;
-  });
-}
-
-function addPackageAsQuoteItem() {
-  const cat = document.getElementById('qCategorySelect').value;
-  const idx = document.getElementById('qPackageSelect').value;
-  if (!cat || idx === '') { showToast('⚠','Pick a category and package first.'); return; }
-  const pkg = QUOTE_PACKAGES[cat][idx];
-  quoteItems.push({ desc: pkg.name, qty: 1, price: pkg.price });
-  renderQuoteItems();
-}
-
-function addBlankQuoteItem() {
-  quoteItems.push({ desc: '', qty: 1, price: 0 });
-  renderQuoteItems();
-}
-
-function removeQuoteItem(i) {
-  quoteItems.splice(i, 1);
-  renderQuoteItems();
-}
-
-function updateQuoteItem(i, field, val) {
-  if (field === 'qty' || field === 'price') val = Number(val) || 0;
-  quoteItems[i][field] = val;
-  recalcQuoteTotals();
-  // Only re-render the line total cell, not the whole table (keeps focus while typing)
-  const row = document.getElementById('qitem-row-' + i);
-  if (row) row.querySelector('.qitem-linetotal').textContent = 'K' + (quoteItems[i].qty * quoteItems[i].price).toLocaleString();
-}
-
-function renderQuoteItems() {
-  const body = document.getElementById('quoteItemsBody');
-  if (!quoteItems.length) {
-    body.innerHTML = `<tr><td colspan="5" style="color:var(--text-muted); font-size:12px; text-align:center; padding:16px;">No items yet — add from the price list above or add a custom line.</td></tr>`;
-  } else {
-    body.innerHTML = quoteItems.map((it, i) => `
-      <tr id="qitem-row-${i}">
-        <td><input class="qitem-input" value="${esc(it.desc)}" oninput="updateQuoteItem(${i},'desc',this.value)" placeholder="Item description"></td>
-        <td><input class="qitem-input" type="number" min="1" value="${it.qty}" oninput="updateQuoteItem(${i},'qty',this.value)"></td>
-        <td><input class="qitem-input" type="number" min="0" value="${it.price}" oninput="updateQuoteItem(${i},'price',this.value)"></td>
-        <td class="qitem-linetotal">K${(it.qty * it.price).toLocaleString()}</td>
-        <td><button class="qitem-del" onclick="removeQuoteItem(${i})" title="Remove">✕</button></td>
-      </tr>`).join('');
-  }
-  recalcQuoteTotals();
-}
-
-function getQuoteSubtotal() {
-  return quoteItems.reduce((sum, it) => sum + (it.qty * it.price), 0);
-}
-
-function recalcQuoteTotals() {
-  const subtotal = getQuoteSubtotal();
-  const discVal  = Number(document.getElementById('qDiscountVal').value) || 0;
-  const discType = document.getElementById('qDiscountType').value;
-  const discount = discType === 'pct' ? subtotal * (discVal / 100) : discVal;
-  const total    = Math.max(0, subtotal - discount);
-  const depPct   = Number(document.getElementById('qDepositPct').value) || 0;
-  const deposit  = total * (depPct / 100);
-  const balance  = total - deposit;
-
-  document.getElementById('qSubtotalOut').textContent   = 'K' + subtotal.toLocaleString();
-  document.getElementById('qDiscountOut').textContent   = '-K' + discount.toLocaleString();
-  document.getElementById('qTotalOut').textContent      = 'K' + total.toLocaleString();
-  document.getElementById('qDepositPctLabel').textContent = depPct;
-  document.getElementById('qDepositOut').textContent    = 'K' + deposit.toLocaleString();
-  document.getElementById('qBalanceOut').textContent    = 'K' + balance.toLocaleString();
-}
-
-function onAddressToggle() {
-  const on = document.getElementById('qAddressEnabled').checked;
-  document.getElementById('qAddress').disabled = !on;
-  localStorage.setItem('erthdot_address_enabled', on ? '1' : '0');
-}
-
-function buildQuoteObject() {
-  const subtotal = getQuoteSubtotal();
-  const discVal  = Number(document.getElementById('qDiscountVal').value) || 0;
-  const discType = document.getElementById('qDiscountType').value;
-  const discount = discType === 'pct' ? subtotal * (discVal / 100) : discVal;
-  const total    = Math.max(0, subtotal - discount);
-  const depPct   = Number(document.getElementById('qDepositPct').value) || 0;
-  const deposit  = total * (depPct / 100);
-  const balance  = total - deposit;
-  return {
-    clientName:  document.getElementById('qClientName').value.trim() || 'Client',
-    clientPhone: document.getElementById('qClientPhone').value.trim(),
-    clientEmail: document.getElementById('qClientEmail').value.trim(),
-    items:       JSON.parse(JSON.stringify(quoteItems)),
-    subtotal, discount, total, depositPct: depPct, deposit, balance,
-    notes:       document.getElementById('qNotes').value.trim(),
-    paymentDetails: document.getElementById('qPaymentDetails').value.trim(),
-    address:     document.getElementById('qAddressEnabled').checked ? document.getElementById('qAddress').value.trim() : '',
-    createdAt:   Date.now()
-  };
-}
-
-function generateQuoteText(q) {
-  const lines = q.items.map(it => `  • ${it.desc || 'Item'}  x${it.qty}  —  K${(it.qty*it.price).toLocaleString()}`).join('\n');
-  return `ERTHDOT DESIGN STUDIO — QUOTATION
-Lusaka, Zambia · +260971009632
-
-Client: ${q.clientName}
-Date: ${new Date(q.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
-
-ITEMS
-${lines || '  (no items added)'}
-
-Subtotal: K${q.subtotal.toLocaleString()}
-Discount: -K${q.discount.toLocaleString()}
-TOTAL: K${q.total.toLocaleString()}
-
-Deposit due now (${q.depositPct}%): K${q.deposit.toLocaleString()}
-Balance on completion: K${q.balance.toLocaleString()}
-${q.notes ? '\nNotes: ' + q.notes : ''}
-
-This quotation is prepared by Erthdot Design Studio.`;
-}
-
-function copyQuoteText() {
-  const text = generateQuoteText(buildQuoteObject());
-  navigator.clipboard.writeText(text).then(() => showToast('📋','Quotation copied to clipboard.'));
-}
-
-function sendQuoteWhatsApp() {
-  const q = buildQuoteObject();
-  const text = generateQuoteText(q);
-  const phone = q.clientPhone.replace(/[^\d+]/g,'');
-  const url = phone
-    ? `https://wa.me/${phone.replace('+','')}?text=${encodeURIComponent(text)}`
-    : `https://wa.me/?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank');
-}
-
-function printQuote() {
-  const q = buildQuoteObject();
-  const rows = q.items.map(it => `<tr><td>${esc(it.desc)||'Item'}</td><td style="text-align:center;">${it.qty}</td><td style="text-align:right;">K${it.price.toLocaleString()}</td><td style="text-align:right;">K${(it.qty*it.price).toLocaleString()}</td></tr>`).join('');
-  const docTitle = `Quotation — ${q.clientName || 'Client'} — Erthdot`;
-  const html = `<!DOCTYPE html>
-    <html><head><meta charset="UTF-8"><title>${esc(docTitle)}</title>
-    <style>
-      @page{ size:A4; margin:14mm 16mm; }
-      *{box-sizing:border-box;}
-      body{font-family:Arial,Helvetica,sans-serif;color:#171717;padding:0;max-width:700px;margin:0 auto;}
-      .letterhead{display:flex;align-items:center;gap:14px;border-bottom:3px solid #1a7a4a;padding-bottom:16px;margin-bottom:22px;}
-      .letterhead img{width:54px;height:54px;border-radius:50%;flex-shrink:0;}
-      .letterhead h1{font-size:21px;letter-spacing:2px;margin:0 0 3px 0;color:#0e4a2e;}
-      .sub{color:#5a5a5a;font-size:12px;}
-      .quote-tag{margin-left:auto;background:#1a7a4a;color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;padding:6px 14px;border-radius:4px;text-transform:uppercase;white-space:nowrap;align-self:flex-start;}
-      table{width:100%;border-collapse:collapse;margin:20px 0;}
-      th,td{padding:9px 6px;border-bottom:1px solid #e0e0e0;font-size:13px;text-align:left;}
-      th{font-size:11px;text-transform:uppercase;color:#fff;background:#1a7a4a;letter-spacing:.5px;}
-      th:first-child{border-radius:4px 0 0 4px;} th:last-child{border-radius:0 4px 4px 0;}
-      .totals{margin-top:14px;width:100%;}
-      .totals td{border:none;padding:5px 0;font-size:13px;}
-      .totals .grand td{font-weight:700;font-size:17px;border-top:2px solid #0e4a2e;padding-top:12px;color:#0e4a2e;}
-      .totals .deposit-row td{background:#eef7f1;font-weight:600;}
-      .notes{margin-top:20px;font-size:12px;color:#444;background:#f4f9f6;border-left:3px solid #1a7a4a;padding:10px 14px;border-radius:0 4px 4px 0;}
-      .pay-details{margin-top:16px;border:1.5px solid #1a7a4a;border-radius:6px;overflow:hidden;}
-      .pay-details-title{background:#1a7a4a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.5px;padding:8px 14px;}
-      .pay-details-body{padding:12px 14px;font-size:13px;color:#1a2a20;line-height:1.6;background:#f4f9f6;}
-      .footer{margin-top:36px;padding-top:14px;border-top:1px solid #e0e0e0;font-size:11px;color:#777;display:flex;justify-content:space-between;align-items:center;}
-      .footer strong{color:#1a7a4a;}
-      .no-print{margin-top:24px;}
-      .no-print button{padding:10px 20px;background:#1a7a4a;color:#fff;border:none;border-radius:4px;font-size:13px;cursor:pointer;}
-      .no-print .hint{font-size:11px;color:#888;margin-top:8px;}
-      @media print{ .no-print{display:none;} body{padding:0;} }
-    </style></head><body>
-      <div class="letterhead">
-        <img src="https://erthdot.com/apple-touch-icon.png" alt="Erthdot">
-        <div>
-          <h1>ERTHDOT DESIGN STUDIO</h1>
-          <div class="sub">Lusaka, Zambia · +260 971 009 632 · erthdot.com</div>
-          ${q.address ? `<div class="sub" style="margin-top:2px;">📍 ${esc(q.address)}</div>` : ''}
-        </div>
-        <div class="quote-tag">Quotation</div>
-      </div>
-      <p><strong>Client:</strong> ${esc(q.clientName)}${q.clientPhone ? ' · ' + esc(q.clientPhone) : ''}${q.clientEmail ? ' · ' + esc(q.clientEmail) : ''}</p>
-      <p><strong>Date:</strong> ${new Date(q.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</p>
-      <table>
-        <thead><tr><th>Description</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Unit Price</th><th style="text-align:right;">Line Total</th></tr></thead>
-        <tbody>${rows || '<tr><td colspan="4">No items</td></tr>'}</tbody>
-      </table>
-      <table class="totals">
-        <tr><td>Subtotal</td><td style="text-align:right;">K${q.subtotal.toLocaleString()}</td></tr>
-        <tr><td>Discount</td><td style="text-align:right;">-K${q.discount.toLocaleString()}</td></tr>
-        <tr class="grand"><td>Total</td><td style="text-align:right;">K${q.total.toLocaleString()}</td></tr>
-        <tr class="deposit-row"><td>Deposit due now (${q.depositPct}%)</td><td style="text-align:right;">K${q.deposit.toLocaleString()}</td></tr>
-        <tr><td>Balance on completion</td><td style="text-align:right;">K${q.balance.toLocaleString()}</td></tr>
-      </table>
-      ${q.notes ? `<div class="notes"><strong>Notes:</strong> ${esc(q.notes)}</div>` : ''}
-      ${q.paymentDetails ? `<div class="pay-details"><div class="pay-details-title">💳 Payment Details</div><div class="pay-details-body">${esc(q.paymentDetails).replace(/\n/g,'<br>')}</div></div>` : ''}
-      <div class="footer"><span><strong>Erthdot Design Studio</strong> — For the love of design.</span><span>erthdot.com</span></div>
-      <div class="no-print">
-        <button onclick="window.print()">Print / Save as PDF</button>
-        <div class="hint">Tip: in the print dialog, turn off "Headers and footers" for a clean PDF with no browser page info at the bottom.</div>
-      </div>
-    </body></html>`;
-  const blob = new Blob([html], { type: 'text/html' });
-  const url  = URL.createObjectURL(blob);
-  const win  = window.open(url, '_blank');
-  if (win) { win.addEventListener('load', () => URL.revokeObjectURL(url)); }
-}
-
-async function saveQuotation() {
-  if (!_db()) { showToast('⚠','Firebase not ready'); return; }
-  const q = buildQuoteObject();
-  if (!q.items.length) { showToast('⚠','Add at least one line item first.'); return; }
-  const id = 'QT-' + Date.now().toString(36).toUpperCase();
-  try {
-    const { doc, setDoc } = window.__firestoreAPI;
-    await setDoc(doc(_db(), 'quotations', id), q);
-    showToast('✓', `Quotation saved for ${q.clientName}`);
-    renderQuotesHistory();
-  } catch(e) { console.error('saveQuotation', e); showToast('⚠','Save failed — check connection'); }
-}
-
-async function loadQuotations() {
-  if (!_db()) return [];
-  try {
-    const { getDocs, collection, query, orderBy } = window.__firestoreAPI;
-    const q = query(collection(_db(), 'quotations'), orderBy('createdAt','desc'));
-    const snap = await getDocs(q);
-    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  } catch(e) { console.error('loadQuotations', e); return []; }
-}
-
-async function renderQuotesHistory() {
-  const list  = document.getElementById('quotesHistoryList');
-  const empty = document.getElementById('quotesHistoryEmpty');
-  const items = await loadQuotations();
-  if (!items.length) { list.innerHTML = ''; empty.style.display = ''; return; }
-  empty.style.display = 'none';
-  list.innerHTML = items.map(q => `
-    <div class="qh-card">
-      <div class="qh-card-title">${esc(q.clientName)} — K${(q.total||0).toLocaleString()}</div>
-      <div class="qh-card-meta">${q.id} · ${new Date(q.createdAt).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${q.items ? q.items.length : 0} item(s)</div>
-      <div class="qh-card-actions">
-        <button onclick='loadQuoteIntoForm(${JSON.stringify(q).replace(/'/g,"&#39;")})'>↺ Reload into form</button>
-        <button onclick="deleteQuotation('${q.id}')">✕ Delete</button>
-      </div>
-    </div>`).join('');
-}
-
-function loadQuoteIntoForm(q) {
-  document.getElementById('qClientName').value  = q.clientName || '';
-  document.getElementById('qClientPhone').value = q.clientPhone || '';
-  document.getElementById('qClientEmail').value = q.clientEmail || '';
-  document.getElementById('qNotes').value       = q.notes || '';
-  document.getElementById('qPaymentDetails').value = q.paymentDetails || localStorage.getItem('erthdot_payment_details') || '';
-  document.getElementById('qAddressEnabled').checked = !!q.address;
-  document.getElementById('qAddress').disabled = !q.address;
-  document.getElementById('qAddress').value = q.address || localStorage.getItem('erthdot_address') || '';
-  document.getElementById('qDepositPct').value  = q.depositPct != null ? q.depositPct : 50;
-  quoteItems = JSON.parse(JSON.stringify(q.items || []));
-  renderQuoteItems();
-  showPage('quotes');
-  showToast('↺', 'Quotation loaded into form for editing.');
-}
-
-async function deleteQuotation(id) {
-  if (!_db()) return;
-  if (!confirm('Delete this saved quotation? This cannot be undone.')) return;
-  try {
-    const { doc, deleteDoc } = window.__firestoreAPI;
-    await deleteDoc(doc(_db(), 'quotations', id));
-    renderQuotesHistory();
-    showToast('✓','Quotation deleted');
-  } catch(e) { console.error('deleteQuotation', e); }
-}
-
-function resetQuoteForm() {
-  document.getElementById('qClientName').value  = '';
-  document.getElementById('qClientPhone').value = '';
-  document.getElementById('qClientEmail').value = '';
-  document.getElementById('qNotes').value       = '';
-  document.getElementById('qDiscountVal').value = 0;
-  document.getElementById('qDepositPct').value  = 50;
-  quoteItems = [];
-  renderQuoteItems();
-}
-
-// Initial empty-state render so the table isn't blank before first visit
-renderQuoteItems();
-
 </script>
 
 <!-- FIREBASE MODULE — initialises Firestore and exposes it globally -->
@@ -2871,10 +1865,6 @@ renderQuoteItems();
   import { getFirestore, collection, doc,
            getDocs, getDoc, setDoc,
            deleteDoc, query, orderBy } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-  import { getStorage, ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js';
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
-           GoogleAuthProvider, signInWithPopup,
-           sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 
   const app = initializeApp({
     apiKey:            "AIzaSyCyuxzP6OcMNi7MW9cua9ZspvJzAcW-Pjc",
@@ -2887,117 +1877,7 @@ renderQuoteItems();
 
   window.__firestoreDb  = getFirestore(app);
   window.__firestoreAPI = { collection, doc, getDocs, getDoc, setDoc, deleteDoc, query, orderBy };
-  window.__storageAPI   = { storage: getStorage(app), ref, uploadBytes, getDownloadURL };
-
-  // ── Admin sign-in gate (Firebase Auth) ──
-  // Firestore rules only allow the studio's admin account(s) to write, so sign in once per device.
-  function authMsg(e){
-    const c=(e&&e.code)||'';
-    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found') return 'Wrong email or password.';
-    if(c==='auth/invalid-email'||c==='auth/missing-email') return 'Enter a valid email address.';
-    if(c==='auth/operation-not-allowed') return 'That sign-in method is not enabled — Firebase console → Authentication → Sign-in method.';
-    if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request') return 'Google sign-in was cancelled.';
-    if(c==='auth/popup-blocked') return 'Your browser blocked the Google pop-up — allow pop-ups for this page and try again.';
-    if(c==='auth/unauthorized-domain') return 'This domain is not authorised — Firebase console → Authentication → Settings → Authorized domains → add "'+location.hostname+'".';
-    if(c==='auth/expired-action-code'||c==='auth/invalid-action-code') return 'That sign-in link has expired or was already used. Request a new one.';
-    if(c==='auth/too-many-requests') return 'Too many attempts — wait a minute and try again.';
-    if(c==='auth/network-request-failed') return 'No connection — check your internet.';
-    return (e&&(e.code||e.message))||'Sign-in failed.';
-  }
-
-  const EMAIL_KEY='erthdotEmailForSignIn';
-  const fb = { signInWithEmailAndPassword, GoogleAuthProvider, signInWithPopup,
-               sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink };
-
-  function gate(auth){
-    let el=document.getElementById('fbAuthGate'); if(el) return el;
-    const inp='width:100%;margin-bottom:10px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;';
-    const btnBase='width:100%;padding:13px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px;';
-    el=document.createElement('div'); el.id='fbAuthGate';
-    el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;padding:20px;overflow-y:auto;font-family:Montserrat,DM Sans,system-ui,sans-serif;';
-    el.innerHTML='<div style="width:100%;max-width:380px;background:#161616;border:1px solid #2a2a2a;border-radius:10px;padding:30px 26px;color:#e4e4e4;">'
-      +'<div style="font-size:11px;letter-spacing:3px;color:#22a060;margin-bottom:10px;">ERTHDOT · LIVE DATABASE</div>'
-      +'<div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;">Sign in to save changes</div>'
-      +'<div style="font-size:12px;color:#9a9a9a;line-height:1.6;margin-bottom:18px;">Sign in with Google, get an email link, or use your admin email and password. You only need to do this once per device.</div>'
-      +'<button id="fbGoogleBtn" type="button" style="'+btnBase+'background:#fff;color:#1f1f1f;border:0;">Continue with Google</button>'
-      +'<div style="display:flex;align-items:center;gap:10px;margin:6px 0 14px;color:#666;font-size:11px;letter-spacing:2px;"><div style="flex:1;height:1px;background:#2a2a2a;"></div>OR<div style="flex:1;height:1px;background:#2a2a2a;"></div></div>'
-      +'<input id="fbAuthEmail" type="email" autocomplete="username" placeholder="Admin email" style="'+inp+'">'
-      +'<input id="fbAuthPass" type="password" autocomplete="current-password" placeholder="Password (not needed for email link)" style="'+inp+'margin-bottom:12px;">'
-      +'<button id="fbAuthBtn" type="button" style="'+btnBase+'background:#1a7a4a;color:#fff;border:0;">Sign in</button>'
-      +'<button id="fbLinkBtn" type="button" style="'+btnBase+'background:transparent;color:#22a060;border:1px solid #1a7a4a;">Email me a sign-in link</button>'
-      +'<div id="fbAuthErr" style="color:#e03c3c;font-size:12px;margin-top:4px;min-height:16px;line-height:1.5;"></div></div>';
-    document.body.appendChild(el);
-
-    const msg=el.querySelector('#fbAuthErr');
-    const say=(t,ok)=>{ msg.style.color=ok?'#22a060':'#e03c3c'; msg.textContent=t; };
-    const busy=(btn,on,label)=>{ btn.disabled=on; btn.textContent=on?label:btn.dataset.label; };
-    ['fbGoogleBtn','fbAuthBtn','fbLinkBtn'].forEach(id=>{ const b=el.querySelector('#'+id); b.dataset.label=b.textContent; });
-
-    // Email + password
-    const goPass=async()=>{
-      const b=el.querySelector('#fbAuthBtn'); say('');
-      const email=el.querySelector('#fbAuthEmail').value.trim(), pass=el.querySelector('#fbAuthPass').value;
-      if(!email||!pass){ say('Enter your email and password, or use Google / the email link.'); return; }
-      busy(b,true,'Signing in…');
-      try{ await fb.signInWithEmailAndPassword(auth,email,pass); }
-      catch(e){ say(authMsg(e)); }
-      busy(b,false);
-    };
-
-    // Google
-    const goGoogle=async()=>{
-      const b=el.querySelector('#fbGoogleBtn'); say('');
-      busy(b,true,'Opening Google…');
-      try{ await fb.signInWithPopup(auth,new fb.GoogleAuthProvider()); }
-      catch(e){ say(authMsg(e)); }
-      busy(b,false);
-    };
-
-    // Email link
-    const goLink=async()=>{
-      const b=el.querySelector('#fbLinkBtn'); say('');
-      const email=el.querySelector('#fbAuthEmail').value.trim();
-      if(!email){ say('Enter your email in the field above first.'); return; }
-      busy(b,true,'Sending…');
-      try{
-        await fb.sendSignInLinkToEmail(auth,email,{ url: location.origin+location.pathname, handleCodeInApp:true });
-        try{ localStorage.setItem(EMAIL_KEY,email); }catch(_){}
-        say('Link sent to '+email+'. Open it in this same browser (check spam if you don\'t see it).',true);
-      }catch(e){ say(authMsg(e)); }
-      busy(b,false);
-    };
-
-    el.querySelector('#fbAuthBtn').addEventListener('click',goPass);
-    el.querySelector('#fbGoogleBtn').addEventListener('click',goGoogle);
-    el.querySelector('#fbLinkBtn').addEventListener('click',goLink);
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter') goPass(); });
-    el._say=say;
-    return el;
-  }
-
-  const auth = getAuth(app);
-  window.__auth = { auth, signOut: () => signOut(auth) };
-  const _gate = gate(auth);
-
-  // Finish sign-in when the user returns from an emailed link
-  async function finishEmailLink(){
-    if(!fb.isSignInWithEmailLink(auth,location.href)) return;
-    let email=null; try{ email=localStorage.getItem(EMAIL_KEY); }catch(_){}
-    if(!email) email=window.prompt('Confirm your email to finish signing in:');
-    if(!email) return;
-    _gate.style.display='flex';
-    try{
-      await fb.signInWithEmailLink(auth,email.trim(),location.href);
-      try{ localStorage.removeItem(EMAIL_KEY); }catch(_){}
-      history.replaceState(null,'',location.origin+location.pathname);
-    }catch(e){ _gate._say(authMsg(e)); }
-  }
-
-  onAuthStateChanged(auth, u => {
-    if (u) { _gate.style.display = 'none'; console.log('✅ Firestore ready (signed in)'); window.dispatchEvent(new Event('firestoreReady')); }
-    else   { _gate.style.display = 'flex'; }
-  });
-  finishEmailLink();
+  console.log('✅ Firestore ready');
 </script>
 </body>
 </html>
