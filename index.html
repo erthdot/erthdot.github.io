@@ -2830,6 +2830,21 @@ async function initLiveTracker() {
 window.addEventListener('firestoreReady', initLiveTracker);
 buildSlider(); // render empty/loading state immediately, replaced once Firestore resolves
 
+// Keep the tracker fresh: pick up projects the creator adds, edits or deletes
+// without the visitor having to reload the page.
+async function refreshLiveTracker() {
+  if (!window.__firestoreDb || !window.__firestoreAPI) return;
+  const fresh = await loadLiveProjects();
+  if (JSON.stringify(fresh) === JSON.stringify(demoProjects)) return; // nothing changed
+  const openId = demoProjects[currentSlide] && demoProjects[currentSlide].id;
+  demoProjects = fresh;
+  const keep = fresh.findIndex(p => p.id === openId);
+  currentSlide = keep >= 0 ? keep : 0;
+  buildSlider();
+}
+setInterval(() => { if (!document.hidden) refreshLiveTracker(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshLiveTracker(); });
+
 // ─── TRACKER HELPERS ──────────────────────────────────
 function copyTrackerLink(){ if(demoProjects[0]) copyLink(demoProjects[0].id); }
 
