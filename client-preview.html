@@ -4,6 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<script>
+/* ── ERTHDOT BESPOKE CLIENT TOOLS ─────────────────────────────
+   Keys are normalised: UPPERCASE, letters/digits only (so "rootsisters",
+   "Root Sisters" and "root-sisters" all match). Add a new tool = add one line.
+   Keep this block identical in index.html and client-preview.html. */
+var ERTHDOT_TOOLS = {
+  'ROOTSISTERS': 'colorways.html',
+  'PVEKZ6W': 'colorways.html'   /* private link: client-preview.html?id=PV-EKZ6W */
+};
+function erthdotToolFor(raw){
+  if(!raw) return null;
+  var v=String(raw).trim();
+  if(v.indexOf('?id=')>-1) v=v.split('?id=')[1].split('&')[0];
+  try{ v=decodeURIComponent(v); }catch(e){}
+  var k=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  return ERTHDOT_TOOLS.hasOwnProperty(k) ? ERTHDOT_TOOLS[k] : null;
+}
+(function(){var t=erthdotToolFor(new URLSearchParams(location.search).get("id"));if(t){location.replace(t);}})();
+</script>
 <title>Project Preview — Erthdot</title>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">

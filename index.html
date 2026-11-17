@@ -812,6 +812,24 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
   .hero-title{font-size:clamp(42px,13vw,58px);}
 }
 </style>
+<script>
+/* ── ERTHDOT BESPOKE CLIENT TOOLS ─────────────────────────────
+   Keys are normalised: UPPERCASE, letters/digits only (so "rootsisters",
+   "Root Sisters" and "root-sisters" all match). Add a new tool = add one line.
+   Keep this block identical in index.html and client-preview.html. */
+var ERTHDOT_TOOLS = {
+  'ROOTSISTERS': 'colorways.html',
+  'PVEKZ6W': 'colorways.html'   /* private link: client-preview.html?id=PV-EKZ6W */
+};
+function erthdotToolFor(raw){
+  if(!raw) return null;
+  var v=String(raw).trim();
+  if(v.indexOf('?id=')>-1) v=v.split('?id=')[1].split('&')[0];
+  try{ v=decodeURIComponent(v); }catch(e){}
+  var k=v.toUpperCase().replace(/[^A-Z0-9]/g,'');
+  return ERTHDOT_TOOLS.hasOwnProperty(k) ? ERTHDOT_TOOLS[k] : null;
+}
+</script>
 </head>
 <body class="page-enter">
 
@@ -2390,6 +2408,9 @@ function openClientPreviewPrompt(){
 function goToClientPreview(){
   const val=document.getElementById('clientPreviewInput').value.trim();
   if(!val){showToast('Please enter your preview link or ID.');return;}
+  // Bespoke client tool (e.g. "rootsisters") — open it directly
+  const tool=erthdotToolFor(val);
+  if(tool){window.location.href=tool;return;}
   // Accept full URL or just the ID
   let id=val;
   if(val.includes('?id=')) id=val.split('?id=')[1].split('&')[0];
@@ -2851,6 +2872,10 @@ function copyTrackerLink(){ if(demoProjects[0]) copyLink(demoProjects[0].id); }
 async function lookupProject(){
   const c=document.getElementById('projectCodeInput').value.trim();
   if(!c){showToast('Please enter your project code.');return;}
+
+  // 0. Bespoke client tool (e.g. "rootsisters") — open it directly
+  const tool=erthdotToolFor(c);
+  if(tool){window.location.href=tool;return;}
 
   // 1. Check the slider — projects already loaded from Firestore
   const idx = demoProjects.findIndex(p => p.id.toLowerCase() === c.toLowerCase());
