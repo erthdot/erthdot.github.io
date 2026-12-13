@@ -54,3 +54,12 @@ Browse packages and book through the website or contact the studio. The publishe
 - [Public portfolio](https://erthdot.com/#gallery): Examples of design work.
 - [Free design tools](https://erthdot.com/erthdot-tools.html): Logo brief, company profile builder and colour palette generator.
 - [Book a project](https://erthdot.com/#book): Booking and enquiries.
+
+## Dedicated service pages
+
+- [Logo Design](https://erthdot.com/logo-design.html)
+- [Company Branding](https://erthdot.com/company-branding.html)
+- [Company Profile Design](https://erthdot.com/company-profile-design.html)
+- [Corporate Stationery Design](https://erthdot.com/corporate-stationery.html)
+- [Social Media Management](https://erthdot.com/social-media-management.html)
+- [Website Development](https://erthdot.com/website-development.html)
