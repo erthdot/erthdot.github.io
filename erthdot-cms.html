@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erthdot CMS — Master Admin</title>
+<title>Erthdot CMS — Content Editor</title>
 <meta name="robots" content="noindex, nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -234,23 +234,7 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
 </head>
 <body>
 
-<!-- ═══ LOGIN ═══ -->
-<div id="loginScreen">
-  <div class="lw">
-    <div class="lb">ERTHDOT</div>
-    <div class="lt">MASTER CMS</div>
-    <div class="lc">
-      <h2>Admin Access</h2>
-      <p>Restricted to authorised personnel only.</p>
-      <div class="fl"><label>Username</label><input class="fi" id="lu" onkeydown="lk(event)" autocomplete="username" placeholder="master_admin"></div>
-      <div class="fl"><label>Password</label><div class="pwr"><input class="fi" type="password" id="lp" onkeydown="lk(event)" autocomplete="current-password" placeholder="••••••••"><button class="pwt" onclick="tpw('lp',this)">👁</button></div></div>
-      <button class="lbtn" onclick="doLogin()">Access CMS →</button>
-      <div class="lerr" id="lerr">Incorrect credentials. Access denied.</div>
-    </div>
-    <div class="lfooter">Erthdot Design Studio · Lusaka, Zambia<br>Unauthorised access is logged.</div>
-  </div>
-</div>
-
+<div id="loginScreen"><div class="lw"><div class="lb">ERTHDOT</div><div class="lt">CONTENT EDITOR</div><div class="lc"><h2>Edit website content</h2><p>This editor saves to a folder you choose on this computer. It does not sign in to the Creator Dashboard or publish to GitHub.</p><button class="lbtn" onclick="openContentEditor()">Open content editor</button></div></div></div>
 <!-- ═══ APP ═══ -->
 <div id="app">
 
@@ -265,27 +249,22 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
       <div class="s-grp">
         <div class="s-grp-lbl">Pages</div>
         <div class="ni" onclick="nav('index',this)"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Homepage</div>
-        <div class="ni" onclick="nav('loginpage',this)"><svg viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>Creator Login</div>
-        <div class="ni" onclick="nav('dashpage',this)"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>Creator Dashboard</div>
         <div class="ni" onclick="nav('tools',this)"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Tools Page</div>
         <div class="ni" onclick="nav('media',this)"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>Media Manager</div>
       </div>
       <div class="s-grp">
-        <div class="s-grp-lbl">People</div>
-        <div class="ni" onclick="nav('creators',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Creators</div>
-        <div class="ni" onclick="nav('clientpreviews',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>Client Previews</div>
-        <div class="ni" onclick="nav('clientprojects',this)"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><path d="M3 7h4m6 0h8"/><rect x="9" y="3" width="6" height="8" rx="1"/></svg>Clients & Projects</div>
+        <div class="s-grp-lbl">Client work</div>
+        <a class="ni" href="creator-login.html">Open Creator Dashboard</a>
       </div>
       <div class="s-grp">
         <div class="s-grp-lbl">System</div>
-        <div class="ni" onclick="nav('analytics',this)"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>Analytics</div>
         <div class="ni" onclick="nav('publish',this)"><svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>Publish</div>
         <div class="ni" onclick="nav('settings',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</div>
       </div>
     </nav>
     <div class="s-foot">
-      <div class="s-user">Logged in as<strong id="su">—</strong></div>
-      <button class="s-out" onclick="doLogout()">Sign Out</button>
+      <div class="s-user">Workspace<strong>Local content editor</strong></div>
+      <button class="s-out" onclick="closeContentEditor()">Close Editor</button>
     </div>
   </div>
 
@@ -299,7 +278,7 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
           <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
           <span id="folderBtnTxt">Set Repo Folder</span>
         </button>
-        <button class="btn-pub" onclick="doPublish()">
+        <button class="btn-pub" onclick="nav('publish',document.querySelector('.ni[onclick*=publish]'))">
           <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
           Publish
         </button>
@@ -316,11 +295,7 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
           <div class="wf-step"><div class="wf-num">3</div><div class="wf-txt">Files saved to<br>repo folder</div></div>
           <div class="wf-step"><div class="wf-num">4</div><div class="wf-txt">GitHub Desktop<br>→ Push</div></div>
         </div>
-        <div class="ov-grid">
-          <div class="ov-card"><div class="ov-num" id="ov-cr">—</div><div class="ov-lbl">Active Creators</div><div class="ov-sub">Portal accounts</div></div>
-          <div class="ov-card"><div class="ov-num" id="ov-gal">—</div><div class="ov-lbl">Gallery Images</div><div class="ov-sub">projects/ folder</div></div>
-          <div class="ov-card"><div class="ov-num" id="ov-pkg">—</div><div class="ov-lbl">Logo Packages</div><div class="ov-sub">Services section</div></div>
-        </div>
+        <div class="cc"><div class="ct">Content only</div><p class="hint">Login, client trackers, quotes, pricing, sitemap, brand masters, and share cards aren’t written by the CMS. Use the Creator Dashboard for client work and pricing.</p></div>
         <div class="cc">
           <div class="ch"><div><div class="ct">Repo Folder</div><div class="cs">Where files are published</div></div></div>
           <div class="folder-bar">
@@ -328,7 +303,7 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
             <span class="folder-path" id="fp-dash">No folder selected — click Set Repo Folder above</span>
             <button class="folder-chg" onclick="pickFolder()">Change</button>
           </div>
-          <p style="font-size:12px;color:var(--muted);line-height:1.8;">Set this to your local GitHub repo folder. When you click <strong style="color:var(--text)">Publish</strong>, all HTML files are written directly there. Then open <strong style="color:var(--text)">GitHub Desktop</strong> → review changes → click <strong style="color:var(--text)">Push origin</strong> and your site goes live on erthdot.com.</p>
+          <p class="hint">In GitHub Desktop, fetch and pull the latest changes first. Select the local repository root here, edit content, then review the diff in GitHub Desktop before committing and pushing.</p>
         </div>
         <div class="cc">
           <div class="ch"><div><div class="ct">Activity</div></div></div>
@@ -341,8 +316,6 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
         <div class="page-tabs">
           <div class="pt active" onclick="pTab(this,'t-hero')">Hero</div>
           <div class="pt" onclick="pTab(this,'t-stats')">Stats</div>
-          <div class="pt" onclick="pTab(this,'t-services')">Services</div>
-          <div class="pt" onclick="pTab(this,'t-gallery')">Gallery</div>
           <div class="pt" onclick="pTab(this,'t-seo')">SEO & Meta</div>
         </div>
 
@@ -368,45 +341,14 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
           </div>
         </div>
 
-        <div class="ptab" id="t-services" style="display:none;">
-          <div class="cc">
-            <div class="ch"><div><div class="ct">Services Section</div><div class="cs">index.html · #services</div></div></div>
-            <div class="fg" style="margin-bottom:16px;">
-              <div><label class="cl">Section Label</label><input class="ci" id="sv_lbl" oninput="dirty()"></div>
-              <div><label class="cl">Section Title</label><input class="ci" id="sv_ttl" oninput="dirty()"></div>
-              <div class="s2"><label class="cl">Section Subtitle</label><input class="ci" id="sv_sub" oninput="dirty()"></div>
-            </div>
-            <div class="div"></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-              <div style="font-size:13px;color:var(--text);font-weight:600;">Logo Packages <span style="font-size:11px;color:var(--muted);font-weight:400;">— Name / Price / Description</span></div>
-              <button class="add-btn" onclick="addPkg()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add</button>
-            </div>
-            <div id="pkg-list"></div>
-          </div>
-        </div>
-
-        <div class="ptab" id="t-gallery" style="display:none;">
-          <div class="cc">
-            <div class="ch">
-              <div><div class="ct">Gallery Images</div><div class="cs">projects/ folder</div></div>
-              <button class="add-btn" onclick="addGal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Image</button>
-            </div>
-            <div class="hint" style="margin-bottom:14px;">Filename must match the actual file in your <code>projects/</code> folder. Use hyphens not spaces — e.g. <code>er-9.avif</code>.</div>
-            <div id="gal-list"></div>
-          </div>
-        </div>
-
         <div class="ptab" id="t-seo" style="display:none;">
           <div class="cc">
             <div class="ch"><div><div class="ct">Homepage SEO</div><div class="cs">index.html meta tags</div></div></div>
             <div class="fg">
               <div class="s2"><label class="cl">Page Title</label><input class="ci" id="seo_ttl" oninput="dirty()"></div>
               <div class="s2"><label class="cl">Meta Description</label><textarea class="cta" id="seo_dsc" oninput="dirty()" style="min-height:70px;"></textarea></div>
-              <div class="s2"><label class="cl">Keywords</label><input class="ci" id="seo_kw" oninput="dirty()"><div class="hint">Comma-separated. e.g. logo design Zambia, branding Lusaka</div></div>
               <div class="s2"><label class="cl">Social Sharing Description (OG / Twitter)</label><textarea class="cta" id="seo_og" oninput="dirty()" style="min-height:60px;"></textarea></div>
-              <div><label class="cl">OG Image Filename</label><input class="ci" id="seo_img" oninput="dirty()"><div class="hint">Root folder. 1200×630px recommended.</div></div>
-              <div><label class="cl">Site URL</label><input class="ci" id="seo_url" oninput="dirty()"></div>
-              <div><label class="cl">Business Phone</label><input class="ci" id="seo_phone" oninput="dirty()"><div class="hint">Used in structured data (JSON-LD) for Google</div></div>
+              <div><label class="cl">OG Image Filename</label><input class="ci" id="seo_img" oninput="dirty()"><div class="hint">Site-relative image path. 1200×630px recommended.</div></div>
             </div>
           </div>
           <div class="cc">
@@ -417,7 +359,6 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
               <div class="s2"><label class="cl">Tools Page OG Description</label><textarea class="cta" id="seo_tools_og" oninput="dirty()" style="min-height:60px;"></textarea></div>
             </div>
           </div>
-          <div style="margin-top:0;"><span class="tag">index.html</span><span class="tag">creator-login.html</span><span class="tag">creator-dashboard.html</span><span class="tag">erthdot-tools.html</span></div>
         </div>
       </div>
 
@@ -443,213 +384,12 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
         <input type="file" id="mfile" accept="image/*,.woff2,.woff,.mp4,.webm" style="display:none">
       </div>
 
-      <!-- ── CREATOR LOGIN PAGE ── -->
-      <div class="panel" id="p-loginpage">
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Creator Login Page</div><div class="cs">creator-login.html</div></div></div>
-          <div class="fg">
-            <div><label class="cl">Browser Tab Title</label><input class="ci" id="cl_ttl" oninput="dirty()"></div>
-            <div><label class="cl">Portal Badge Text</label><input class="ci" id="cl_badge" oninput="dirty()"></div>
-            <div><label class="cl">Heading</label><input class="ci" id="cl_head" oninput="dirty()"></div>
-            <div class="s2"><label class="cl">Subtitle</label><textarea class="cta" id="cl_sub" oninput="dirty()"></textarea></div>
-            <div><label class="cl">Sign In Button Text</label><input class="ci" id="cl_btn" oninput="dirty()"></div>
-            <div><label class="cl">Back Link Text</label><input class="ci" id="cl_back" oninput="dirty()"></div>
-            <div class="s2"><label class="cl">Security Note</label><textarea class="cta" id="cl_note" oninput="dirty()" style="min-height:60px;"></textarea></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── CREATOR DASHBOARD PAGE ── -->
-      <div class="panel" id="p-dashpage">
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Creator Dashboard Page</div><div class="cs">creator-dashboard.html</div></div></div>
-          <div class="fg">
-            <div><label class="cl">Browser Tab Title</label><input class="ci" id="cd_ttl" oninput="dirty()"></div>
-            <div><label class="cl">Sidebar Brand Name</label><input class="ci" id="cd_brand" oninput="dirty()"></div>
-            <div><label class="cl">Portal Label in Sidebar</label><input class="ci" id="cd_portal" oninput="dirty()"></div>
-          </div>
-          <div class="div"></div>
-          <p style="font-size:12px;color:var(--muted);line-height:1.8;">Project tracking and booking data inside the dashboard is managed live by your creators. Use the <strong style="color:var(--text)">Creators</strong> panel to control who has access.</p>
-        </div>
-      </div>
-
       <!-- ── TOOLS PAGE ── -->
       <div class="panel" id="p-tools">
         <div class="cc">
           <div class="ch"><div><div class="ct">Erthdot Tools Page</div><div class="cs">erthdot-tools.html</div></div></div>
           <div class="fg">
             <div><label class="cl">Browser Tab Title</label><input class="ci" id="et_ttl" oninput="dirty()"></div>
-            <div><label class="cl">Hero Eyebrow</label><input class="ci" id="et_ey" oninput="dirty()"></div>
-            <div class="s2"><label class="cl">Hero Heading</label><input class="ci" id="et_head" oninput="dirty()"></div>
-            <div class="s2"><label class="cl">Hero Subheading</label><textarea class="cta" id="et_sub" oninput="dirty()"></textarea></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── CREATORS ── -->
-      <div class="panel" id="p-creators">
-        <div class="cc">
-          <div class="ch">
-            <div><div class="ct">Creator Accounts</div><div class="cs">Portal login credentials</div></div>
-            <button class="add-btn" onclick="openCrModal()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Creator</button>
-          </div>
-          <div class="tbl-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Username</th><th>Password</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
-              <tbody id="crtbl"></tbody>
-            </table>
-          </div>
-          <div class="hint" style="margin-top:14px;">After changes, click <strong>Publish</strong> — this writes the updated creator credentials into <code>creator-login.html</code> automatically.</div>
-        </div>
-      </div>
-
-
-      <!-- ── CLIENT PREVIEWS ── -->
-      <div class="panel" id="p-clientpreviews">
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Client Preview Rooms</div><div class="cs">Content protection settings for client-preview.html</div></div></div>
-          <div class="fg">
-            <div class="s2">
-              <label class="cl">Protection Notice Text</label>
-              <input class="ci" id="pvp_notice" oninput="dirty()" placeholder="e.g. 🔒 Protected — For client review only">
-              <div class="hint">Appears in the preview topbar. Reminds clients the content is confidential.</div>
-            </div>
-            <div class="s2">
-              <label class="cl">Footer Confidentiality Line</label>
-              <input class="ci" id="pvp_footer" oninput="dirty()" placeholder="e.g. Confidential — For client review only">
-            </div>
-          </div>
-          <div style="margin-top:10px;">
-            <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:10px;">Content Protection — Active Restrictions</div>
-            <div style="display:grid;gap:6px;font-size:12px;color:var(--muted);line-height:1.7;">
-              <div>✓ <strong style="color:var(--text)">Images</strong> — displayed as CSS <code>background-image</code> (browser save-image saves a blank div, not the file)</div>
-              <div>✓ <strong style="color:var(--text)">Videos</strong> — <code>controlsList="nodownload"</code> hides download button; right-click blocked on frame</div>
-              <div>✓ <strong style="color:var(--text)">PDFs</strong> — embedded with <code>#toolbar=0</code> to hide Chrome's download toolbar</div>
-              <div>✓ <strong style="color:var(--text)">Websites</strong> — auto-resolves to <code>index.html</code> so folder contents are never exposed</div>
-              <div>✓ <strong style="color:var(--text)">Keyboard shortcuts</strong> — Ctrl+S, Ctrl+U, Ctrl+P, Ctrl+C, F12 all blocked</div>
-              <div>✓ <strong style="color:var(--text)">Print</strong> — page hides itself on <code>beforeprint</code></div>
-              <div>✓ <strong style="color:var(--text)">Tab blur / screen record</strong> — page blurs when tab loses visibility</div>
-              <div>✓ <strong style="color:var(--text)">iOS long-press save</strong> — blocked on image and video elements</div>
-            </div>
-            <div class="hint" style="margin-top:12px;">Note: These protections deter casual copying. A determined user with browser devtools can still access assets. For maximum security, watermark files before upload and avoid sharing originals.</div>
-          </div>
-        </div>
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Preview Link Behaviour</div><div class="cs">What clients see when a link is wrong or expired</div></div></div>
-          <div class="fg">
-            <div class="s2">
-              <label class="cl">Not-Found Heading</label>
-              <input class="ci" id="pvp_nf_title" oninput="dirty()" placeholder="Preview Not Available">
-            </div>
-            <div class="s2">
-              <label class="cl">Not-Found Body Text</label>
-              <textarea class="cta" id="pvp_nf_body" oninput="dirty()" style="min-height:60px;" placeholder="We couldn't load this project preview. This usually happens for one of the reasons below."></textarea>
-            </div>
-          </div>
-          <div class="hint">When a client visits a preview URL with a missing or invalid ID, they see this friendly message instead of a blank 404 page.</div>
-        </div>
-      </div>
-
-
-      <!-- ── CLIENTS & PROJECTS ── -->
-      <div class="panel" id="p-clientprojects">
-        <div class="cc">
-          <div class="ch">
-            <div>
-              <div class="ct">Clients &amp; Projects</div>
-              <div class="cs">Shown on index.html · #tracker — synced with Creator Dashboard</div>
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button class="tbtn" id="cms-check-btn" onclick="checkDashboardSync()" title="Reload projects from the live database">⟳ Reload Live</button>
-              <button class="add-btn" onclick="addClientProject()"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add Project</button>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(26,122,74,0.06);border:1px solid rgba(26,122,74,0.2);border-radius:5px;margin-bottom:16px;font-size:12px;color:var(--muted);line-height:1.6;">
-            <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:var(--green-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            Projects live in the <strong style="color:var(--text);">live database</strong> — the same data the Creator Dashboard, phone app, homepage tracker and client links use. Edits here save automatically (watch the status line below) and appear everywhere. Project IDs are read-only here because they are the client's link.
-          </div>
-          <div id="proj-list-cms"></div>
-          <button class="add-dashed" onclick="addClientProject()"><svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Add Another Project</button>
-        </div>
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Live Sync Status</div><div class="cs">Single shared database for CMS + Creator Dashboard</div></div></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-            <div style="background:#0c0c0c;border:1px solid var(--border);border-radius:5px;padding:14px;">
-              <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">In Live Database</div>
-              <div id="cms-proj-count" style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--green-light);">—</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">projects shown here</div>
-            </div>
-            <div style="background:#0c0c0c;border:1px solid var(--border);border-radius:5px;padding:14px;">
-              <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;">Seen By Dashboard</div>
-              <div id="dash-proj-count" style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--gold);">—</div>
-              <div style="font-size:11px;color:var(--muted);margin-top:2px;">same live data</div>
-            </div>
-          </div>
-          <div id="sync-status-msg" style="margin-top:12px;font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;letter-spacing:1px;"></div>
-          <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-            <button class="btn-ok" onclick="pushProjectsToDashboard()">Push All To Live</button>
-            <button class="btn-can" onclick="pullProjectsFromDashboard()">Reload From Live</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── ANALYTICS ── -->
-      <div class="panel" id="p-analytics">
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Google Analytics 4</div><div class="cs">GA4 Measurement ID — saved once, injected into all pages on publish</div></div></div>
-          <div class="fg">
-            <div>
-              <label class="cl">GA4 Measurement ID</label>
-              <input class="ci" id="ga4_id" placeholder="G-XXXXXXXXXX" oninput="dirty()">
-              <div class="hint">Get this from analytics.google.com → Admin → Data Streams → your stream</div>
-            </div>
-            <div>
-              <label class="cl">Status</label>
-              <div style="background:#0c0c0c;border:1px solid var(--border);border-radius:4px;padding:9px 12px;font-family:'Space Mono',monospace;font-size:10px;" id="ga4-status">Not configured</div>
-            </div>
-          </div>
-          <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
-            <a href="https://analytics.google.com" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;padding:8px 16px;border-radius:4px;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Open Google Analytics →</a>
-            <a href="https://search.google.com/search-console" target="_blank" style="display:inline-flex;align-items:center;gap:7px;background:transparent;border:1px solid var(--border);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12px;padding:8px 16px;border-radius:4px;text-decoration:none;transition:all .2s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">Open Search Console →</a>
-          </div>
-        </div>
-
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Live Analytics Dashboard</div><div class="cs">Embed your Looker Studio report here</div></div></div>
-          <div class="fg" style="margin-bottom:16px;">
-            <div class="s2">
-              <label class="cl">Looker Studio Embed URL</label>
-              <input class="ci" id="looker_url" placeholder="https://lookerstudio.google.com/embed/reporting/..." oninput="dirty();updateLooker()">
-              <div class="hint">In Looker Studio → Share → Embed → copy the embed URL. Leave blank until you have one set up.</div>
-            </div>
-          </div>
-          <div id="looker-wrap" style="width:100%;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:#0c0c0c;min-height:200px;display:flex;align-items:center;justify-content:center;">
-            <div id="looker-placeholder" style="text-align:center;padding:40px;">
-              <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--muted);letter-spacing:2px;margin-bottom:8px;">ANALYTICS</div>
-              <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:20px;">Paste your Looker Studio embed URL above to see live data here</div>
-              <div style="font-size:12px;color:var(--muted);line-height:1.8;max-width:380px;margin:0 auto;">
-                <strong style="color:var(--text);">How to set up Looker Studio (free):</strong><br>
-                1. Go to <a href="https://lookerstudio.google.com" target="_blank" style="color:var(--green-light);">lookerstudio.google.com</a><br>
-                2. Create → Report → connect Google Analytics<br>
-                3. Build your dashboard (visitors, top pages, etc.)<br>
-                4. Share → Embed → copy the URL → paste above
-              </div>
-            </div>
-            <iframe id="looker-frame" src="" style="width:100%;height:500px;border:none;display:none;" allowfullscreen></iframe>
-          </div>
-        </div>
-
-        <div class="cc">
-          <div class="ch"><div><div class="ct">SEO Setup Checklist</div><div class="cs">Track your progress</div></div></div>
-          <div id="seo-checklist">
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">sitemap.xml uploaded to repo root</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">robots.txt uploaded to repo root</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">GA4 Measurement ID entered and pages published</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">Site verified in Google Search Console</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">sitemap.xml submitted in Search Console</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">Google Business Profile created (business.google.com)</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">LinkedIn company page linked to erthdot.com</span></div>
-            <div class="chk-item" onclick="toggleChk(this)"><span class="chk-box">☐</span><span class="chk-txt">Behance portfolio linked to erthdot.com</span></div>
           </div>
         </div>
       </div>
@@ -658,7 +398,7 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
       <div class="panel" id="p-publish">
         <div class="cc">
           <div class="ch"><div><div class="ct">First-Time Setup</div><div class="cs">Load your HTML files into the CMS once</div></div></div>
-          <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:16px;">Before your first publish, set your repo folder above then click <strong style="color:var(--text)">Load Source Files</strong>. The CMS reads your existing HTML files once so it knows their full structure. After that, publish works automatically every time.</p>
+          <p class="hint">Select your local repo folder. Publish always reads the current files from that folder. The homepage gallery still loads numbered images from projects/.</p>
           <div class="folder-bar">
             <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
             <span class="folder-path" id="fp-pub">No folder selected</span>
@@ -675,21 +415,24 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
 
         <div class="cc">
           <div class="ch"><div><div class="ct">Publish to Repo Folder</div><div class="cs">Writes updated HTML files directly to your local repo</div></div></div>
-          <div id="pub-files">
-            <div class="pub-file"><span class="pub-file-name">index.html</span><span class="pfs wait" id="pf-index">WAITING</span></div>
-            <div class="pub-file"><span class="pub-file-name">creator-login.html</span><span class="pfs wait" id="pf-login">WAITING</span></div>
-            <div class="pub-file"><span class="pub-file-name">creator-dashboard.html</span><span class="pfs wait" id="pf-dash">WAITING</span></div>
-            <div class="pub-file"><span class="pub-file-name">erthdot-tools.html</span><span class="pfs wait" id="pf-tools">WAITING</span></div>
-            <div class="pub-file"><span class="pub-file-name">services.html</span><span class="pfs wait" id="pf-services">WAITING</span></div>
-            <div class="pub-file"><span class="pub-file-name" style="color:var(--muted);">sitemap.xml + robots.txt</span><span class="pfs done">AUTO</span></div>
-          </div>
-          <div class="pub-bar"><div class="pub-fill" id="pub-prog" style="width:0%"></div></div>
+          <fieldset id="cms-groups" style="border:1px solid var(--border);padding:12px;margin-bottom:16px">
+            <legend>Choose the sections to write</legend>
+            <label style="display:block;padding:5px"><input type="checkbox" value="hero"> Homepage headline and buttons</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="stats"> Homepage statistics</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="seo"> Homepage search and link-preview text</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="atmosphere"> Homepage gallery background</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="media-logo"> Logo Design artwork</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="media-brandkit"> Brand Kits artwork</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="media-social"> Social Media artwork</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="media-web"> Web Building artwork</label>
+            <label style="display:block;padding:5px"><input type="checkbox" value="tools"> Tools page search and link-preview text</label>
+          </fieldset>
           <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
             <button class="btn-pub" id="pubBtn" onclick="doPublish()" style="padding:11px 28px;font-size:13px;">
               <svg viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
-              Publish All Files
+              Write selected content
             </button>
-            <span id="pub-status" style="font-size:12px;color:var(--muted);"></span>
+            <span id="pub-status" role="status" style="font-size:12px;color:var(--muted);"></span>
           </div>
         </div>
 
@@ -703,33 +446,6 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
 
       <!-- ── SETTINGS ── -->
       <div class="panel" id="p-settings">
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Admin Credentials</div><div class="cs">CMS login</div></div></div>
-          <div class="fg">
-            <div><label class="cl">Admin Username</label><input class="ci" id="set_u"></div>
-            <div><label class="cl">New Password</label><div class="pwr"><input class="ci" type="password" id="set_p" placeholder="Leave blank to keep current"><button class="pwt" onclick="tpw('set_p',this)">👁</button></div></div>
-          </div>
-          <button class="btn-ok" style="margin-top:14px;" onclick="saveCreds()">Save Credentials</button>
-        </div>
-
-        <div class="cc">
-          <div class="ch"><div><div class="ct">Forgotten CMS Password — Emergency Reset</div><div class="cs">Use only if you're locked out</div></div></div>
-          <p style="font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:14px;">
-            If you are locked out of the CMS, open your browser's DevTools console (<strong style="color:var(--text)">F12 → Console</strong>) and run the command below. This resets your CMS password back to the factory default (<code>Erthdot@2026!</code>) without requiring a login.
-          </p>
-          <div style="background:#0c0c0c;border:1px solid var(--border);border-radius:4px;padding:12px 14px;font-family:'Space Mono',monospace;font-size:11px;color:#7ec8a0;user-select:all;cursor:text;word-break:break-all;">
-            localStorage.removeItem('erthdot_cms3'); location.reload();
-          </div>
-          <div class="hint" style="margin-top:10px;">This clears ALL CMS data and reloads. Only use this as a last resort — re-enter all your content afterwards. Alternatively, ask your developer to delete <code>localStorage['erthdot_cms3']</code> from the browser storage panel.</div>
-          <div style="margin-top:14px;">
-            <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:10px;">Forgot a Creator Account Password?</div>
-            <div style="font-size:12px;color:var(--muted);line-height:1.8;">
-              Go to the <strong style="color:var(--text)">Creators</strong> panel → click the <strong style="color:var(--text)">Edit (✎)</strong> button next to the creator → update their password → click <strong style="color:var(--text)">Save Creator</strong> → then go to <strong style="color:var(--text)">Publish</strong> and publish all files. The new password will be live after the next GitHub push.
-            </div>
-            <button class="btn-ok" style="margin-top:12px;padding:8px 18px;font-size:12px;" onclick="nav('creators', document.querySelector('.ni[onclick*=creators]'))">Go to Creators Panel →</button>
-          </div>
-        </div>
-
         <div class="cc" style="border-color:rgba(224,60,60,.2);">
           <div class="ct" style="color:var(--red);font-size:16px;margin-bottom:10px;">Danger Zone</div>
           <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Reset all CMS content to defaults. Cannot be undone.</p>
@@ -741,23 +457,6 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
   </div><!-- /main -->
 </div><!-- /app -->
 
-<!-- CREATOR MODAL -->
-<div class="mo" id="crModal">
-  <div class="md">
-    <button class="md-x" onclick="closeCrModal()">×</button>
-    <div class="md-title" id="crModalTitle">Add Creator</div>
-    <div class="md-sub">These credentials let someone log into the Creator Portal.</div>
-    <div class="fg">
-      <div><label class="cl">Full Name</label><input class="ci" id="m_name" placeholder="e.g. Chanda Mwale"></div>
-      <div><label class="cl">Role</label><select class="csel" id="m_role"><option value="creator">Creator</option><option value="admin">Admin</option></select></div>
-      <div><label class="cl">Username</label><input class="ci" id="m_user" placeholder="e.g. chanda_erthdot"></div>
-      <div><label class="cl">Password</label><div class="pwr"><input class="ci" type="password" id="m_pass" placeholder="Min 6 characters"><button class="pwt" onclick="tpw('m_pass',this)">👁</button></div></div>
-      <div><label class="cl">Status</label><select class="csel" id="m_status"><option value="active">Active</option><option value="inactive">Inactive</option></select></div>
-    </div>
-    <div class="md-foot"><button class="btn-can" onclick="closeCrModal()">Cancel</button><button class="btn-ok" onclick="saveCr()">Save Creator</button></div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script>
@@ -765,7 +464,6 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
 // DATA
 // ═══════════════════════════════════════════
 const DEFAULTS = {
-  creds:{ u:'master_admin', p:'Erthdot@2026!' },
   hero:{ ey:'Erthdot Design Studio \u2014 Lusaka, Zambia', l1:'FOR THE', l2:'LOVE', l3:'DESIGN.', sub:'Professional logos, brand kits, company profiles & social media management. Simply designed and emailed. No long meetings.', b1:'View Packages', b2:'Build My Quote \u2192' },
   stats:[{n:'150+',l:'Brands Created'},{n:'48hr',l:'Avg Turnaround'},{n:'4',l:'Service Tiers'},{n:'K800',l:'Starting From'}],
   services:{
@@ -785,10 +483,10 @@ const DEFAULTS = {
   ],
   media:{
     svc:{
-      logo:{file:'projects/logo-design.avif',alt:'Logo design concept \u2014 geometric mark on a construction grid'},
-      brandkit:{file:'projects/brand-kits.avif',alt:'Brand kit flat-lay \u2014 business card, letterhead and guideline booklet'},
-      social:{file:'projects/social-media.avif',alt:'Social media feed mockup on a phone with scheduled posts'},
-      web:{file:'projects/web-building.avif',alt:'Website preview mockup shown in a browser window'}
+      logo:{file:'projects/attachment_68224226.png',alt:'Logo design concept \u2014 geometric mark on a construction grid'},
+      brandkit:{file:'projects/attachment_109456433.jpg',alt:'Brand kit flat-lay \u2014 business card, letterhead and guideline booklet'},
+      social:{file:'projects/6.jpg',alt:'Social media feed mockup on a phone with scheduled posts'},
+      web:{file:'projects/e16451b2-0b57-40ab-978b-d5a874e0c958.png',alt:'Website preview mockup shown in a browser window'}
     },
     atmosphere:{file:'projects/gallery-atmosphere.jp.jpg'}
   },
@@ -806,21 +504,20 @@ const DEFAULTS = {
     ga4:'G-106MYDH7QT',
     looker:''
   },
-  loginPage:{ ttl:'Erthdot \u2014 Creator Login', badge:'Creator Portal', head:'Welcome Back', sub:'Sign in to manage projects, update client trackers, and handle bookings.', btn:'Sign In to Dashboard', back:'\u2190 Back to public website', note:"This portal is for Erthdot team members only. Unauthorised access attempts are logged. If you've forgotten your credentials, contact the admin." },
-  dashPage:{ ttl:'Erthdot \u2014 Creator Dashboard', brand:'ERTHDOT', portal:'Creator Portal' },
   toolsPage:{ ttl:'Erthdot Tools \u2014 Designer Toolkit for Clients', ey:'Free Resources', head:'Erthdot Tools', sub:'Tools, services and innovations built to give every business an unfair advantage \u2014 most of them free.' },
-  clientPreview:{ notice:'\uD83D\uDD12 Protected \u2014 For client review only', footer:'Confidential \u2014 For client review only', nfTitle:'Preview Not Available', nfBody:"We couldn\u2019t load this project preview. This usually happens for one of the reasons below." },
-  creators:[
-    {id:1,name:'Admin',username:'erthdot_admin',password:'Design2026!',role:'admin',status:'active'},
-    {id:2,name:'Designer',username:'creator1',password:'Erthdot123',role:'creator',status:'active'}
-  ]
 };
 
 let D = {};
 let folderHandle = null;
-let editCrId = null;
 
-function load(){ try{ const r=localStorage.getItem('erthdot_cms3'); D=r?JSON.parse(r):deep(DEFAULTS); }catch(e){ D=deep(DEFAULTS); } delete D.projects; ensureMedia(); }
+const CMS_DRAFT_FIELDS=['hero','stats','services','gallery','media','seo','toolsPage'];
+function load(){
+  D=deep(DEFAULTS);
+  try{const old=JSON.parse(localStorage.getItem('erthdot_cms3')||'{}');
+      for(const field of CMS_DRAFT_FIELDS)if(old[field]&&typeof old[field]==='object')D[field]=old[field];}catch{}
+  ensureMedia();
+  try{persist();for(const key of ['erthdot_cms_session','src_login','src_dash','src_index','src_tools','src_services'])localStorage.removeItem(key);}catch{}
+}
 function ensureMedia(){
   // older saved CMS data has no media block — merge defaults in without touching anything else
   if(!D.media) D.media={};
@@ -828,73 +525,32 @@ function ensureMedia(){
   Object.keys(DEFAULTS.media.svc).forEach(k=>{ if(!D.media.svc[k]) D.media.svc[k]=deep(DEFAULTS.media.svc[k]); });
   if(!D.media.atmosphere) D.media.atmosphere=deep(DEFAULTS.media.atmosphere);
 }
-function persist(){ const copy=Object.assign({},D); delete copy.projects; localStorage.setItem('erthdot_cms3',JSON.stringify(copy)); }
+function persist(){ const copy={};for(const field of CMS_DRAFT_FIELDS)copy[field]=D[field];localStorage.setItem('erthdot_cms3',JSON.stringify(copy)); }
 function deep(o){ return JSON.parse(JSON.stringify(o)); }
 
 // ═══════════════════════════════════════════
 // AUTH
 // ═══════════════════════════════════════════
-function doLogin(){
-  load();
-  const u=gv('lu').trim(), p=gv('lp');
-  const cu=D.creds?.u||DEFAULTS.creds.u, cp=D.creds?.p||DEFAULTS.creds.p;
-  if(u===cu && p===cp){
-    // Remember session in localStorage (persists across browser restarts)
-    localStorage.setItem('erthdot_cms_session', JSON.stringify({u, loginTime:Date.now()}));
-    document.getElementById('loginScreen').classList.add('gone');
-    document.getElementById('app').classList.add('on');
-    document.getElementById('su').textContent=u;
-    populate(); checkSrcStatus(); updateProjSync();
-    logAct('Session started as '+u);
-  } else {
-    const e=document.getElementById('lerr'); e.style.display='block';
-    setTimeout(()=>e.style.display='none',3000);
-  }
+function openContentEditor(){
+  document.getElementById('loginScreen').classList.add('gone');
+  document.getElementById('app').classList.add('on');
+  populate();checkSrcStatus();
 }
-function lk(e){ if(e.key==='Enter') doLogin(); }
-function doLogout(){
-  if(!confirm('Sign out?')) return;
-  localStorage.removeItem('erthdot_cms_session');
+function closeContentEditor(){
+  if(cmsWriting)return;
+  folderHandle=null;updateFolderUI();
   document.getElementById('app').classList.remove('on');
   document.getElementById('loginScreen').classList.remove('gone');
-  sv('lu',''); sv('lp','');
 }
-function tpw(id,btn){ const i=document.getElementById(id); i.type=i.type==='password'?'text':'password'; btn.textContent=i.type==='password'?'👁':'🙈'; }
-
-// Auto-login if valid session exists
-(function checkAutoLogin(){
-  load();
-  const raw=localStorage.getItem('erthdot_cms_session');
-  if(!raw) return;
-  try{
-    const sess=JSON.parse(raw);
-    const cu=D.creds?.u||DEFAULTS.creds.u;
-    // Session valid for 30 days
-    if(sess.u===cu && (Date.now()-sess.loginTime)<30*24*60*60*1000){
-      document.getElementById('loginScreen').classList.add('gone');
-      document.getElementById('app').classList.add('on');
-      document.getElementById('su').textContent=sess.u;
-      // Pre-fill username for visual feedback
-      sv('lu',sess.u);
-      populate(); checkSrcStatus(); updateProjSync();
-      logAct('Auto-resumed session as '+sess.u);
-    } else {
-      localStorage.removeItem('erthdot_cms_session');
-    }
-  } catch(e){ localStorage.removeItem('erthdot_cms_session'); }
-})();
-
-// ═══════════════════════════════════════════
 // NAV
 // ═══════════════════════════════════════════
-const PNL={dashboard:'DASHBOARD',index:'HOMEPAGE',loginpage:'CREATOR LOGIN',dashpage:'CREATOR DASHBOARD',tools:'TOOLS PAGE',media:'MEDIA MANAGER',creators:'CREATORS',clientpreviews:'CLIENT PREVIEWS',clientprojects:'CLIENTS & PROJECTS',analytics:'ANALYTICS',publish:'PUBLISH',settings:'SETTINGS'};
+const PNL={dashboard:'DASHBOARD',index:'HOMEPAGE',tools:'TOOLS PAGE',media:'MEDIA MANAGER',publish:'PUBLISH',settings:'SETTINGS'};
 function nav(id,el){
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
   document.getElementById('p-'+id).classList.add('active');
   el.classList.add('active');
   document.getElementById('tbt').textContent=PNL[id]||id.toUpperCase();
-  if(id==='clientprojects') loadLiveProjects(true);
 }
 function pTab(el,tid){
   el.closest('.panel').querySelectorAll('.pt').forEach(t=>t.classList.remove('active'));
@@ -907,37 +563,20 @@ function pTab(el,tid){
 // POPULATE
 // ═══════════════════════════════════════════
 function populate(){
-  const h=D.hero, s=D.services, se=D.seo, lp=D.loginPage, dp=D.dashPage, tp=D.toolsPage;
+  const h=D.hero,se=D.seo,tp=D.toolsPage;
   sv('h_ey',h.ey); sv('h_l1',h.l1); sv('h_l2',h.l2); sv('h_l3',h.l3); sv('h_sub',h.sub); sv('h_b1',h.b1); sv('h_b2',h.b2);
-  renderStats(); renderPkgs(); renderGal();
-  sv('sv_lbl',s.lbl); sv('sv_ttl',s.ttl); sv('sv_sub',s.sub);
-  sv('seo_ttl',se.ttl); sv('seo_dsc',se.dsc); sv('seo_img',se.img); sv('seo_url',se.url); sv('seo_og',se.og);
-  sv('seo_kw',se.kw||''); sv('seo_phone',se.phone||'');
+  renderStats();
+  sv('seo_ttl',se.ttl); sv('seo_dsc',se.dsc); sv('seo_img',se.img); sv('seo_og',se.og);
   sv('seo_tools_ttl',se.toolsTtl||''); sv('seo_tools_dsc',se.toolsDsc||''); sv('seo_tools_og',se.toolsOg||'');
-  sv('ga4_id',se.ga4||''); sv('looker_url',se.looker||'');
-  updateGa4Status(); updateLooker(); loadChkState();
-  sv('cl_ttl',lp.ttl); sv('cl_badge',lp.badge); sv('cl_head',lp.head); sv('cl_sub',lp.sub); sv('cl_btn',lp.btn); sv('cl_back',lp.back); sv('cl_note',lp.note);
-  sv('cd_ttl',dp.ttl); sv('cd_brand',dp.brand); sv('cd_portal',dp.portal);
-  sv('et_ttl',tp.ttl); sv('et_ey',tp.ey); sv('et_head',tp.head); sv('et_sub',tp.sub);
-  const cp=D.clientPreview||{}; sv('pvp_notice',cp.notice||''); sv('pvp_footer',cp.footer||''); sv('pvp_nf_title',cp.nfTitle||''); sv('pvp_nf_body',cp.nfBody||'');
-  sv('set_u',D.creds?.u||'');
-  renderCr(); updateOv(); updateFolderUI(); renderClientProjects(); renderMedia();
+  sv('et_ttl',tp.ttl);
+  updateFolderUI();renderMedia();
 }
-
 function collectAll(){
-  D.hero={ ey:gv('h_ey'), l1:gv('h_l1'), l2:gv('h_l2'), l3:gv('h_l3'), sub:gv('h_sub'), b1:gv('h_b1'), b2:gv('h_b2') };
-  D.services.lbl=gv('sv_lbl'); D.services.ttl=gv('sv_ttl'); D.services.sub=gv('sv_sub');
-  D.seo={ ttl:gv('seo_ttl'), dsc:gv('seo_dsc'), img:gv('seo_img'), url:gv('seo_url'), og:gv('seo_og'),
-    kw:gv('seo_kw'), phone:gv('seo_phone'),
-    toolsTtl:gv('seo_tools_ttl'), toolsDsc:gv('seo_tools_dsc'), toolsOg:gv('seo_tools_og'),
-    ga4:gv('ga4_id'), looker:gv('looker_url') };
-  D.loginPage={ ttl:gv('cl_ttl'), badge:gv('cl_badge'), head:gv('cl_head'), sub:gv('cl_sub'), btn:gv('cl_btn'), back:gv('cl_back'), note:gv('cl_note') };
-  D.dashPage={ ttl:gv('cd_ttl'), brand:gv('cd_brand'), portal:gv('cd_portal') };
-  D.toolsPage={ ttl:gv('et_ttl'), ey:gv('et_ey'), head:gv('et_head'), sub:gv('et_sub') };
-  D.clientPreview={ notice:gv('pvp_notice'), footer:gv('pvp_footer'), nfTitle:gv('pvp_nf_title'), nfBody:gv('pvp_nf_body') };
+  D.hero={ey:gv('h_ey'),l1:gv('h_l1'),l2:gv('h_l2'),l3:gv('h_l3'),sub:gv('h_sub'),b1:gv('h_b1'),b2:gv('h_b2')};
+  D.seo={...D.seo,ttl:gv('seo_ttl'),dsc:gv('seo_dsc'),img:gv('seo_img'),url:'https://erthdot.com',og:gv('seo_og'),
+    toolsTtl:gv('seo_tools_ttl'),toolsDsc:gv('seo_tools_dsc'),toolsOg:gv('seo_tools_og')};
+  D.toolsPage={...D.toolsPage,ttl:gv('et_ttl')};
 }
-
-// ═══════════════════════════════════════════
 // RENDERS
 // ═══════════════════════════════════════════
 function renderStats(){
@@ -948,85 +587,8 @@ function renderStats(){
     </div>`).join('');
 }
 
-function renderPkgs(){
-  document.getElementById('pkg-list').innerHTML=D.services.pkgs.map((p,i)=>`
-    <div class="pkg-row">
-      <input value="${x(p.name)}" placeholder="Package name" oninput="D.services.pkgs[${i}].name=this.value;dirty()">
-      <input value="${x(p.price)}" placeholder="Price" oninput="D.services.pkgs[${i}].price=this.value;dirty()">
-      <input value="${x(p.desc)}" placeholder="Description" oninput="D.services.pkgs[${i}].desc=this.value;dirty()">
-      <button class="row-del" onclick="delPkg(${i})">✕</button>
-    </div>`).join('');
-}
-function addPkg(){ D.services.pkgs.push({name:'New Package',price:'K0',desc:''}); renderPkgs(); dirty(); }
-function delPkg(i){ if(D.services.pkgs.length<2) return toast('Need at least one package.',true); D.services.pkgs.splice(i,1); renderPkgs(); dirty(); }
+function saveAll(){collectAll();persist();markSaved();}
 
-function renderGal(){
-  document.getElementById('gal-list').innerHTML=D.gallery.map((g,i)=>`
-    <div class="gal-row">
-      <div><label class="cl">Filename</label><input class="ci" value="${x(g.file)}" placeholder="er-1.avif" oninput="D.gallery[${i}].file=this.value;dirty()" style="background:transparent;"></div>
-      <div><label class="cl">Alt Text</label><input class="ci" value="${x(g.alt)}" placeholder="Alt text" oninput="D.gallery[${i}].alt=this.value;dirty()" style="background:transparent;"></div>
-      <button class="row-del" onclick="delGal(${i})" style="margin-top:20px;">✕</button>
-    </div>`).join('');
-}
-function addGal(){ const n=D.gallery.length+1; D.gallery.push({file:'er-'+n+'.avif',alt:'Erthdot Project '+n}); renderGal(); dirty(); }
-function delGal(i){ D.gallery.splice(i,1); renderGal(); dirty(); }
-
-function renderCr(){
-  document.getElementById('crtbl').innerHTML=D.creators.map(c=>`
-    <tr>
-      <td><strong>${x(c.name)}</strong></td>
-      <td><code>${x(c.username)}</code></td>
-      <td><code>${'•'.repeat(Math.min(c.password.length,8))}</code></td>
-      <td><span class="badge ${c.role==='admin'?'b-admin':'b-creator'}">${c.role}</span></td>
-      <td><span class="badge ${c.status==='active'?'b-creator':'b-off'}">${c.status}</span></td>
-      <td><div class="ta"><button class="tbtn" onclick="editCr(${c.id})">Edit</button><button class="tbtn del" onclick="delCr(${c.id})">Remove</button></div></td>
-    </tr>`).join('');
-  updateOv();
-}
-
-function updateOv(){
-  document.getElementById('ov-cr').textContent=D.creators.filter(c=>c.status==='active').length;
-  document.getElementById('ov-gal').textContent=D.gallery.length;
-  document.getElementById('ov-pkg').textContent=D.services.pkgs.length;
-}
-
-// ═══════════════════════════════════════════
-// CREATORS MODAL
-// ═══════════════════════════════════════════
-function openCrModal(id=null){
-  editCrId=id;
-  document.getElementById('crModalTitle').textContent=id?'Edit Creator':'Add Creator';
-  if(id){ const c=D.creators.find(z=>z.id===id); if(c){ sv('m_name',c.name);sv('m_user',c.username);sv('m_pass',c.password); document.getElementById('m_role').value=c.role; document.getElementById('m_status').value=c.status; } }
-  else{ sv('m_name','');sv('m_user','');sv('m_pass',''); document.getElementById('m_role').value='creator'; document.getElementById('m_status').value='active'; }
-  document.getElementById('crModal').classList.add('open');
-}
-function closeCrModal(){ document.getElementById('crModal').classList.remove('open'); editCrId=null; }
-function editCr(id){ openCrModal(id); }
-function delCr(id){ if(!confirm('Remove this creator?')) return; D.creators=D.creators.filter(c=>c.id!==id); renderCr(); dirty(); toast('Creator removed.'); }
-function saveCr(){
-  const name=gv('m_name').trim(), user=gv('m_user').trim(), pass=gv('m_pass').trim();
-  const role=document.getElementById('m_role').value, status=document.getElementById('m_status').value;
-  if(!name||!user||!pass) return toast('All fields required.',true);
-  if(pass.length<6) return toast('Password min 6 characters.',true);
-  if(D.creators.find(c=>c.username===user&&c.id!==editCrId)) return toast('Username already taken.',true);
-  if(editCrId){ const c=D.creators.find(z=>z.id===editCrId); if(c){c.name=name;c.username=user;c.password=pass;c.role=role;c.status=status;} }
-  else{ const id=Math.max(0,...D.creators.map(c=>c.id))+1; D.creators.push({id,name,username:user,password:pass,role,status}); }
-  closeCrModal(); renderCr(); dirty();
-  toast(editCrId?'Creator updated.':'Creator added.');
-  logAct((editCrId?'Updated':'Added')+' creator: '+user);
-}
-
-// ═══════════════════════════════════════════
-// SETTINGS
-// ═══════════════════════════════════════════
-function saveCreds(){
-  const u=gv('set_u').trim(), p=gv('set_p').trim();
-  if(!D.creds) D.creds={};
-  if(u) D.creds.u=u;
-  if(p){ if(p.length<6) return toast('Password min 6 chars.',true); D.creds.p=p; }
-  persist(); sv('set_p',''); markSaved();
-  toast('Credentials saved.'); logAct('Admin credentials updated');
-}
 function resetAll(){
   if(!confirm('Reset ALL CMS data to defaults? This cannot be undone.')) return;
   D=deep(DEFAULTS); persist(); populate(); markSaved(); toast('Reset to defaults.');
@@ -1058,425 +620,158 @@ function updateFolderUI(){
 // ═══════════════════════════════════════════
 // SOURCE LOADER — reads actual HTML files from repo folder
 // ═══════════════════════════════════════════
-async function loadSources(silent){
-  if(!folderHandle){ if(!silent) toast('Set your repo folder first.',true); return 0; }
-  const files=[
-    {name:'index.html',key:'src_index'},
-    {name:'creator-login.html',key:'src_login'},
-    {name:'creator-dashboard.html',key:'src_dash'},
-    {name:'erthdot-tools.html',key:'src_tools'},
-    {name:'services.html',key:'src_services'}
-  ];
-  let loaded=0;
-  for(const f of files){
-    try{
-      const fh=await folderHandle.getFileHandle(f.name);
-      const file=await fh.getFile();
-      const text=await file.text();
-      localStorage.setItem(f.key,text);
-      loaded++;
-    } catch(e){ /* file not found — skip */ }
-  }
-  checkSrcStatus();
-  if(!silent){
-    toast('Loaded '+loaded+'/'+files.length+' source files.'+(loaded===files.length?' CMS is ready to publish. ✓':''));
-    logAct('Source files loaded: '+loaded+'/'+files.length);
-  }
-  return loaded;
-}
+const CMS_PAGES=Object.freeze(['index.html','services.html','erthdot-tools.html']);
+const CMS_GROUPS=Object.freeze([
+  ['hero','index.html','Homepage headline and buttons'],
+  ['stats','index.html','Homepage statistics'],
+  ['seo','index.html','Homepage search and link-preview text'],
+  ['atmosphere','index.html','Homepage gallery background'],
+  ['media-logo','services.html','Logo Design artwork'],
+  ['media-brandkit','services.html','Brand Kits artwork'],
+  ['media-social','services.html','Social Media artwork'],
+  ['media-web','services.html','Web Building artwork'],
+  ['tools','erthdot-tools.html','Tools page search and link-preview text']
+]);
+let cmsWriting=false;
 
+async function readSource(folder,name){
+  if(!CMS_PAGES.includes(name))throw Error('That page is not editable in the CMS.');
+  const handle=await folder.getFileHandle(name);
+  return (await handle.getFile()).text();
+}
+async function loadSources(){
+  const folder=folderHandle;
+  if(!folder)return toast('Set your repo folder first.',true);
+  let count=0;
+  for(const name of CMS_PAGES){try{await readSource(folder,name);count++;}catch{}}
+  document.getElementById('src-status').textContent=count+'/'+CMS_PAGES.length+' content pages found';
+  if(count!==CMS_PAGES.length)toast('Some content pages were not found. Select the repository root.',true);
+}
 function checkSrcStatus(){
-  const keys=['src_index','src_login','src_dash','src_tools','src_services'];
-  const loaded=keys.filter(k=>!!localStorage.getItem(k)).length;
   const el=document.getElementById('src-status');
-  if(el) el.textContent=loaded+'/'+keys.length+' source files loaded'+(loaded===keys.length?' ✓':'');
+  if(el)el.textContent='Pages are read fresh before every write.';
 }
-
-// ═══════════════════════════════════════════
-// SAVE
-// ═══════════════════════════════════════════
-function saveAll(){
-  collectAll(); persist(); markSaved();
-  logAct('Changes saved');
+function replaceRequired(src,re,make,label){
+  const changed=src.replace(re,make);
+  if(changed===src && !re.test(src))throw Error(label+' could not be located. No files were written.');
+  return changed;
 }
-
-// ═══════════════════════════════════════════
-// PUBLISH
-// ═══════════════════════════════════════════
+function contentMediaPath(input){
+  const path=String(input||'').trim();
+  if(!/^(?:projects\/(?:[\p{L}\p{N} _.-]+\/)*)?[\p{L}\p{N} _.-]+\.(?:avif|webp|png|jpe?g|gif)$/iu.test(path)
+     ||path.split('/').some(part=>part==='.'||part==='..'||part.startsWith('.')))throw Error('Use a site image path, such as projects/logo-design.avif.');
+  return path;
+}
+function updatePageMeta(src,title,description,og,image){
+  const head=/<head\b[^>]*>[\s\S]*?<\/head>/i;
+  const setMeta=(h,key,value)=>h.replace(/<meta\b[^>]*>/gi,tag=>{
+    const name=tag.match(/\b(?:name|property)\s*=\s*(["'])([^"']+)\1/i);
+    if(name?.[2]?.toLowerCase()!==key)return tag;
+    return tag.replace(/\bcontent\s*=\s*(["'])[\s\S]*?\1/i,()=> 'content="'+x(value)+'"');
+  });
+  return replaceRequired(src,head,h=>{
+    if(title)h=replaceRequired(h,/<title>[^<]*<\/title>/i,()=>'<title>'+x(title)+'</title>','Page title');
+    for(const [key,value] of [['description',description],['og:title',title],['twitter:title',title],['og:description',og],['twitter:description',og],['og:image',image],['twitter:image',image]]){
+      if(value!=null&&value!=='')h=setMeta(h,key,value);
+    }
+    return h;
+  },'Page metadata');
+}
+function applyCmsGroup(group,src){
+  if(group==='hero'){
+    const h=D.hero;
+    for(const [re,value,name] of [
+      [/(<div class="hero-eyebrow">)[^<]*(<\/div>)/,x(h.ey),'Hero eyebrow'],
+      [/(<h1 class="hero-title">)[\s\S]*?(<\/h1>)/,x(h.l1)+'<br><span class="accent">'+x(h.l2)+'</span><br>OF <span class="stroke">'+x(h.l3)+'</span>','Hero title'],
+      [/(<p class="hero-sub">)[^<]*(<\/p>)/,x(h.sub),'Hero description']
+    ])src=replaceRequired(src,re,(m,a,b)=>a+value+b,name);
+    return replaceRequired(src,/(<div class="hero-actions">)([\s\S]*?)(<\/div>)/,(m,a,links,z)=>{
+      links=links.replace(/(<a\b[^>]*class="btn-primary"[^>]*>)[^<]*(<\/a>)/,(all,o,c)=>o+x(h.b1)+c);
+      links=links.replace(/(<button\b[^>]*class="btn-secondary"[^>]*>)[^<]*(<\/button>)/,(all,o,c)=>o+x(h.b2)+c);
+      return a+links+z;
+    },'Hero actions');
+  }
+  if(group==='stats'){
+    const row=/<div>\s*<div class="stat-num">[^<]*<\/div>\s*<div class="stat-label">[^<]*<\/div>\s*<\/div>/;
+    return replaceRequired(src,new RegExp('(<div class="hero-stats">)(\\s*(?:'+row.source+'\\s*)+)(</div>)'),(m,a,b,c)=>{
+      if(!Array.isArray(D.stats)||D.stats.length!==4)throw Error('Enter all four homepage statistics.');
+      return a+D.stats.map(v=>'<div><div class="stat-num">'+x(v.n)+'</div><div class="stat-label">'+x(v.l)+'</div></div>').join('')+c;
+    },'Homepage stats');
+  }
+  if(group==='seo'){
+    const image=D.seo.img?'https://erthdot.com/'+mediaUrl(contentMediaPath(D.seo.img)):null;
+    return updatePageMeta(src,D.seo.ttl,D.seo.dsc,D.seo.og,image);
+  }
+  if(group==='tools')return updatePageMeta(src,D.seo.toolsTtl||D.toolsPage.ttl,D.seo.toolsDsc,D.seo.toolsOg,null);
+  if(group==='atmosphere'){
+    const url=mediaUrl(contentMediaPath(D.media.atmosphere.file));
+    // The explicit marker is the only background the CMS is allowed to edit.
+    return replaceRequired(src,/(background-image:\s*url\()['"][^'")]+['"](\)\s*\/\*cms:atmosphere\*\/)/,(m,a,b)=>a+"'"+url+"'"+b,'Gallery background');
+  }
+  if(group.startsWith('media-')){
+    let count=0;
+    const html=src.replace(/<img\b[^>]*>/gi,tag=>{
+      // Preserve all loading, responsive, and sharing attributes, including future ones.
+      const id=tag.match(/\bdata-media=["']svc-([a-z]+)["']/i)?.[1];
+      const image=tag.match(/(\s)src\s*=\s*(["'])([^"']+)\2/i)?.[3]||'';
+      const slot=MEDIA_SVC.find(item=>item.id===id || (!id && image.startsWith('projects/'+item.base+'.')));
+      if(!slot||group!=='media-'+slot.id)return tag;
+      const input=D.media.svc[slot.id]; if(!input?.file)return tag;
+      const newSrc=mediaUrl(contentMediaPath(input.file));
+      const updated=tag.replace(/(\s)src\s*=\s*(["'])[^"']*\2/i,(m,sp)=>sp+'src="'+x(newSrc)+'"');
+      count++;
+      return updated.replace(/(\s)alt\s*=\s*(["'])[^"']*\2/i,(m,sp)=>sp+'alt="'+x(input.alt||'')+'"');
+    });
+    if(!count)throw Error('No editable service images were found. Nothing was written.');
+    return html;
+  }
+  throw Error('Unsupported content group.');
+}
+async function planContent(folder,selection){
+  if(!selection.length)throw Error('Choose at least one section in Publish.');
+  if(selection.some(key=>!CMS_GROUPS.some(group=>group[0]===key)))throw Error('Unsupported content selection.');
+  const plan=[];
+  for(const name of CMS_PAGES){
+    const groups=CMS_GROUPS.filter(group=>group[1]===name&&selection.includes(group[0]));
+    if(!groups.length)continue;
+    const original=await readSource(folder,name);
+    let updated=original;
+    for(const group of groups)updated=applyCmsGroup(group[0],updated);
+    if(original!==updated)plan.push({name,original,updated});
+  }
+  return plan;
+}
+async function writeContent(folder,file){
+  if(!CMS_PAGES.includes(file.name))throw Error('This file is protected.');
+  const handle=await folder.getFileHandle(file.name);
+  if((await (await handle.getFile()).text())!==file.original)throw Error(file.name+' changed outside the CMS. Reload and review before trying again.');
+  const stream=await handle.createWritable();
+  try{await stream.write(file.updated);await stream.close();}
+  catch(err){try{await stream.abort();}catch{}throw err;}
+}
 async function doPublish(){
-  if(!folderHandle) return toast('Set your repo folder first.',true);
-  saveAll();
-  const btn=document.getElementById('pubBtn');
-  btn.disabled=true; btn.style.opacity='.5';
-  document.getElementById('pub-status').textContent='Publishing...';
-  prog(5);
-
-  // Always start from the files currently in the repo folder, so Publish never
-  // writes back an old saved copy over a newer index.html / services.html.
-  try{ await loadSources(true); }catch(e){ console.warn('Could not refresh sources:',e); }
-
-  const files=[
-    {id:'pf-index', name:'index.html', key:'src_index', builder:buildIndex},
-    {id:'pf-login', name:'creator-login.html', key:'src_login', builder:buildLogin},
-    {id:'pf-dash', name:'creator-dashboard.html', key:'src_dash', builder:buildDash},
-    {id:'pf-tools', name:'erthdot-tools.html', key:'src_tools', builder:buildTools},
-    {id:'pf-services', name:'services.html', key:'src_services', builder:buildServices}
-  ];
-  // Also write sitemap.xml and robots.txt
+  if(cmsWriting)return;
+  if(!folderHandle)return toast('Set your repo folder first.',true);
+  const folder=folderHandle;
+  const status=document.getElementById('pub-status'), btn=document.getElementById('pubBtn');
+  const keys=[...document.querySelectorAll('#cms-groups input:checked')].map(input=>input.value);
+  cmsWriting=true;btn.disabled=true;
+  const written=[];
   try{
-    const today=new Date().toISOString().split('T')[0];
-    const sitemapContent=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${D.seo.url}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n  <url><loc>${D.seo.url}/erthdot-tools.html</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>\n</urlset>`;
-    await writeFile('sitemap.xml', sitemapContent);
-    const robotsContent=`User-agent: *\nAllow: /\n\nSitemap: ${D.seo.url}/sitemap.xml`;
-    await writeFile('robots.txt', robotsContent);
-  } catch(e){ console.warn('Could not write sitemap/robots:', e); }
-
-  let done=0;
-  for(const f of files){
-    setPS(f.id,'WRITING','writing');
-    const src=localStorage.getItem(f.key);
-    if(!src){ setPS(f.id,'NO SOURCE','skip'); done++; prog(Math.round((done/files.length)*100)); continue; }
-    try{
-      const content=f.builder(src);
-      await writeFile(f.name,content);
-      setPS(f.id,'DONE','done');
-    } catch(e){ setPS(f.id,'ERROR','skip'); toast('Error on '+f.name+': '+e.message,true); }
-    done++; prog(Math.round((done/files.length)*100));
-    await delay(200);
-  }
-
-  document.getElementById('pub-status').textContent='Done — open GitHub Desktop and push. ✓';
-  toast('Published! Open GitHub Desktop → Push. ✓');
-  logAct('Published all files to '+folderHandle.name);
-  btn.disabled=false; btn.style.opacity='1';
+    saveAll();
+    const plan=await planContent(folder,keys);
+    if(!plan.length){status.textContent='No changes to write.';return;}
+    if(!confirm('Write only '+plan.map(f=>f.name).join(', ')+' to '+folder.name+'? Review the diff in GitHub Desktop before pushing.')){status.textContent='Cancelled. No files written.';return;}
+    for(const f of plan){if(await readSource(folder,f.name)!==f.original)throw Error(f.name+' changed while you reviewed. Try again.');}
+    for(const f of plan){await writeContent(folder,f);written.push(f.name);}
+    status.textContent='Written locally: '+written.join(', ')+'. Review, commit and push in GitHub Desktop.';
+    logAct('Content written locally: '+written.join(', '));
+  }catch(err){
+    status.textContent=(written.length?'Review these local edits before pushing: '+written.join(', ')+'. ':'No content files written. ')+err.message;
+    toast('Could not complete the selected updates.',true);
+  }finally{cmsWriting=false;btn.disabled=false;}
 }
 
-function setPS(id,txt,cls){ const el=document.getElementById(id); el.textContent=txt; el.className='pfs '+cls; }
-function prog(pct){ document.getElementById('pub-prog').style.width=pct+'%'; }
-function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
-async function writeFile(name,content){
-  const fh=await folderHandle.getFileHandle(name,{create:true});
-  const w=await fh.createWritable();
-  await w.write(content); await w.close();
-}
-
-
-// ═══════════════════════════════════════════
-// GA4 & ANALYTICS HELPERS
-// ═══════════════════════════════════════════
-function ga4Script(){
-  const id=D.seo?.ga4||'';
-  if(!id) return '';
-  return `<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"><\/script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', '${id}');
-<\/script>`;
-}
-
-function fullOgBlock(path, title, desc, kw){
-  const base=D.seo.url.replace(/\/$/,'');
-  const url=path?base+'/'+path:base+'/';
-  const phone=D.seo.phone||'';
-  const ogTitle=title;
-  return `<!-- Primary SEO -->
-<title>${x(title)}</title>
-<meta name="description" content="${x(desc)}">
-${kw?`<meta name="keywords" content="${x(kw)}">`:'' }
-<meta name="author" content="Erthdot Design Studio">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="${x(url)}" />
-<!-- Geo -->
-<meta name="geo.region" content="ZM-09">
-<meta name="geo.placename" content="Lusaka, Zambia">
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="${x(url)}">
-<meta property="og:title" content="${x(ogTitle)}">
-<meta property="og:description" content="${x(D.seo.og)}">
-<meta property="og:image" content="${x(base+'/'+D.seo.img)}">
-<meta property="og:locale" content="en_ZM">
-<meta property="og:site_name" content="Erthdot Design Studio">
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${x(ogTitle)}">
-<meta name="twitter:description" content="${x(D.seo.og)}">
-<meta name="twitter:image" content="${x(base+'/'+D.seo.img)}">
-${ga4Script()}`;
-}
-
-function updateGa4Status(){
-  const id=gv('ga4_id').trim();
-  const el=document.getElementById('ga4-status');
-  if(!el) return;
-  if(id && id.startsWith('G-')){ el.textContent='✓ Configured: '+id; el.style.color='var(--green-light)'; }
-  else if(id){ el.textContent='⚠ ID should start with G-'; el.style.color='var(--gold)'; }
-  else{ el.textContent='Not configured — enter your GA4 Measurement ID'; el.style.color='var(--muted)'; }
-}
-
-function updateLooker(){
-  const url=gv('looker_url').trim();
-  const frame=document.getElementById('looker-frame');
-  const ph=document.getElementById('looker-placeholder');
-  if(!frame||!ph) return;
-  if(url){ frame.src=url; frame.style.display='block'; ph.style.display='none'; }
-  else{ frame.src=''; frame.style.display='none'; ph.style.display='flex'; ph.style.flexDirection='column'; ph.style.alignItems='center'; }
-}
-
-function toggleChk(el){
-  el.classList.toggle('done');
-  el.querySelector('.chk-box').textContent=el.classList.contains('done')?'☑':'☐';
-  saveChkState();
-}
-function saveChkState(){
-  const items=document.querySelectorAll('.chk-item');
-  const state=Array.from(items).map(i=>i.classList.contains('done'));
-  localStorage.setItem('erthdot_chk',JSON.stringify(state));
-}
-function loadChkState(){
-  try{
-    const state=JSON.parse(localStorage.getItem('erthdot_chk')||'[]');
-    const items=document.querySelectorAll('.chk-item');
-    items.forEach((item,i)=>{ if(state[i]){ item.classList.add('done'); item.querySelector('.chk-box').textContent='☑'; } });
-  }catch(e){}
-}
-
-// ═══════════════════════════════════════════
-// HTML BUILDERS — patch source files
-// ═══════════════════════════════════════════
-function ogBlock(path, title){
-  const base=D.seo.url.replace(/\/$/,'');
-  const url=path?base+'/'+path:base+'/';
-  return `<meta name="description" content="${x(D.seo.dsc)}">
-<meta property="og:type" content="website">
-<meta property="og:url" content="${x(url)}">
-<meta property="og:title" content="${x(title)}">
-<meta property="og:description" content="${x(D.seo.og)}">
-<meta property="og:image" content="${x(base+'/'+D.seo.img)}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${x(title)}">
-<meta name="twitter:description" content="${x(D.seo.og)}">
-<meta name="twitter:image" content="${x(base+'/'+D.seo.img)}">`;
-}
-
-function buildIndex(src){
-  const h=D.hero, s=D.services, se=D.seo;
-  // Full SEO + GA4 meta block
-  src=src.replace(/<title>[^<]*<\/title>/,'<!-- CMS_SEO_BLOCK -->');
-  src=src.replace(/(<meta name="description"[^>]*>[\s\S]*?)<meta name="viewport"/,fullOgBlock('',se.ttl,se.dsc,se.kw)+'\n<meta name="viewport"');
-  src=src.replace('<!-- CMS_SEO_BLOCK -->','');
-  // Hero eyebrow
-  src=src.replace(/(<div class="hero-eyebrow">)[^<]*/,'$1'+h.ey);
-  // Hero title
-  src=src.replace(/(<h1 class="hero-title">)[\s\S]*?(<\/h1>)/,`$1${h.l1}<br><span class="accent">${h.l2}</span><br>OF <span class="stroke">${h.l3}</span>$2`);
-  // Hero sub
-  src=src.replace(/(<p class="hero-sub">)[^<]*/,'$1'+h.sub);
-  // Stats
-  const statsHTML=D.stats.map(s=>`<div><div class="stat-num">${x(s.n)}</div><div class="stat-label">${x(s.l)}</div></div>`).join('');
-  src=src.replace(/(<div class="hero-stats">)[\s\S]*?(<\/div>\s*<\/section>)/,(m,open,close)=>open+statsHTML+close);
-  // Gallery images
-  const galImgs=D.gallery.map(g=>`          <img src="projects/${x(g.file)}" alt="${x(g.alt)}" draggable="false">`).join('\n');
-  src=src.replace(/(class="gal-track"[\s\S]*?<div class="gal-slide[^>]*>)([\s\S]*?)(<\/div>\s*<div class="gal-slide)/,(m,a,b,c)=>a+'\n'+galImgs+'\n        '+c);
-  src=applyMediaToHtml(src);
-  return src;
-}
-
-function buildLogin(src){
-  const lp=D.loginPage;
-  const crJS=`  const CREATORS = [\n${D.creators.filter(c=>c.status==='active').map(c=>`    { username: '${c.username}', password: '${c.password}', name: '${c.name}', role: '${c.role}' }`).join(',\n')}\n  ];`;
-  src=src.replace(/<title>[^<]*<\/title>/,`<title>${x(lp.ttl)}</title>`);
-  src=src.replace(/(<meta name="description"[^>]*>[\s\S]*?)<meta name="viewport"/,fullOgBlock('creator-login.html',lp.ttl,D.seo.dsc,'')+'\n<meta name="viewport"');
-  src=src.replace(/(class="creator-badge">)[^<]*/,'$1'+lp.badge);
-  src=src.replace(/(class="login-title">)[^<]*/,'$1'+lp.head);
-  src=src.replace(/(class="login-subtitle">)[^<]*/,'$1'+lp.sub);
-  src=src.replace(/(id="loginBtn"[^>]*>)[^<]*/,'$1'+lp.btn);
-  src=src.replace(/(class="back-link"[^>]*>)[^<]*/,'$1'+lp.back);
-  src=src.replace(/(class="security-note-icon"[^>]*>[\s\S]*?<span>)[^<]*/,'$1'+lp.note);
-  src=src.replace(/const CREATORS = \[[\s\S]*?\];/,crJS);
-  return src;
-}
-
-function buildDash(src){
-  const dp=D.dashPage;
-  src=src.replace(/<title>[^<]*<\/title>/,`<title>${x(dp.ttl)}</title>`);
-  src=src.replace(/(<meta name="description"[^>]*>[\s\S]*?)<meta name="viewport"/,fullOgBlock('creator-dashboard.html',dp.ttl,D.seo.dsc,'')+'\n<meta name="viewport"');
-  src=src.replace(/(class="sidebar-brand">)[^<]*/,'$1'+dp.brand);
-  src=src.replace(/(class="sidebar-role">)[^<]*/,'$1'+dp.portal);
-  return src;
-}
-
-function buildTools(src){
-  const tp=D.toolsPage, se=D.seo;
-  const toolsTitle=se.toolsTtl||tp.ttl;
-  const toolsDesc=se.toolsDsc||se.dsc;
-  const toolsOg=se.toolsOg||se.og;
-  // Patch tools title in HTML body if it exists
-  src=src.replace(/(<meta name="description"[^>]*>[\s\S]*?)<meta name="viewport"/,fullOgBlock('erthdot-tools.html',toolsTitle,toolsDesc,'')+'\n<meta name="viewport"');
-  src=src.replace(/<title>[^<]*<\/title>/,`<title>${x(toolsTitle)}</title>`);
-  return src;
-}
-
-// ═══════════════════════════════════════════
-// CLIENTS & PROJECTS — shared with Creator Dashboard via erthdot_projects
-// ═══════════════════════════════════════════
-// Source of truth = Firestore `previews` (project docs have linkedProjectId === doc id).
-// Nothing project-related is stored in this browser any more, so the CMS, the Creator
-// Dashboard, the phone app, the homepage tracker and client links all show the same data.
-function fsAPI(){ return window.__fs||null; }
-function fsErr(e){
-  const c=(e&&e.code)||'';
-  if(c==='permission-denied') return 'not allowed by Firestore rules — sign in with the admin account, and make sure its UID is in the rules.';
-  if(c==='unavailable'||/network|offline/i.test((e&&e.message)||'')) return 'no connection to the live database.';
-  return (e&&(e.code||e.message))||'unknown error';
-}
-function projToDoc(p){ return { clientName:p.client||'', package:p.pkg||'', progress:+p.pct||0, status:p.status||'active', stages:p.stages||[], linkedProjectId:p.id }; }
-function docToProj(id,x){ return { id, client:x.clientName||'', pkg:x.package||x.projectTitle||'', pct:x.progress||0, status:x.status||'active', started:x.started||'', createdAt:x.createdAt||0, stages:x.stages||[] }; }
-
-let _liveMsg='', _liveCls='', _loadingLive=false;
-function setLiveMsg(t,cls){ _liveMsg=t; _liveCls=cls||''; updateProjSync(); }
-function waitForFs(ms){ return new Promise(res=>{ const t0=Date.now(); (function p(){ if(fsAPI()) return res(true); if(Date.now()-t0>ms) return res(false); setTimeout(p,150); })(); }); }
-
-async function loadLiveProjects(silent){
-  if(_loadingLive) return; _loadingLive=true;
-  setLiveMsg('Loading from live database…','');
-  try{
-    if(!(await waitForFs(10000))) throw {message:'not signed in to the live database yet (use the sign-in box) or you are offline.'};
-    const {db,getDocs,collection}=fsAPI();
-    const snap=await getDocs(collection(db,'previews'));
-    const list=[]; snap.forEach(dc=>{ const x=dc.data(); if(x.linkedProjectId && x.linkedProjectId===dc.id) list.push(docToProj(dc.id,x)); });
-    list.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-    D.projects=list; renderClientProjects();
-    setLiveMsg('✓ Live — '+list.length+' project(s) loaded '+new Date().toLocaleTimeString(),'ok');
-    if(!silent) toast('Loaded '+list.length+' project(s) from the live database. ✓');
-  }catch(e){ setLiveMsg('✗ Could not load: '+fsErr(e),'err'); toast('Could not load projects: '+fsErr(e),true); }
-  _loadingLive=false;
-}
-
-function getProjects(){ if(!D.projects) D.projects=[]; return D.projects; }
-
-const _pushT={};
-function queuePush(i){
-  const p=D.projects&&D.projects[i]; if(!p) return;
-  setLiveMsg('Unsaved… saving in a moment','');
-  clearTimeout(_pushT[p.id]); _pushT[p.id]=setTimeout(()=>pushProject(p.id),800);
-}
-async function pushProject(id, extra){
-  const p=(D.projects||[]).find(z=>z.id===id); if(!p) return false;
-  try{
-    if(!fsAPI()) throw {message:'live database not ready yet.'};
-    const {db,doc,setDoc}=fsAPI();
-    await setDoc(doc(db,'previews',p.id),Object.assign(projToDoc(p),extra||{}),{merge:true});
-    setLiveMsg('✓ Saved live '+new Date().toLocaleTimeString(),'ok'); markSaved(); return true;
-  }catch(e){ setLiveMsg('✗ NOT saved: '+fsErr(e),'err'); toast('Not saved live: '+fsErr(e),true); return false; }
-}
-
-function renderClientProjects(){
-  const projs = getProjects();
-  if(!projs.length){ document.getElementById('proj-list-cms').innerHTML='<div class="hint" style="padding:14px 0;">No projects in the live database yet. Create one with <strong>Add Project</strong>, or from the Creator Dashboard.</div>'; updateProjSync(); return; }
-  document.getElementById('proj-list-cms').innerHTML = projs.map((p,i)=>`
-    <div style="background:#0c0c0c;border:1px solid var(--border);border-radius:6px;padding:18px;margin-bottom:10px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--green-light);letter-spacing:1px;">#${x(p.id)}</span>
-          <input class="ci" value="${x(p.client)}" placeholder="Client name" oninput="D.projects[${i}].client=this.value;dirty();queuePush(${i})" style="background:transparent;border-color:rgba(255,255,255,0.06);max-width:200px;font-size:13px;font-weight:600;">
-        </div>
-        <button class="row-del" onclick="delClientProject(${i})" title="Remove project">✕</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 80px 80px;gap:10px;margin-bottom:14px;align-items:end;">
-        <div>
-          <label class="cl">Project ID</label>
-          <input class="ci" value="${x(p.id)}" readonly title="IDs are the client link — rename from the Creator Dashboard" style="background:transparent;border-color:rgba(255,255,255,0.06);font-family:'Space Mono',monospace;font-size:11px;opacity:.6;cursor:not-allowed;">
-        </div>
-        <div>
-          <label class="cl">Package / Service</label>
-          <input class="ci" value="${x(p.pkg)}" placeholder="e.g. Startup Foundation" oninput="D.projects[${i}].pkg=this.value;dirty();queuePush(${i})" style="background:transparent;border-color:rgba(255,255,255,0.06);">
-        </div>
-        <div>
-          <label class="cl">Progress %</label>
-          <input class="ci" type="number" min="0" max="100" value="${p.pct}" oninput="D.projects[${i}].pct=+this.value;dirty();queuePush(${i})" style="background:transparent;border-color:rgba(255,255,255,0.06);">
-        </div>
-        <div>
-          <label class="cl">Status</label>
-          <select class="csel" onchange="D.projects[${i}].status=this.value;dirty();queuePush(${i})" style="background:transparent;border-color:rgba(255,255,255,0.06);font-size:12px;">
-            <option value="active" ${p.status==='active'?'selected':''}>Active</option>
-            <option value="review" ${p.status==='review'?'selected':''}>Review</option>
-            <option value="complete" ${p.status==='complete'?'selected':''}>Complete</option>
-            <option value="pending" ${p.status==='pending'?'selected':''}>Pending</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class="cl" style="margin-bottom:8px;display:block;">Stages <span style="font-size:9px;font-style:normal;">(name / status)</span></label>
-        <div id="stages-cms-${i}">
-          ${(p.stages||[]).map((s,j)=>`
-          <div style="display:grid;grid-template-columns:1fr 100px 28px;gap:6px;margin-bottom:5px;align-items:center;">
-            <input class="ci" value="${x(s.name)}" placeholder="Stage name" oninput="D.projects[${i}].stages[${j}].name=this.value;dirty();queuePush(${i})" style="background:transparent;border-color:rgba(255,255,255,0.06);font-size:12px;">
-            <select class="csel" onchange="D.projects[${i}].stages[${j}].status=this.value;dirty();queuePush(${i})" style="background:transparent;border-color:rgba(255,255,255,0.06);font-size:11px;padding:7px 6px;">
-              <option value="done" ${s.status==='done'?'selected':''}>done</option>
-              <option value="active" ${s.status==='active'?'selected':''}>active</option>
-              <option value="pending" ${s.status==='pending'?'selected':''}>pending</option>
-            </select>
-            <button class="row-del" onclick="delStage(${i},${j})" style="font-size:12px;">✕</button>
-          </div>`).join('')}
-        </div>
-        <button class="add-dashed" onclick="addStage(${i})" style="margin-top:4px;font-size:10px;padding:5px 10px;"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> Stage</button>
-      </div>
-      <div style="height:3px;background:var(--border);border-radius:2px;margin-top:14px;overflow:hidden;">
-        <div style="height:100%;background:var(--green-light);width:${p.pct}%;border-radius:2px;transition:width .4s;"></div>
-      </div>
-    </div>`).join('');
-  updateProjSync();
-}
-
-async function addClientProject(){
-  const projs=getProjects();
-  const id='ERT-'+Date.now().toString().slice(-7);
-  const newP={id,client:'New Client',pkg:'',pct:0,status:'active',started:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),createdAt:Date.now(),
-    stages:[{name:'Requirements Gathering',pct:10,status:'active'},{name:'Concept Development',pct:40,status:'pending'},{name:'Client Review',pct:70,status:'pending'},{name:'Revisions',pct:85,status:'pending'},{name:'Final Delivery',pct:100,status:'pending'}]};
-  projs.unshift(newP); D.projects=projs; renderClientProjects();
-  const ok=await pushProject(id,{started:newP.started,createdAt:newP.createdAt,published:true,items:[],note:'',amountTotal:0,amountPaid:0,balanceDue:0,projectTitle:'Design Project'});
-  if(ok) toast('Project '+id+' created live ✓');
-}
-async function delClientProject(i){
-  const p=D.projects[i]; if(!p) return;
-  if(!confirm('Delete project '+p.id+' ('+p.client+')? Its client link will stop working.')) return;
-  try{
-    if(!fsAPI()) throw {message:'live database not ready yet.'};
-    const {db,doc,deleteDoc}=fsAPI(); await deleteDoc(doc(db,'previews',p.id));
-    D.projects.splice(i,1); renderClientProjects(); toast('Project deleted. ✓');
-  }catch(e){ toast('Not deleted: '+fsErr(e),true); }
-}
-function addStage(pi){
-  const projs=getProjects(); if(!projs[pi].stages) projs[pi].stages=[];
-  projs[pi].stages.push({name:'New Stage',pct:50,status:'pending'});
-  renderClientProjects(); queuePush(pi);
-}
-function delStage(pi,si){
-  D.projects[pi].stages.splice(si,1); renderClientProjects(); queuePush(pi);
-}
-
-function updateProjSync(){
-  const n=(D.projects||[]).length;
-  const el1=document.getElementById('cms-proj-count'), el2=document.getElementById('dash-proj-count'), msg=document.getElementById('sync-status-msg');
-  if(el1) el1.textContent=n;
-  if(el2) el2.textContent=n;
-  if(msg){
-    const col=_liveCls==='ok'?'var(--green-light)':_liveCls==='err'?'var(--red)':'var(--muted)';
-    msg.innerHTML='<span style="color:'+col+'">'+(_liveMsg||'Not loaded yet')+'</span>';
-  }
-}
-function checkDashboardSync(){ loadLiveProjects(false); logAct('Reloaded projects from live database'); }
-async function pushProjectsToDashboard(){
-  const projs=getProjects(); if(!projs.length) return toast('No projects to push.',true);
-  let ok=0; for(const p of projs){ if(await pushProject(p.id)) ok++; }
-  toast('Pushed '+ok+'/'+projs.length+' project(s) live.'+(ok===projs.length?' ✓':''),ok!==projs.length); logAct('Pushed '+ok+' projects live');
-}
-function pullProjectsFromDashboard(){ loadLiveProjects(false); }
 
 // ═══════════════════════════════════════════
 // ACTIVITY LOG
@@ -1518,16 +813,15 @@ document.addEventListener('keydown',e=>{
 });
 
 // ─── Close modal on backdrop click ───
-document.getElementById('crModal').addEventListener('click',e=>{ if(e.target===e.currentTarget) closeCrModal(); });
 
 // ═══════════════════════════════════════════
 // MEDIA MANAGER — service images, backgrounds, missing-media scanner
 // ═══════════════════════════════════════════
 const MEDIA_SVC=[
-  {id:'logo',    label:'Logo Design',        where:'Hub card + services.html #logos',     base:'logo-design'},
-  {id:'brandkit',label:'Company Brand Kits', where:'Hub card + services.html #brandkits', base:'brand-kits'},
-  {id:'social',  label:'Social Media Mgmt',  where:'Hub card + services.html #social',    base:'social-media'},
-  {id:'web',     label:'Web Building',       where:'Hub card + services.html #websites',  base:'web-building'}
+  {id:'logo',    label:'Logo Design',        where:'services.html #logos',     base:'logo-design'},
+  {id:'brandkit',label:'Company Brand Kits', where:'services.html #brandkits', base:'brand-kits'},
+  {id:'social',  label:'Social Media Mgmt',  where:'services.html #social',    base:'social-media'},
+  {id:'web',     label:'Web Building',       where:'services.html #websites',  base:'web-building'}
 ];
 const MEDIA_EXT=/\.(avif|webp|png|jpe?g|gif|svg|ico|mp4|webm|woff2?|ttf|otf)$/i;
 let _mediaDescs=[], _mediaTarget=null, _scanRows=[], _pathT={};
@@ -1547,11 +841,18 @@ async function resolveFile(path){
   }catch(e){ return null; }
 }
 async function writeAt(path,blob){
-  const parts=pathParts(path);
+  const checked=contentMediaPath(path);
+  if(!checked.startsWith('projects/'))throw Error('The CMS can only add images inside projects/. Site files and brand masters are protected.');
+  const parts=checked.split('/');
   let dir=folderHandle;
-  for(let i=0;i<parts.length-1;i++) dir=await dir.getDirectoryHandle(parts[i],{create:true});
-  const fh=await dir.getFileHandle(parts[parts.length-1],{create:true});
-  const w=await fh.createWritable(); await w.write(blob); await w.close();
+  for(let i=0;i<parts.length-1;i++)dir=await dir.getDirectoryHandle(parts[i],{create:true});
+  const name=parts[parts.length-1];
+  try{await dir.getFileHandle(name);throw Error('That image already exists. Use a new filename.');}
+  catch(err){if(err.name!=='NotFoundError')throw err;}
+  const handle=await dir.getFileHandle(name,{create:true});
+  const stream=await handle.createWritable();
+  try{await stream.write(blob);await stream.close();}
+  catch(err){try{await stream.abort();}catch{}throw err;}
 }
 async function walkRepo(dir,prefix,depth,out){
   for await(const [name,h] of dir.entries()){
@@ -1569,7 +870,7 @@ function buildMediaDescs(){
     getAlt:()=>D.media.svc[s.id].alt, setAlt:v=>{D.media.svc[s.id].alt=v;}}));
   d.push({key:'atmos',group:'site',label:'Gallery Atmosphere Background',where:'index.html · #gallery CSS background',alt:false,
     get:()=>D.media.atmosphere.file, set:v=>{D.media.atmosphere.file=v;}});
-  d.push({key:'og',group:'site',label:'Social Share Image (OG)',where:'All pages · og:image — 1200×630px',alt:false,
+  d.push({key:'og',group:'site',label:'Social Share Image (OG)',where:'Homepage · og:image — 1200×630px',alt:false,
     get:()=>D.seo.img||'', set:v=>{D.seo.img=v; sv('seo_img',v);}});
   return d;
 }
@@ -1587,7 +888,7 @@ function renderMedia(){
           ${m.alt?`<div><label class="cl">Alt text</label><input class="ci" value="${x(m.getAlt())}" oninput="_mediaDescs[${i}].setAlt(this.value);dirty()" style="background:transparent;"></div>`:''}
         </div>
         <div class="mact">
-          <button class="mbtn pri" onclick="mediaUpload(${i})">Upload / Replace…</button>
+          <button class="mbtn pri" onclick="mediaUpload(${i})">Add new image…</button>
           <button class="mbtn" onclick="mediaCheck(${i})">Re-check</button>
         </div>
       </div>
@@ -1637,7 +938,7 @@ document.addEventListener('change',async e=>{
   const t=_mediaTarget; _mediaTarget=null;
   try{
     if(t.mode==='slot'){
-      const m=_mediaDescs[t.i], dir=dirOf(m.get())||'projects';
+      const m=_mediaDescs[t.i], dir='projects';
       const target=dir+'/'+safeName(file.name);
       await writeAt(target,file);
       m.set(target); dirty(); renderMedia();
@@ -1750,69 +1051,8 @@ function applyMediaToHtml(src){
   return src;
 }
 
-function buildServices(src){
-  return applyMediaToHtml(src);
-}
 
-// ─── INIT ───
-window.addEventListener('fsready',()=>loadLiveProjects(true));
 load();
-</script>
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-  import { getFirestore, collection, doc, getDocs, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
-  import { getAuth, onAuthStateChanged, signInWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-  const app = initializeApp({
-    apiKey: "AIzaSyCyuxzP6OcMNi7MW9cua9ZspvJzAcW-Pjc",
-    authDomain: "erthdot26-website.firebaseapp.com",
-    projectId: "erthdot26-website",
-    storageBucket: "erthdot26-website.firebasestorage.app",
-    messagingSenderId: "597989992823",
-    appId: "1:597989992823:web:2f5704da8f7e52c0715972"
-  });
-
-  // ── Admin sign-in gate (Firebase Auth) ──
-  // Firestore rules only allow the studio's admin account(s) to write, so sign in once per device.
-  function authMsg(e){
-    const c=(e&&e.code)||'';
-    if(c==='auth/invalid-credential'||c==='auth/wrong-password'||c==='auth/user-not-found'||c==='auth/invalid-email') return 'Wrong email or password.';
-    if(c==='auth/operation-not-allowed') return 'Email/Password sign-in is not enabled yet — Firebase console → Authentication → Sign-in method → Email/Password → Enable.';
-    if(c==='auth/too-many-requests') return 'Too many attempts — wait a minute and try again.';
-    if(c==='auth/network-request-failed') return 'No connection — check your internet.';
-    return (e&&(e.code||e.message))||'Sign-in failed.';
-  }
-  function gate(auth, signInWithEmailAndPassword){
-    let el=document.getElementById('fbAuthGate'); if(el) return el;
-    el=document.createElement('div'); el.id='fbAuthGate';
-    el.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(5,5,5,.94);display:none;align-items:center;justify-content:center;padding:20px;font-family:Montserrat,DM Sans,system-ui,sans-serif;';
-    el.innerHTML='<div style="width:100%;max-width:380px;background:#161616;border:1px solid #2a2a2a;border-radius:10px;padding:30px 26px;color:#e4e4e4;">'
-      +'<div style="font-size:11px;letter-spacing:3px;color:#22a060;margin-bottom:10px;">ERTHDOT · LIVE DATABASE</div>'
-      +'<div style="font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;">Sign in to save changes</div>'
-      +'<div style="font-size:12px;color:#9a9a9a;line-height:1.6;margin-bottom:18px;">Use the admin account created in Firebase → Authentication. You only need to do this once per device.</div>'
-      +'<input id="fbAuthEmail" type="email" autocomplete="username" placeholder="Admin email" style="width:100%;margin-bottom:10px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;">'
-      +'<input id="fbAuthPass" type="password" autocomplete="current-password" placeholder="Password" style="width:100%;margin-bottom:12px;padding:12px;background:#0c0c0c;border:1px solid #2a2a2a;border-radius:6px;color:#fff;font-size:14px;box-sizing:border-box;">'
-      +'<button id="fbAuthBtn" style="width:100%;padding:13px;background:#1a7a4a;color:#fff;border:0;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;">Sign in</button>'
-      +'<div id="fbAuthErr" style="color:#e03c3c;font-size:12px;margin-top:12px;min-height:16px;line-height:1.5;"></div></div>';
-    document.body.appendChild(el);
-    const go=async()=>{
-      const err=el.querySelector('#fbAuthErr'), btn=el.querySelector('#fbAuthBtn');
-      err.textContent=''; btn.disabled=true; btn.textContent='Signing in…';
-      try{ await signInWithEmailAndPassword(auth, el.querySelector('#fbAuthEmail').value.trim(), el.querySelector('#fbAuthPass').value); }
-      catch(e){ err.textContent=authMsg(e); }
-      btn.disabled=false; btn.textContent='Sign in';
-    };
-    el.querySelector('#fbAuthBtn').addEventListener('click',go);
-    el.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
-    return el;
-  }
-
-  const auth = getAuth(app);
-  const _db = getFirestore(app);
-  const _gate = gate(auth, signInWithEmailAndPassword);
-  onAuthStateChanged(auth, u => {
-    if (u) { window.__fs = { db:_db, collection, doc, getDocs, setDoc, deleteDoc }; _gate.style.display = 'none'; window.dispatchEvent(new Event('fsready')); }
-    else   { window.__fs = null; _gate.style.display = 'flex'; }
-  });
 </script>
 </body>
 </html>
