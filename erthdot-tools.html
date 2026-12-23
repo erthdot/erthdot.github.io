@@ -21,8 +21,6 @@
 <meta name="twitter:title" content="Erthdot Tools | Free Logo Brief & Brand Colour Generator">
 <meta name="twitter:description" content="Free tools to kick-start your branding project. Logo questionnaire, company profile builder, and colour palette generator.">
 <meta name="twitter:image" content="https://erthdot.com/og-image.jpg">
-<title>Erthdot Tools — Designer Toolkit for Clients</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --green:#1a7a4a;--green-light:#22a060;--green-dark:#0e4a2e;
@@ -504,15 +502,155 @@ nav{
 <link rel="stylesheet" href="./erthdot-typography.css?v=20261223-3">
 <link rel="stylesheet" href="/public-site-search.css?v=20261223-1">
 <script defer src="/public-site-search.js?v=20261223-1"></script>
+<style id="free-tools-clean-layout">
+/* All interface text uses the site's self-hosted Montserrat. */
+:root{--text-muted:#b7bdb9;--border:#333b35;--tool-surface:#161b18;--tool-focus:#79dba2}
+body,body button,body input,body select,body textarea,body *{font-family:var(--erthdot-body-font,"Montserrat",Arial,sans-serif)!important}
+body{font-size:1rem;line-height:1.55}
+[hidden]{display:none!important}
+body nav{background:#090909;padding:14px clamp(16px,4vw,44px);gap:12px}
+body .nav-logo{gap:8px;flex-shrink:0}
+body .nav-logo img{width:34px;height:34px;border-radius:50%;border:1px solid var(--green-light);object-fit:contain}
+body .nav-brand{font-size:1rem;font-weight:700;letter-spacing:.08em}
+body .nav-back{font-size:.875rem;line-height:1.4;letter-spacing:0;white-space:nowrap;min-height:40px;padding:8px 12px}
+body .tools-hero{background:var(--black);min-height:100svh;border:0;padding:110px 24px 56px}
+body .tools-hero::before{display:none}
+body .tools-hero-inner,body .tool-nav-cards,body .bookmark-banner{max-width:980px;margin-inline:auto}
+body .tools-hero h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.13;letter-spacing:-.035em;font-weight:700;margin:0 0 16px}
+body .tools-hero p{font-size:1rem;max-width:52ch;line-height:1.65;font-weight:400;margin:0 0 28px}
+body .tool-nav-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;background:transparent;border-radius:0;overflow:visible}
+body .tool-nav-card{display:flex;flex-direction:column;min-width:0;gap:9px;padding:24px;border:1px solid var(--border);border-radius:12px;background:var(--tool-surface);text-align:left;transition:border-color .2s;overflow:visible}
+body .tool-nav-card::before{display:none}
+body .tool-nav-card:hover,body .tool-nav-card:focus-visible{background:var(--tool-surface);border-color:var(--tool-focus)}
+body .tnc-name{font-weight:700;font-size:1.15rem;line-height:1.3;letter-spacing:-.015em;margin:0}
+body .tnc-desc{font-size:.9375rem;line-height:1.55;margin-bottom:4px}
+body .tool-card-action{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--border);padding-top:14px;margin-top:auto;color:var(--tool-focus);font-size:.9375rem;font-weight:600}
+body .bookmark-banner{margin-top:20px;padding:10px 0;background:transparent;border:0;border-radius:0;gap:8px;justify-content:space-between}
+body .bookmark-text{font-size:.875rem;line-height:1.5;color:var(--text-muted)}
+body .btn-bookmark,body .tools-back{background:transparent;border:1px solid var(--border);color:var(--text);font-size:.875rem;line-height:1.4;letter-spacing:0;border-radius:8px;padding:9px 14px;min-height:42px;cursor:pointer;white-space:normal}
+body .tools-main{padding:104px 24px 60px;max-width:1100px;min-height:100svh}
+body .tools-back{margin-bottom:20px}
+body .tool-header{margin:0 0 24px}
+body .tool-title{font-size:clamp(1.65rem,4vw,2.3rem);line-height:1.2;font-weight:700;letter-spacing:-.025em;margin:0 0 10px}
+body .tool-sub{font-size:1rem;line-height:1.6;max-width:65ch;margin:0}
+body .tool-panel.active{animation:none;min-width:0}
+body #panel-logo,body #panel-profile{max-width:760px;margin:0 auto}
+body .steps-indicator{display:block;overflow:visible;margin:0 0 18px;padding:14px 16px;background:var(--tool-surface);border:1px solid var(--border);border-radius:9px;scroll-margin-top:88px}
+body .step-caption{font-weight:600;color:var(--text);font-size:.9375rem;line-height:1.4;margin-bottom:9px}
+body .steps-indicator progress{display:block;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;accent-color:var(--green-light);background:#29372d}
+body .steps-indicator progress::-webkit-progress-bar{background:#29372d;border-radius:10px}
+body .steps-indicator progress::-webkit-progress-value{background:var(--green-light);border-radius:10px}
+body .step-pane.active{animation:none}
+body .step-pane:not([id$="-summary"]){border:1px solid var(--border);background:var(--tool-surface);border-radius:12px;padding:24px}
+body .form-row{margin:0 0 20px;min-width:0}
+body .form-label,body .custom-color-slot label{font-size:.9375rem;letter-spacing:0;text-transform:none;color:var(--text);font-weight:600;line-height:1.4;margin:0 0 8px}
+body .form-hint{font-size:.875rem;line-height:1.5;margin-top:6px}
+body .form-input,body .form-select,body .form-textarea{font-size:1rem!important;line-height:1.5;min-height:46px;padding:11px 12px;border-radius:8px;border-color:#48544b;max-width:100%}
+body .form-input::placeholder,body .form-textarea::placeholder{color:#98a39b}
+body .style-picker{grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:8px}
+body .style-option,body .chip{font-size:.9375rem;line-height:1.4;min-height:44px;padding:10px 12px;border:1px solid #48544b;border-radius:8px;background:var(--tool-surface);color:var(--text);white-space:normal}
+body .style-option.selected,body .chip.selected{background:#1c3827;border-color:var(--tool-focus);color:#c0f0cf;font-weight:600}
+body .form-nav{gap:10px;margin-top:24px}
+body .btn-next,body .btn-back-step,body .btn-restart,body .btn-save-palette,body .btn-randomise,body .btn-export-png,body .btn-whatsapp{font-size:.9375rem;letter-spacing:0;min-height:44px;border-radius:8px;padding:11px 16px;line-height:1.4;white-space:normal;justify-content:center;text-align:center}
+body .btn-whatsapp{background:#1a7a4a;color:#fff}
+body .btn-randomise,body .btn-export-png,body .btn-save-palette{background:transparent;border:1px solid #48544b;color:var(--text)}
+body .btn-randomise:hover,body .btn-export-png:hover,body .btn-save-palette:hover{background:#243529}
+body .summary-box{border-radius:12px;overflow:hidden;background:var(--tool-surface)}
+body .summary-header{padding:18px 22px;gap:12px;flex-wrap:wrap}
+body .summary-title{font-size:1.15rem;letter-spacing:0;line-height:1.35;font-weight:700}
+body .summary-badge{font-size:.875rem;letter-spacing:0;color:#d0edda}
+body .summary-key{font-size:.875rem;letter-spacing:0;text-transform:none;font-weight:600}
+body .summary-val{font-size:.9375rem;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+body .summary-actions{padding:18px 22px;gap:10px}
+body .summary-body{padding:18px 22px}
+body .color-tool-grid{grid-template-columns:minmax(270px,.85fr) minmax(0,1.35fr);gap:16px;align-items:start;margin-bottom:20px}
+body .color-control-panel{position:static;background:var(--tool-surface);padding:20px;border-radius:12px}
+body .workspace-section-title{font-size:1.1rem;line-height:1.3;color:var(--white);font-weight:700;margin-bottom:16px}
+body .palette-main{min-width:0;background:var(--tool-surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+body .palette-result{padding:0;min-height:0;background:transparent;border:0;border-radius:0;scroll-margin-top:95px}
+body .palette-empty{padding:24px 10px;border:1px dashed var(--border);border-radius:9px;color:var(--text-muted)}
+body .palette-empty strong{font-size:1rem;color:var(--text);display:block;margin-bottom:7px}
+body .palette-empty p{font-size:.9375rem}
+body .palette-result-area{padding:0;margin-bottom:0;border:0;background:transparent;border-radius:0}
+body .palette-result-label{font-size:1.15rem;line-height:1.3;letter-spacing:0;font-weight:700;margin-bottom:6px}
+body .palette-result-sub,body .palette-tip{font-size:.875rem;color:var(--text-muted);line-height:1.5;margin:8px 0 13px}
+body .palette-edited-label{display:inline-block;font-size:.875rem;font-weight:500;color:var(--tool-focus);margin-left:8px}
+body .palette-tabs{gap:7px}
+body .palette-tab{font-size:.875rem;white-space:normal;line-height:1.4;border-radius:7px;min-height:42px;padding:8px 10px}
+body .palette-tab.active-pal{background:#1c3827;border-color:var(--tool-focus);color:#c0f0cf}
+body .big-swatch-row{height:92px;border-radius:9px;margin:12px 0}
+body .big-swatch{border:0;min-width:0;padding:0;flex:1}
+body .big-swatch.active-swatch{flex:1.3}
+body .hex-chips-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+body .hex-chip{justify-content:flex-start;font-size:.9375rem;min-height:44px;border-radius:8px;padding:8px 10px;min-width:0}
+body .hex-chip-code{font-size:.875rem;letter-spacing:0;color:var(--text);font-variant-numeric:tabular-nums}
+body .hex-chip-dot{width:18px;height:18px;border-radius:4px}
+body .color-alts-title{font-size:.875rem;text-transform:none;letter-spacing:0;font-weight:600}
+body .alt-color-btn{width:44px;height:44px}
+body #color-action.visible{display:flex!important;margin-top:16px;gap:10px}
+body #color-action>div{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,126px),1fr));gap:8px!important}
+body .saved-palettes-bar,body .custom-palette-section,body .color-theory-section{border:1px solid var(--border);border-radius:12px;background:var(--tool-surface);margin:14px 0 0;padding:0}
+body .saved-palettes-title,body .color-theory-title{cursor:pointer;display:list-item;margin:0;padding:16px 20px;color:var(--white);font-size:1rem;font-weight:700;line-height:1.4;letter-spacing:0}
+body .saved-palettes-title span{font-size:.875rem;letter-spacing:0;font-weight:500;color:var(--text-muted)}
+body .saved-slots{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));padding:0 18px 18px;margin:0;gap:10px}
+body .saved-slots:empty{display:none}
+body .saved-slot-empty{margin:0;padding:0 20px 16px;font-size:.875rem;line-height:1.5}
+body .saved-slot{background:transparent;border-radius:8px;padding:12px;cursor:default}
+body .saved-slot-name{font-size:.9375rem;font-weight:700}
+body .saved-slot-meta{font-size:.875rem;color:var(--text-muted);margin:5px 0 10px}
+body .saved-slot-actions{display:flex;gap:8px;flex-wrap:wrap}
+body .saved-slot-actions button{border:1px solid #48544b;border-radius:6px;background:transparent;color:var(--text);font-size:.875rem;min-height:40px;padding:7px 10px;cursor:pointer}
+body .custom-palette-header{width:100%;padding:16px 20px;text-align:left;background:none;border:0;color:var(--text);min-height:50px;font-size:1rem;letter-spacing:0}
+body .custom-palette-title{font-size:1rem;font-weight:700;letter-spacing:0}
+body .custom-palette-body{padding:0 20px 20px}
+body .custom-warning{font-size:.875rem;line-height:1.5;color:var(--text-muted);background:#1b241e;border-color:var(--border)}
+body .custom-color-slot input{font-size:.9375rem!important}
+body .color-theory-sub{font-size:.9375rem;line-height:1.55;margin:0;padding:0 20px 16px}
+body .ct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;padding:0 18px 18px}
+body .ct-card{padding:16px;border-radius:9px}
+body .ct-desc,body .ct-brands,body .ct-keyword{font-size:.875rem;line-height:1.55;letter-spacing:0}
+body .ct-name{font-size:1.05rem}
+body .toast{max-width:calc(100% - 28px);font-size:.9375rem;line-height:1.5;white-space:normal;text-align:center;padding:12px 16px}
+@media(max-width:900px){body .tool-nav-cards{grid-template-columns:minmax(0,1fr)}body .color-tool-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+body nav{padding:12px 14px;gap:8px}
+body .nav-logo img{width:30px;height:30px}
+body .nav-brand{font-size:.9375rem;letter-spacing:.04em}
+body .nav-back{padding:7px 8px;font-size:.8125rem}
+body nav>div{gap:6px!important}
+body .tools-hero{padding:88px 18px 32px}
+body .tools-hero h1{font-size:clamp(1.85rem,8.4vw,2.35rem)}
+body .tools-hero p{margin-bottom:20px}
+body .tool-nav-cards{gap:10px}
+body .tool-nav-card{padding:18px}
+body .tools-main{padding:84px 18px 32px}
+body .tools-back{margin-bottom:17px}
+body .tool-header{margin-bottom:18px}
+body .step-pane:not([id$="-summary"]),body .color-control-panel,body .palette-main{padding:17px}
+body .form-row{margin-bottom:18px}
+body .form-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+body .form-nav button:only-child{grid-column:1/-1}
+body .summary-row{display:block}
+body .summary-key{width:auto;margin:0 0 5px}
+body .summary-val{line-height:1.5}
+body .summary-body,body .summary-actions,body .summary-header{padding:16px}
+body .summary-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+body .big-swatch-row{height:76px}
+body .hex-chip{padding:8px;gap:5px}
+body .hex-chip-code{font-size:.8125rem;white-space:nowrap}
+body .saved-palettes-bar,body .custom-palette-section,body .color-theory-section{margin-top:12px}
+body .ct-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:355px){body .nav-brand{font-size:.875rem}body .nav-back svg{display:none}body .nav-back{padding-inline:6px}body .tool-nav-card{padding:16px}}
+@media(prefers-reduced-motion:reduce){body .tool-panel,body .step-pane,body .tool-nav-card,body .big-swatch{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
 
 <!-- NAV -->
 <nav>
-  <a class="nav-logo" href="index.html">
-    <span class="nav-brand">ERTHDOT</span>
-  </a>
+  <a class="nav-logo" href="/" aria-label="Erthdot home"><img src="data:image/jpeg;base64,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" alt="" width="34" height="34"><span class="nav-brand">ERTHDOT</span></a>
   <div style="display:flex;align-items:center;gap:10px;">
     <a class="nav-back" href="index.html">
       <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -522,45 +660,25 @@ nav{
 </nav>
 
 <!-- TOOLS HERO -->
-<div class="tools-hero">
-  <div class="tools-hero-inner">
-    <div class="tools-eyebrow">Erthdot Design Studio — Client Toolkit</div>
-    <h1>DESIGN<br><span class="accent">TOOLS</span></h1>
-    <p>Fill in a form below and send your brief directly to the designer via WhatsApp. No meetings, no confusion — just clear creative direction.</p>
-    <!-- BOOKMARK BANNER — only visible on landing, hidden when a tool is active -->
-    <div class="bookmark-banner" id="bookmark-banner">
-      <div class="bookmark-text"><strong>Come back anytime.</strong> Bookmark this page for quick access to all Erthdot client tools.</div>
-      <button class="btn-bookmark" onclick="bookmarkPage()">Add to Bookmarks</button>
-    </div>
+<div class="tools-hero" id="tools-landing">
+  <div class="tools-hero-inner"><h1>Free design tools</h1><p>Choose a tool to prepare a clear brief for your designer or explore colours for your brand.</p></div>
+  <div class="tool-nav-cards" aria-label="Choose a design tool">
+    <button type="button" class="tool-nav-card" onclick="switchTool('logo')" aria-controls="panel-logo"><span class="tnc-name">Logo brief</span><span class="tnc-desc">Tell us about your brand, the style you want and the customers you serve.</span><span class="tool-card-action">Start logo brief <span aria-hidden="true">→</span></span></button>
+    <button type="button" class="tool-nav-card" onclick="switchTool('profile')" aria-controls="panel-profile"><span class="tnc-name">Company profile brief</span><span class="tnc-desc">Organise your company description, mission, services and contact details.</span><span class="tool-card-action">Start profile brief <span aria-hidden="true">→</span></span></button>
+    <button type="button" class="tool-nav-card" onclick="switchTool('color')" aria-controls="panel-color"><span class="tnc-name">Colour palette generator</span><span class="tnc-desc">Explore brand colours, customise the palette and download it as an image.</span><span class="tool-card-action">Create a palette <span aria-hidden="true">→</span></span></button>
   </div>
-  <!-- TOOL NAV CARDS -->
-  <div class="tool-nav-cards">
-    <button class="tool-nav-card active-tool" onclick="switchTool('logo')">
-      <div class="tnc-num">01</div>
-      <div class="tnc-name">Logo Brief</div>
-      <div class="tnc-desc">Brand name, style, target audience & visual direction for your new logo.</div>
-    </button>
-    <button class="tool-nav-card" onclick="switchTool('profile')">
-      <div class="tnc-num">02</div>
-      <div class="tnc-name">Company Profile</div>
-      <div class="tnc-desc">Mission, vision, services & contact info for your company profile document.</div>
-    </button>
-    <button class="tool-nav-card" onclick="switchTool('color')">
-      <div class="tnc-num">03</div>
-      <div class="tnc-name">Colour Generator</div>
-      <div class="tnc-desc">Pick your industry & mood — get curated hex palettes plus colour psychology.</div>
-    </button>
-  </div>
+  <div class="bookmark-banner" id="bookmark-banner"><span class="bookmark-text">Free to use. No sign-in required.</span><button type="button" class="btn-bookmark" onclick="bookmarkPage()">Bookmark tools</button></div>
 </div>
 
 <!-- MAIN -->
-<div class="tools-main">
+<main class="tools-main" id="tools-workspace" hidden>
+  <button type="button" id="back-to-tools" class="tools-back" onclick="showAllTools()">← All tools</button>
 
   <!-- ══════════════════════════════ TOOL 1: LOGO BRIEF ══════════════════════════════ -->
-  <div class="tool-panel active" id="panel-logo">
+  <div class="tool-panel" id="panel-logo">
     <div class="tool-header">
-      <div class="tool-title">Logo Discovery Questionnaire</div>
-      <div class="tool-sub">Takes about 3 minutes. Answer each step and we'll send a formatted brief directly to your designer.</div>
+      <h2 class="tool-title" tabindex="-1">Logo brief</h2>
+      <p class="tool-sub">Answer three short sections. Review your brief, then send it to Erthdot on WhatsApp when ready.</p>
     </div>
 
     <!-- STEP INDICATOR -->
@@ -598,7 +716,7 @@ nav{
         <div class="form-hint">Who are your typical customers or clients?</div>
       </div>
       <div class="form-nav">
-        <button class="btn-next" onclick="logoStep(2)">Next Step →</button>
+        <button class="btn-next" onclick="logoStep(2)">Continue</button>
       </div>
     </div>
 
@@ -607,12 +725,12 @@ nav{
       <div class="form-row">
         <label class="form-label">Visual Style — choose one *</label>
         <div class="style-picker" id="l-style-picker">
-          <div class="style-option" onclick="selectStyle(this,'l-style','Minimalist')">Minimalist</div>
-          <div class="style-option" onclick="selectStyle(this,'l-style','Bold & Geometric')">Bold & Geometric</div>
-          <div class="style-option" onclick="selectStyle(this,'l-style','Illustrative')">Illustrative</div>
-          <div class="style-option" onclick="selectStyle(this,'l-style','Classic / Vintage')">Classic / Vintage</div>
-          <div class="style-option" onclick="selectStyle(this,'l-style','Modern Lettermark')">Lettermark</div>
-          <div class="style-option" onclick="selectStyle(this,'l-style','Emblem / Badge')">Emblem / Badge</div>
+          <button type="button" class="style-option" aria-pressed="false" onclick="selectStyle(this,'l-style','Minimalist')">Minimalist</button>
+          <button type="button" class="style-option" aria-pressed="false" onclick="selectStyle(this,'l-style','Bold & Geometric')">Bold & Geometric</button>
+          <button type="button" class="style-option" aria-pressed="false" onclick="selectStyle(this,'l-style','Illustrative')">Illustrative</button>
+          <button type="button" class="style-option" aria-pressed="false" onclick="selectStyle(this,'l-style','Classic / Vintage')">Classic / Vintage</button>
+          <button type="button" class="style-option" aria-pressed="false" onclick="selectStyle(this,'l-style','Modern Lettermark')">Lettermark</button>
+          <button type="button" class="style-option" aria-pressed="false" onclick="selectStyle(this,'l-style','Emblem / Badge')">Emblem / Badge</button>
         </div>
         <input type="hidden" id="l-style" />
       </div>
@@ -623,7 +741,7 @@ nav{
       </div>
       <div class="form-nav">
         <button class="btn-back-step" onclick="logoStep(1)">← Back</button>
-        <button class="btn-next" onclick="logoStep(3)">Next Step →</button>
+        <button class="btn-next" onclick="logoStep(3)">Continue</button>
       </div>
     </div>
 
@@ -632,18 +750,18 @@ nav{
       <div class="form-row">
         <label class="form-label">Core Brand Values — pick up to 4 *</label>
         <div class="chips-row" id="l-values-chips">
-          <div class="chip" onclick="toggleChip(this,'l-values')">Trust</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Innovation</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Sustainability</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Community</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Excellence</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Boldness</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Heritage</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Affordability</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Luxury</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Speed</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Clarity</div>
-          <div class="chip" onclick="toggleChip(this,'l-values')">Fun</div>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Trust</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Innovation</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Sustainability</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Community</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Excellence</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Boldness</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Heritage</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Affordability</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Luxury</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Speed</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Clarity</button>
+          <button type="button" class="chip" aria-pressed="false" onclick="toggleChip(this,'l-values')">Fun</button>
         </div>
         <input type="hidden" id="l-values" />
       </div>
@@ -658,7 +776,7 @@ nav{
       </div>
       <div class="form-nav">
         <button class="btn-back-step" onclick="logoStep(2)">← Back</button>
-        <button class="btn-next" onclick="logoSummary()">View Summary →</button>
+        <button class="btn-next" onclick="logoSummary()">Review brief</button>
       </div>
     </div>
 
@@ -667,7 +785,7 @@ nav{
       <div class="summary-box">
         <div class="summary-header">
           <div class="summary-title">Logo Brief Summary</div>
-          <div class="summary-badge">READY TO SEND</div>
+          <div class="summary-badge">Ready to review</div>
         </div>
         <div class="summary-body" id="logo-summary-body"></div>
         <div class="summary-actions">
@@ -684,8 +802,8 @@ nav{
   <!-- ══════════════════════════════ TOOL 2: COMPANY PROFILE ══════════════════════════════ -->
   <div class="tool-panel" id="panel-profile">
     <div class="tool-header">
-      <div class="tool-title">Company Profile Builder</div>
-      <div class="tool-sub">Provide the key information your designer needs to build a professional company profile document.</div>
+      <h2 class="tool-title" tabindex="-1">Company profile brief</h2>
+      <p class="tool-sub">Organise your company information in four steps, then review and share your brief with Erthdot.</p>
     </div>
 
     <div class="steps-indicator" id="profile-steps-indicator"></div>
@@ -721,7 +839,7 @@ nav{
         </select>
       </div>
       <div class="form-nav">
-        <button class="btn-next" onclick="profileStep(2)">Next Step →</button>
+        <button class="btn-next" onclick="profileStep(2)">Continue</button>
       </div>
     </div>
 
@@ -739,7 +857,7 @@ nav{
       </div>
       <div class="form-nav">
         <button class="btn-back-step" onclick="profileStep(1)">← Back</button>
-        <button class="btn-next" onclick="profileStep(3)">Next Step →</button>
+        <button class="btn-next" onclick="profileStep(3)">Continue</button>
       </div>
     </div>
 
@@ -756,7 +874,7 @@ nav{
       </div>
       <div class="form-nav">
         <button class="btn-back-step" onclick="profileStep(2)">← Back</button>
-        <button class="btn-next" onclick="profileStep(4)">Next Step →</button>
+        <button class="btn-next" onclick="profileStep(4)">Continue</button>
       </div>
     </div>
 
@@ -791,7 +909,7 @@ nav{
       </div>
       <div class="form-nav">
         <button class="btn-back-step" onclick="profileStep(3)">← Back</button>
-        <button class="btn-next" onclick="profileSummary()">View Summary →</button>
+        <button class="btn-next" onclick="profileSummary()">Review brief</button>
       </div>
     </div>
 
@@ -800,7 +918,7 @@ nav{
       <div class="summary-box">
         <div class="summary-header">
           <div class="summary-title">Company Profile Brief</div>
-          <div class="summary-badge">READY TO SEND</div>
+          <div class="summary-badge">Ready to review</div>
         </div>
         <div class="summary-body" id="profile-summary-body"></div>
         <div class="summary-actions">
@@ -817,25 +935,16 @@ nav{
   <!-- ══════════════════════════════ TOOL 3: COLOUR PALETTE ══════════════════════════════ -->
   <div class="tool-panel" id="panel-color">
     <div class="tool-header">
-      <div class="tool-title">Colour Palette Generator</div>
-      <div class="tool-sub">Pick your industry and mood below — we'll suggest the right colours for your brand. Tap any colour in the palette to explore alternatives.</div>
+      <h2 class="tool-title" tabindex="-1">Colour palette generator</h2>
+      <p class="tool-sub">Choose an industry and mood. Explore suggested colours, save options or download the palette.</p>
     </div>
 
 
-
-    <!-- SAVED PALETTES BAR -->
-    <div class="saved-palettes-bar">
-      <div class="saved-palettes-title">Saved Palettes <span>UP TO 3</span></div>
-      <div class="saved-slots" id="saved-slots-container">
-        <div class="saved-slot" id="saved-slot-0" onclick="loadSavedPalette(0)"><div class="saved-slot-label">PALETTE 1</div><div class="saved-slot-empty">Empty — save a palette below</div></div>
-        <div class="saved-slot" id="saved-slot-1" onclick="loadSavedPalette(1)"><div class="saved-slot-label">PALETTE 2</div><div class="saved-slot-empty">Empty — save a palette below</div></div>
-        <div class="saved-slot" id="saved-slot-2" onclick="loadSavedPalette(2)"><div class="saved-slot-label">PALETTE 3</div><div class="saved-slot-empty">Empty — save a palette below</div></div>
-      </div>
-    </div>
 
     <div class="color-tool-grid">
       <!-- CONTROLS -->
       <div class="color-control-panel">
+        <h3 class="workspace-section-title">Choose your preferences</h3>
         <div class="form-row">
           <label class="form-label">Your Industry *</label>
           <select class="form-select" id="c-industry" onchange="generatePalettes()">
@@ -856,12 +965,12 @@ nav{
         <div class="form-row">
           <label class="form-label">Desired Mood *</label>
           <div class="style-picker">
-            <div class="style-option" onclick="selectMood(this,'Professional')">Professional</div>
-            <div class="style-option" onclick="selectMood(this,'Energetic')">Energetic</div>
-            <div class="style-option" onclick="selectMood(this,'Calm')">Calm</div>
-            <div class="style-option" onclick="selectMood(this,'Luxury')">Luxury</div>
-            <div class="style-option" onclick="selectMood(this,'Friendly')">Friendly</div>
-            <div class="style-option" onclick="selectMood(this,'Bold')">Bold</div>
+            <button type="button" class="style-option" aria-pressed="false" onclick="selectMood(this,'Professional')">Professional</button>
+            <button type="button" class="style-option" aria-pressed="false" onclick="selectMood(this,'Energetic')">Energetic</button>
+            <button type="button" class="style-option" aria-pressed="false" onclick="selectMood(this,'Calm')">Calm</button>
+            <button type="button" class="style-option" aria-pressed="false" onclick="selectMood(this,'Luxury')">Luxury</button>
+            <button type="button" class="style-option" aria-pressed="false" onclick="selectMood(this,'Friendly')">Friendly</button>
+            <button type="button" class="style-option" aria-pressed="false" onclick="selectMood(this,'Bold')">Bold</button>
           </div>
           <input type="hidden" id="c-mood" />
         </div>
@@ -872,37 +981,44 @@ nav{
           <div class="form-hint">Describe how you want your brand to feel.</div>
         </div>
 
+      </div>
+
+      <div class="palette-main">
+        <h3 class="workspace-section-title">Your colour palette</h3>
+        <div class="palette-result" id="palette-result" aria-live="polite"><div class="palette-empty"><strong>Your colour suggestions will appear here.</strong><p>Choose an industry and mood to get started.</p></div></div>
         <div id="color-action" style="display:none;flex-direction:column;gap:10px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn-save-palette" onclick="saveCurrentPalette()">💾 Save Palette</button>
-            <button class="btn-randomise" onclick="randomisePalette()">🎲 Randomise</button>
-            <button class="btn-export-png" onclick="exportPalettePNG()">⬇ Export PNG</button>
+            <button class="btn-save-palette" onclick="saveCurrentPalette()">Save palette</button>
+            <button class="btn-randomise" onclick="randomisePalette()">Shuffle colours</button>
+            <button class="btn-export-png" onclick="exportPalettePNG()">Download PNG</button>
           </div>
           <button class="btn-whatsapp" onclick="sendColorWA()" style="width:100%;justify-content:center;">
             <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L0 24l6.335-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.924 0-3.72-.529-5.254-1.446l-.376-.223-3.762.897.938-3.658-.247-.384A9.817 9.817 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-            Send Selected Palette to Designer
+            Share palette on WhatsApp
           </button>
         </div>
-      </div>
 
-      <!-- PALETTE RESULT -->
-      <div class="palette-result" id="palette-result">
-        <div style="text-align:center;color:var(--text-muted);font-size:13px;padding:40px 0;">
-          <div style="font-size:32px;margin-bottom:12px;">🎨</div>
-          Select your industry and mood to generate colour palettes.
-        </div>
       </div>
     </div>
 
+    <details class="saved-palettes-bar" id="saved-palettes-section">
+      <summary class="saved-palettes-title">Saved palettes <span id="saved-palette-count">0 of 3</span></summary>
+      <p id="saved-palettes-empty" class="saved-slot-empty">No palettes saved in this visit. Generate a palette and choose Save palette.</p>
+      <div class="saved-slots" id="saved-slots-container">
+        <div class="saved-slot" id="saved-slot-0" onclick="loadSavedPalette(0)" hidden></div>
+        <div class="saved-slot" id="saved-slot-1" onclick="loadSavedPalette(1)" hidden></div>
+        <div class="saved-slot" id="saved-slot-2" onclick="loadSavedPalette(2)" hidden></div>
+      </div>
+    </details>
+
     <!-- CUSTOM PALETTE BUILDER -->
     <div class="custom-palette-section" id="custom-palette-section">
-      <div class="custom-palette-header" onclick="toggleCustomPalette()">
-        <div class="custom-palette-title">Build Your Own Palette</div>
+      <button type="button" class="custom-palette-header" onclick="toggleCustomPalette()" aria-expanded="false" aria-controls="custom-palette-body">
+        <div class="custom-palette-title">Build your own palette</div>
         <div style="display:flex;align-items:center;gap:10px;">
-          <div class="custom-palette-badge">FULLY CUSTOM</div>
-          <span id="custom-toggle-icon" style="color:var(--text-muted);font-size:18px;">＋</span>
+          <span id="custom-toggle-icon" aria-hidden="true">+</span>
         </div>
-      </div>
+      </button>
       <div class="custom-palette-body" id="custom-palette-body">
         <div class="custom-warning">
           <strong>Note:</strong> This section lets you pick any colours freely. Custom palettes may not follow industry colour psychology or contrast standards. Your designer may suggest adjustments to ensure accessibility and brand effectiveness.
@@ -937,19 +1053,19 @@ nav{
           <div class="custom-preview-swatch" id="cp4" style="background:#e11d48;"></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-save-palette" onclick="saveCustomPalette()">💾 Save Custom Palette</button>
-          <button class="btn-export-png" onclick="exportCustomPalettePNG()">⬇ Export PNG</button>
+          <button class="btn-save-palette" onclick="saveCustomPalette()">Save custom palette</button>
+          <button class="btn-export-png" onclick="exportCustomPalettePNG()">Download PNG</button>
           <button class="btn-whatsapp" style="font-size:14px;padding:10px 16px;" onclick="sendCustomPaletteWA()">
             <svg viewBox="0 0 24 24" width="14" height="14"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L0 24l6.335-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.924 0-3.72-.529-5.254-1.446l-.376-.223-3.762.897.938-3.658-.247-.384A9.817 9.817 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-            Send Custom Palette to Designer
+            Share custom palette on WhatsApp
           </button>
         </div>
       </div>
     </div>
 
     <!-- COLOUR THEORY -->
-    <div class="color-theory-section">
-      <div class="color-theory-title">Colour Psychology</div>
+    <details class="color-theory-section">
+      <summary class="color-theory-title">Colour psychology guide</summary>
       <div class="color-theory-sub">Understanding what each colour communicates helps you make better brand decisions.</div>
       <div class="ct-grid">
         <div class="ct-card">
@@ -1009,10 +1125,10 @@ nav{
           <div class="ct-brands"><strong>Used by:</strong> Health clinics, fintech apps, NGOs</div>
         </div>
       </div>
-    </div>
+    </details>
   </div>
 
-</div><!-- end tools-main -->
+</main><!-- end tools-main -->
 
 <!-- TOAST -->
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
@@ -1023,18 +1139,32 @@ nav{
 const DESIGNER_WA = '260971009632'; // Erthdot WhatsApp
 
 // ─── TOOL SWITCHING ─────────────────────────────────────────────────────
-function switchTool(id) {
-  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tool-nav-card').forEach(c => c.classList.remove('active-tool'));
-  document.getElementById('panel-' + id).classList.add('active');
-  const cards = document.querySelectorAll('.tool-nav-card');
-  const map = {logo:0, profile:1, color:2};
-  cards[map[id]].classList.add('active-tool');
-  // Hide bookmark banner when inside a tool
-  const bb = document.getElementById('bookmark-banner');
-  if(bb) bb.style.display = 'none';
-  window.scrollTo({top: document.querySelector('.tools-hero').offsetHeight - 10, behavior:'smooth'});
+function switchTool(id, updateUrl=true) {
+  if(!['logo','profile','color'].includes(id))return;
+  const panel=document.getElementById('panel-'+id);
+  const workspace=document.getElementById('tools-workspace');
+  const alreadyVisible=!workspace.hidden&&panel.classList.contains('active');
+  document.getElementById('tools-landing').hidden=true;
+  workspace.hidden=false;
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.toggle('active',p===panel));
+  document.querySelectorAll('.tool-nav-card').forEach(c=>c.classList.toggle('active-tool',c.getAttribute('aria-controls')===panel.id));
+  if(updateUrl&&location.hash!=='#panel-'+id)history.pushState(null,'','#panel-'+id);
+  if(!alreadyVisible){window.scrollTo(0,0);panel.querySelector('.tool-title').focus({preventScroll:true});}
 }
+function showAllTools(updateUrl=true){
+  document.getElementById('tools-workspace').hidden=true;
+  document.getElementById('tools-landing').hidden=false;
+  document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tool-nav-card').forEach(c=>c.classList.remove('active-tool'));
+  if(updateUrl&&location.hash)history.pushState(null,'',location.pathname+location.search);
+  window.scrollTo(0,0);
+}
+function syncToolRoute(){
+  const match=/^#panel-(logo|profile|color)$/.exec(location.hash);
+  if(match)switchTool(match[1],false);else showAllTools(false);
+}
+window.addEventListener('popstate',syncToolRoute);
+window.addEventListener('hashchange',syncToolRoute);
 
 // ─── CHIP TOGGLE ────────────────────────────────────────────────────────
 function toggleChip(el, inputId) {
@@ -1049,21 +1179,22 @@ function toggleChip(el, inputId) {
     if(siblings.length >= max) { showToast('Maximum ' + max + ' values selected.'); return; }
     el.classList.add('selected');
   }
+  el.setAttribute('aria-pressed',String(el.classList.contains('selected')));
   const vals = Array.from(el.parentElement.querySelectorAll('.chip.selected')).map(c=>c.textContent);
   input.value = vals.join(', ');
 }
 
 // ─── STYLE PICKER ───────────────────────────────────────────────────────
 function selectStyle(el, inputId, value) {
-  el.closest('.style-picker').querySelectorAll('.style-option').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
+  el.closest('.style-picker').querySelectorAll('.style-option').forEach(o=>{o.classList.remove('selected');o.setAttribute('aria-pressed','false');});
+  el.classList.add('selected');el.setAttribute('aria-pressed','true');
   document.getElementById(inputId).value = value;
 }
 
 // ─── MOOD SELECTOR ──────────────────────────────────────────────────────
 function selectMood(el, value) {
-  el.closest('.style-picker').querySelectorAll('.style-option').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
+  el.closest('.style-picker').querySelectorAll('.style-option').forEach(o=>{o.classList.remove('selected');o.setAttribute('aria-pressed','false');});
+  el.classList.add('selected');el.setAttribute('aria-pressed','true');
   document.getElementById('c-mood').value = value;
   generatePalettes();
 }
@@ -1080,20 +1211,19 @@ function showToast(msg) {
 // ════════════════════════════════════════════════════════════════════════
 //  TOOL 1 — LOGO BRIEF
 // ════════════════════════════════════════════════════════════════════════
-const LOGO_STEPS = ['Brand & Industry', 'Visual Style', 'Values & Notes'];
+const LOGO_STEPS = ['Brand & industry', 'Visual style', 'Values & notes'];
 let logoCurrentStep = 1;
 
-function renderLogoSteps(active) {
-  const el = document.getElementById('logo-steps-indicator');
-  el.innerHTML = LOGO_STEPS.map((s,i) => {
-    const n = i+1;
-    const cls = n < active ? 'done' : n === active ? 'current' : '';
-    const lc = n === active ? 'current' : '';
-    const conn = i < LOGO_STEPS.length-1 ? `<div class="step-connector ${n < active ? 'done':''}"></div>` : '';
-    const icon = n < active ? '✓' : n;
-    return `<div class="step-node"><div class="step-dot ${cls}">${icon}</div><span class="step-label ${lc}">${s}</span>${conn}</div>`;
-  }).join('');
+function renderProgress(id,steps,active){
+  const el=document.getElementById(id),review=active>steps.length;
+  const caption=document.createElement('div');caption.className='step-caption';
+  caption.textContent=review?'Review your brief':'Step '+active+' of '+steps.length+' · '+steps[active-1];
+  const bar=document.createElement('progress');bar.max=steps.length;bar.value=Math.min(active,steps.length);
+  bar.setAttribute('aria-label',review?'All steps complete':caption.textContent);
+  el.replaceChildren(caption,bar);
 }
+function renderLogoSteps(active){renderProgress('logo-steps-indicator',LOGO_STEPS,active);}
+function scrollToStep(id){const el=document.getElementById(id);if(el&&el.offsetParent!==null)el.scrollIntoView({block:'start',behavior:'auto'});}
 
 function logoStep(n) {
   if(n === 2) {
@@ -1107,7 +1237,7 @@ function logoStep(n) {
   logoCurrentStep = n;
   document.querySelectorAll('#panel-logo .step-pane').forEach(p => p.classList.remove('active'));
   document.getElementById('logo-step-' + n).classList.add('active');
-  renderLogoSteps(n);
+  renderLogoSteps(n);scrollToStep('logo-steps-indicator');
 }
 
 function logoSummary() {
@@ -1125,7 +1255,7 @@ function logoSummary() {
   renderSummary('logo-summary-body', data);
   document.querySelectorAll('#panel-logo .step-pane').forEach(p => p.classList.remove('active'));
   document.getElementById('logo-summary').classList.add('active');
-  renderLogoSteps(4);
+  renderLogoSteps(4);scrollToStep('logo-steps-indicator');
 }
 
 function sendLogoWA() {
@@ -1147,28 +1277,18 @@ function logoRestart() {
     const el = document.getElementById(id);
     if(el) el.value = '';
   });
-  document.querySelectorAll('#panel-logo .chip').forEach(c => c.classList.remove('selected'));
-  document.querySelectorAll('#panel-logo .style-option').forEach(s => s.classList.remove('selected'));
+  document.querySelectorAll('#panel-logo .chip').forEach(c=>{c.classList.remove('selected');c.setAttribute('aria-pressed','false');});
+  document.querySelectorAll('#panel-logo .style-option').forEach(s=>{s.classList.remove('selected');s.setAttribute('aria-pressed','false');});
   logoStep(1);
 }
 
 // ════════════════════════════════════════════════════════════════════════
 //  TOOL 2 — COMPANY PROFILE
 // ════════════════════════════════════════════════════════════════════════
-const PROFILE_STEPS = ['Company Info', 'Mission & Vision', 'Services & USP', 'Contact Details'];
+const PROFILE_STEPS = ['Company details', 'Mission & vision', 'Services & strengths', 'Contact details'];
 let profileCurrentStep = 1;
 
-function renderProfileSteps(active) {
-  const el = document.getElementById('profile-steps-indicator');
-  el.innerHTML = PROFILE_STEPS.map((s,i) => {
-    const n = i+1;
-    const cls = n < active ? 'done' : n === active ? 'current' : '';
-    const lc = n === active ? 'current' : '';
-    const conn = i < PROFILE_STEPS.length-1 ? `<div class="step-connector ${n < active ? 'done':''}"></div>` : '';
-    const icon = n < active ? '✓' : n;
-    return `<div class="step-node"><div class="step-dot ${cls}">${icon}</div><span class="step-label ${lc}">${s}</span>${conn}</div>`;
-  }).join('');
-}
+function renderProfileSteps(active){renderProgress('profile-steps-indicator',PROFILE_STEPS,active);}
 
 function profileStep(n) {
   if(n === 2) {
@@ -1185,7 +1305,7 @@ function profileStep(n) {
   profileCurrentStep = n;
   document.querySelectorAll('#panel-profile .step-pane').forEach(p => p.classList.remove('active'));
   document.getElementById('profile-step-' + n).classList.add('active');
-  renderProfileSteps(n);
+  renderProfileSteps(n);scrollToStep('profile-steps-indicator');
 }
 
 function profileSummary() {
@@ -1208,7 +1328,7 @@ function profileSummary() {
   renderSummary('profile-summary-body', data);
   document.querySelectorAll('#panel-profile .step-pane').forEach(p => p.classList.remove('active'));
   document.getElementById('profile-summary').classList.add('active');
-  renderProfileSteps(5);
+  renderProfileSteps(5);scrollToStep('profile-steps-indicator');
 }
 
 function sendProfileWA() {
@@ -1501,15 +1621,18 @@ function randomisePalette() {
 }
 
 // ─── GENERATE ────────────────────────────────────────────────────────────
+let loadedPaletteContext=null;
 function generatePalettes() {
+  loadedPaletteContext=null;
   const industry = document.getElementById('c-industry').value;
   const mood = document.getElementById('c-mood').value;
   const resultEl = document.getElementById('palette-result');
   const actionEl = document.getElementById('color-action');
 
   if(!industry || !mood) {
-    resultEl.innerHTML = `<div style="text-align:center;color:var(--text-muted);font-size:13px;padding:40px 0;"><div style="font-size:32px;margin-bottom:12px;">🎨</div>Select both an industry and a mood to generate palettes.</div>`;
-    actionEl.classList.remove('visible');
+    resultEl.innerHTML = `<div class="palette-empty"><strong>Your colour suggestions will appear here.</strong><p>Choose both an industry and a mood.</p></div>`;
+    actionEl.classList.remove('visible');actionEl.style.display='none';
+    currentPalettes=[];randomisedSwatches=null;selectedSwatchIdx=null;
     return;
   }
 
@@ -1532,8 +1655,8 @@ function renderPaletteResult(palettes, active, overrideSwatches) {
   const el = document.getElementById('palette-result');
   const p = palettes[active];
   const swatchList = overrideSwatches || p.swatches;
-  const industryLabel = document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text;
-  const moodLabel = document.getElementById('c-mood').value;
+  const industryLabel = loadedPaletteContext?.industry || document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text;
+  const moodLabel = loadedPaletteContext?.mood || document.getElementById('c-mood').value;
 
   const tabs = palettes.length > 1
     ? '<div class="palette-tabs">' + palettes.map((pal,i) =>
@@ -1542,16 +1665,11 @@ function renderPaletteResult(palettes, active, overrideSwatches) {
     : '';
 
   const swatchBars = swatchList.map((hex,idx) =>
-    `<div class="big-swatch ${selectedSwatchIdx===idx?'active-swatch':''}" style="background:${hex};" onclick="selectSwatchForAlts(${idx})" title="Tap to explore alternatives">
-      <span class="swatch-hex">${hex.toUpperCase()}</span>
-    </div>`
+    `<button type="button" class="big-swatch ${selectedSwatchIdx===idx?'active-swatch':''}" style="background:${hex};" onclick="selectSwatchForAlts(${idx})" aria-label="Explore alternatives for ${hex.toUpperCase()}" aria-pressed="${selectedSwatchIdx===idx}" title="Explore colour alternatives"></button>`
   ).join('');
 
   const hexChips = swatchList.map(hex =>
-    `<div class="hex-chip" onclick="copyHex('${hex}')">
-      <div class="hex-chip-dot" style="background:${hex};"></div>
-      <span class="hex-chip-code">${hex}</span>
-    </div>`
+    `<button type="button" class="hex-chip" onclick="copyHex('${hex}')" aria-label="Copy colour code ${hex}"><span class="hex-chip-dot" style="background:${hex};"></span><span class="hex-chip-code">${hex.toUpperCase()}</span></button>`
   ).join('');
 
   // Alternatives panel for the selected swatch only
@@ -1560,15 +1678,15 @@ function renderPaletteResult(palettes, active, overrideSwatches) {
     const hex = swatchList[selectedSwatchIdx];
     const alts = getAlternatives(hex).slice(0, 14);
     const altBtns = alts.map(a =>
-      `<div class="alt-color-btn ${a===hex?'active-alt':''}" style="background:${a};" title="${a}" onclick="swapColor(${selectedSwatchIdx},'${a}')"></div>`
+      `<button type="button" class="alt-color-btn ${a===hex?'active-alt':''}" style="background:${a};" aria-label="Use colour ${a}" title="${a}" onclick="swapColor(${selectedSwatchIdx},'${a}')"></button>`
     ).join('');
     altsPanel = `<div class="color-alts-panel">
-      <div class="color-alts-title">Alternative options for Colour ${selectedSwatchIdx+1}</div>
+      <div class="color-alts-title">Choose a replacement for ${hex.toUpperCase()}</div>
       <div class="color-alts-scroll">${altBtns}</div>
     </div>`;
   }
 
-  const randomLabel = overrideSwatches ? '<span style="font-size:10px;font-family:Space Mono,monospace;color:var(--gold);letter-spacing:1px;margin-left:8px;">🎲 RANDOMISED</span>' : '';
+  const randomLabel = overrideSwatches ? '<span class="palette-edited-label">Custom variation</span>' : '';
 
   el.innerHTML = `
     <div class="palette-result-area">
@@ -1576,10 +1694,10 @@ function renderPaletteResult(palettes, active, overrideSwatches) {
       <div class="palette-result-sub">${industryLabel} &middot; ${moodLabel} &mdash; ${p.desc}</div>
       ${tabs}
       <div class="big-swatch-row">${swatchBars}</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">Tap any colour above to explore alternatives and swap it out.</div>
+      <p class="palette-tip">Select a colour to explore alternatives.</p>
       ${altsPanel}
       <div class="hex-chips-row">${hexChips}</div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:8px;">Tap a hex code to copy to clipboard.</div>
+      <p class="palette-tip">Tap a colour code to copy it.</p>
     </div>
   `;
 }
@@ -1618,28 +1736,20 @@ function saveCurrentPalette() {
   if(slotIdx === -1) { showToast('All 3 slots full — delete one first.'); return; }
   const p = currentPalettes[selectedPaletteIndex];
   const swatches = randomisedSwatches || p.swatches;
-  savedPalettes[slotIdx] = { name: p.name, swatches, industry: document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text, mood: document.getElementById('c-mood').value };
+  savedPalettes[slotIdx] = { name:p.name, swatches:[...swatches], industry:loadedPaletteContext?.industry || document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text, mood:loadedPaletteContext?.mood || document.getElementById('c-mood').value };
   renderSavedSlots();
-  showToast('✅ Saved to Palette ' + (slotIdx+1));
+  document.getElementById('saved-palettes-section').open=true;showToast('Palette saved for this visit.');
 }
 
-function loadSavedPalette(idx) {
-  if(!savedPalettes[idx]) return;
-  const pal = savedPalettes[idx];
-  // Load swatches into current display
-  randomisedSwatches = [...pal.swatches];
-  selectedSwatchIdx = null;
-  if(currentPalettes.length) {
-    renderPaletteResult(currentPalettes, selectedPaletteIndex, randomisedSwatches);
-  } else {
-    // No current palette — just show the saved one as standalone
-    const tempPal = [{ name: pal.name, desc: pal.industry + ' · ' + pal.mood, swatches: pal.swatches }];
-    currentPalettes = tempPal;
-    selectedPaletteIndex = 0;
-    renderPaletteResult(tempPal, 0, pal.swatches);
-    document.getElementById('color-action').style.display = 'flex';
-  }
-  showToast('Loaded: ' + pal.name);
+function loadSavedPalette(idx){
+  const pal=savedPalettes[idx];if(!pal)return;
+  loadedPaletteContext={industry:pal.industry,mood:pal.mood};
+  currentPalettes=[{name:pal.name,desc:'Saved palette',swatches:[...pal.swatches]}];
+  selectedPaletteIndex=0;randomisedSwatches=null;selectedSwatchIdx=null;
+  renderPaletteResult(currentPalettes,0);
+  document.getElementById('color-action').classList.add('visible');
+  document.getElementById('palette-result').scrollIntoView({block:'start'});
+  showToast('Loaded: '+pal.name);
 }
 
 function deleteSavedPalette(idx, e) {
@@ -1649,22 +1759,22 @@ function deleteSavedPalette(idx, e) {
   showToast('Palette removed.');
 }
 
-function renderSavedSlots() {
-  savedPalettes.forEach((pal, i) => {
-    const slot = document.getElementById('saved-slot-' + i);
-    if(!pal) {
-      slot.className = 'saved-slot';
-      slot.innerHTML = `<div class="saved-slot-label">PALETTE ${i+1}</div><div class="saved-slot-empty">Empty — save a palette below</div>`;
-    } else {
-      const swatchBars = pal.swatches.map(h => `<div style="flex:1;background:${h};"></div>`).join('');
-      slot.className = 'saved-slot filled';
-      slot.innerHTML = `
-        <button class="del-btn" onclick="deleteSavedPalette(${i},event)" title="Remove">✕</button>
-        <div class="saved-slot-label">PALETTE ${i+1}</div>
-        <div class="saved-slot-swatches">${swatchBars}</div>
-        <div class="saved-slot-name">${pal.name}</div>
-        <div style="font-size:10px;color:var(--text-muted);margin-top:3px;">${pal.industry} · ${pal.mood}</div>`;
-    }
+function renderSavedSlots(){
+  const count=savedPalettes.filter(Boolean).length;
+  document.getElementById('saved-palette-count').textContent=count+' of 3';
+  document.getElementById('saved-palettes-empty').hidden=count>0;
+  savedPalettes.forEach((pal,i)=>{
+    const slot=document.getElementById('saved-slot-'+i);
+    slot.removeAttribute('onclick');slot.hidden=!pal;slot.className='saved-slot'+(pal?' filled':'');slot.replaceChildren();
+    if(!pal)return;
+    const swatches=document.createElement('div');swatches.className='saved-slot-swatches';
+    pal.swatches.forEach(hex=>{const bar=document.createElement('span');bar.style.background=hex;bar.style.flex='1';swatches.append(bar);});
+    const name=document.createElement('div');name.className='saved-slot-name';name.textContent=pal.name;
+    const subtitle=document.createElement('p');subtitle.className='saved-slot-meta';subtitle.textContent=[pal.industry,pal.mood].filter(Boolean).join(' · ');
+    const actions=document.createElement('div');actions.className='saved-slot-actions';
+    const load=document.createElement('button');load.type='button';load.textContent='Load';load.addEventListener('click',()=>loadSavedPalette(i));
+    const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.addEventListener('click',e=>deleteSavedPalette(i,e));
+    actions.append(load,remove);slot.append(swatches,name,subtitle,actions);
   });
 }
 
@@ -1673,7 +1783,7 @@ function exportPalettePNG() {
   if(!currentPalettes.length) { showToast('Generate a palette first.'); return; }
   const p = currentPalettes[selectedPaletteIndex];
   const swatches = randomisedSwatches || p.swatches;
-  drawPalettePNG(swatches, p.name, document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text + ' · ' + document.getElementById('c-mood').value);
+  drawPalettePNG(swatches, p.name, (loadedPaletteContext?.industry || document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text) + ' · ' + (loadedPaletteContext?.mood || document.getElementById('c-mood').value));
 }
 
 function exportCustomPalettePNG() {
@@ -1749,7 +1859,8 @@ function toggleCustomPalette() {
   const body = document.getElementById('custom-palette-body');
   const icon = document.getElementById('custom-toggle-icon');
   const isOpen = body.classList.toggle('open');
-  icon.textContent = isOpen ? '−' : '＋';
+  icon.textContent = isOpen ? '−' : '+';
+  document.querySelector('.custom-palette-header').setAttribute('aria-expanded',String(isOpen));
 }
 
 function updateCustomPreview() {
@@ -1778,7 +1889,7 @@ function saveCustomPalette() {
   const swatches = ['custom-c1','custom-c2','custom-c3','custom-c4'].map(id => document.getElementById(id).value);
   savedPalettes[slotIdx] = { name: 'Custom Palette', swatches, industry: 'Custom', mood: 'Custom' };
   renderSavedSlots();
-  showToast('✅ Custom palette saved to slot ' + (slotIdx+1));
+  document.getElementById('saved-palettes-section').open=true;showToast('Custom palette saved for this visit.');
 }
 
 function sendCustomPaletteWA() {
@@ -1803,8 +1914,8 @@ function bookmarkPage() {
 
 // ─── SEND WHATSAPP ───────────────────────────────────────────────────────
 function sendColorWA() {
-  const industry = document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text;
-  const mood = document.getElementById('c-mood').value;
+  const industry = loadedPaletteContext?.industry || document.getElementById('c-industry').options[document.getElementById('c-industry').selectedIndex].text;
+  const mood = loadedPaletteContext?.mood || document.getElementById('c-mood').value;
   if(!currentPalettes.length) { showToast('Please generate a palette first.'); return; }
   const p = currentPalettes[selectedPaletteIndex];
   const swatches = randomisedSwatches || p.swatches;
@@ -1819,11 +1930,14 @@ function sendColorWA() {
 }
 
 // ─── SHARED HELPERS ─────────────────────────────────────────────────────
-function renderSummary(containerId, data) {
-  const el = document.getElementById(containerId);
-  el.innerHTML = Object.entries(data).map(([k,v]) =>
-    `<div class="summary-row"><div class="summary-key">${k}</div><div class="summary-val">${(v||'').toString().replace(/\n/g,'<br>')}</div></div>`
-  ).join('');
+function renderSummary(containerId,data){
+  const el=document.getElementById(containerId);
+  el.replaceChildren(...Object.entries(data).map(([key,value])=>{
+    const row=document.createElement('div');row.className='summary-row';
+    const label=document.createElement('div');label.className='summary-key';label.textContent=key;
+    const val=document.createElement('div');val.className='summary-val';val.textContent=String(value??'');
+    row.append(label,val);return row;
+  }));
 }
 
 function openWA(message) {
@@ -1834,6 +1948,8 @@ function openWA(message) {
 // ─── INIT STEP INDICATORS ───────────────────────────────────────────────
 renderLogoSteps(1);
 renderProfileSteps(1);
+renderSavedSlots();
+syncToolRoute();
 </script>
 </body>
 </html>
