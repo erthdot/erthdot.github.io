@@ -21,3 +21,16 @@ html[data-theme="light"] #ed-site-search,body:has(.mast-inner,.top-inner) #ed-si
 @media(max-width:480px){#ed-site-search{padding:16px}#ed-site-search .ed-search-result{gap:6px;padding:10px}#ed-site-search .ed-search-tag{font-size:.8125rem}}
 @media(max-width:1300px){body #mainNav .nav-links{display:none}body #mainNav .hamburger{display:flex}}
 @media(max-width:400px){body #mainNav{padding-inline:12px;gap:6px}body #mainNav .nav-logo{gap:5px}body #mainNav .nav-brand{font-size:16px}body #mainNav .nav-logo img{width:30px;height:30px}body #mainNav .nav-right{gap:5px}body #mainNav .nav-cta{padding-inline:8px}body #mainNav .ed-site-search-trigger{width:34px;flex-basis:34px;height:36px}}
+
+
+/* All public standalone pages have the same compact navigation. */
+.ed-brand-mark{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ed-brand-mark img{width:32px;height:32px;object-fit:contain;flex-shrink:0}
+.ed-secondary-nav{display:flex;align-items:center;gap:10px}
+.ed-secondary-menu{position:relative;margin:0;flex:0 0 auto;z-index:300}
+.ed-secondary-menu summary{list-style:none;display:grid;place-items:center;width:40px;height:40px;cursor:pointer;border:1px solid currentColor;border-radius:9px;opacity:.92}
+.ed-secondary-menu summary::-webkit-details-marker{display:none}
+.ed-secondary-links{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;max-width:calc(100vw - 32px);padding:8px;border:1px solid #d4ded8;border-radius:12px;background:#f9fbfa;color:#18251f;box-shadow:0 8px 30px #0003;display:grid;gap:2px}
+.ed-secondary-links a{display:block!important;font:600 14px/1.4 Montserrat,sans-serif!important;text-decoration:none;color:#18251f!important;padding:10px;border-radius:6px;white-space:normal}
+.ed-secondary-links a:hover,.ed-secondary-links a:focus-visible{background:#e3f0e8}
+@media(max-width:700px){.ed-secondary-nav>a:not(.wordmark):not(.package-brand){display:none!important}.ed-secondary-nav{gap:7px!important}.ed-secondary-menu summary{width:36px;height:36px}}
