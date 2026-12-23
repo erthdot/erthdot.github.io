@@ -944,12 +944,18 @@ html[data-theme="light"] #home .hero-motion-layer:after{opacity:.77}
 #home .hero-motion-toggle[hidden],#home .hero-tilt-toggle[hidden]{display:none}
 #home .hero-tilt-toggle{position:absolute;right:60px;bottom:16px;z-index:2;border:1px solid var(--border);background:var(--dark-card);color:var(--text);border-radius:18px;min-height:37px;padding:0 12px;font:600 12px Montserrat,sans-serif;cursor:pointer;opacity:.88}
 #home .hero-tilt-toggle:focus-visible{opacity:1}
+#home .hero-motion-status{position:absolute;right:clamp(61px,7vw,86px);bottom:27px;z-index:2;max-width:calc(100% - 110px);border:0;color:var(--text-muted);font:600 12px/1.4 Montserrat,sans-serif;letter-spacing:.005em;text-align:right;opacity:0;pointer-events:none}
+#home .hero-motion-status.is-visible{animation:heroMotionStatus 3.5s ease both}
+@keyframes heroMotionStatus{0%{opacity:0;transform:translateX(-9px);clip-path:inset(0 100% 0 0)}15%{opacity:.85;transform:translateX(0);clip-path:inset(0 0 0 0)}76%{opacity:.85;transform:translateX(0);clip-path:inset(0 0 0 0)}100%{opacity:0;transform:translateX(8px);clip-path:inset(0 0 0 0)}}
+#home:has(.hero-tilt-toggle:not([hidden])) .hero-motion-status{right:174px;max-width:calc(100% - 195px)}
+@media(min-width:761px) and (pointer:fine){#home .hero-motion-status{display:none}}
+@media(prefers-reduced-motion:reduce){#home .hero-motion-status{display:none!important}}
 #home .hero-motion-toggle svg{width:15px;height:15px;fill:currentColor}
 #home .hero-motion-toggle[aria-pressed="true"] .motion-pause,#home .hero-motion-toggle[aria-pressed="false"] .motion-play{display:none}
 @media(max-width:760px){#home .hero-motion-layer canvas{filter:blur(2px);opacity:.78}#home .hero-motion-layer:after{background:linear-gradient(130deg,var(--black) 0%,transparent 90%);opacity:.63}#home .hero-motion-toggle{right:14px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){#home .hero-motion-toggle,#home .hero-tilt-toggle{display:none}#home .hero-eyebrow,#home .hero-title,#home .hero-sub,#home .hero-actions,#home .hero-stats{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
-<script defer src="/hero-atmosphere.js?v=20261223-2"></script>
+<script defer src="/hero-atmosphere.js?v=20261223-3"></script>
 
 <style id="mobile-spacing-restored">
 @media(max-width:760px){
@@ -1068,6 +1074,7 @@ function toggleTheme(){
     <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
   </button>
   <button class="hero-tilt-toggle" type="button" hidden aria-label="Enable motion with phone tilt">Enable tilt</button>
+  <span class="hero-motion-status" role="status" aria-live="polite"></span>
 
   <div class="hero-inner">
     <div class="hero-eyebrow">Erthdot Design Studio — Lusaka, Zambia</div>
