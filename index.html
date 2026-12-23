@@ -1289,7 +1289,7 @@ body #gallery{padding-inline:clamp(20px,5vw,72px)}
       <div class="footer-col"><h4>Client &amp; help</h4><a href="/#tracker">Track my project</a><a href="/branding-in-zambia.html#guide">Branding guide</a><a href="/branding-in-zambia.html#questions">Questions &amp; answers</a><a href="/erthdot-startup-branding-checklist.pdf" download>Startup checklist</a></div>
       <details class="footer-service-details"><summary>More service information</summary><div><a href="/logo-design.html">Logo design</a><a href="/company-branding.html">Company branding</a><a href="/company-profile-design.html">Company profiles</a><a href="/corporate-stationery.html">Corporate stationery</a><a href="/social-media-management.html">Social media</a><a href="/website-development.html">Website development</a></div></details>
     </div>
-    <div class="footer-bottom"><span>&copy; 2026 Erthdot Design. All rights reserved.</span><a href="/#process">How it works</a><a href="/creator-login.html">Creator login</a></div>
+    <div class="footer-bottom"><span>&copy; 2026 Erthdot Design. All rights reserved.</span><span>Anonymous, cookie-free website analytics.</span><a href="/#process">How it works</a><a href="/creator-login.html">Creator login</a></div>
   </div>
 </footer>
 
@@ -1409,5 +1409,8 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
 <script type="module">
   try { const { db } = await import('./studio-firebase.js'); const api = await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js'); await window.homepageProgress.showPublic(db,api); } catch { document.getElementById('hp-public-status').textContent='Project updates temporarily unavailable.'; }
 </script>
+<!-- Cloudflare Web Analytics (public pages only) -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"7efe812120cb4977ab8fd7480d59257e"}'></script>
+<!-- End Cloudflare Web Analytics -->
 </body>
 </html>
