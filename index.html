@@ -934,20 +934,22 @@ body a:focus-visible,body button:focus-visible{outline:2px solid var(--green-lig
 /* Decorative only. The original hero content remains readable without it. */
 #home{isolation:isolate}
 #home .hero-motion-layer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-#home .hero-motion-layer canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(2.5px);opacity:.88}
+#home .hero-motion-layer canvas{position:absolute;inset:0;width:100%;height:100%;filter:blur(1.4px);opacity:.92;transform-origin:73% 42%}
 #home .hero-motion-layer:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--black) 0%,transparent 77%);opacity:.64}
 html[data-theme="light"] #home .hero-motion-layer canvas{opacity:.59}
 html[data-theme="light"] #home .hero-motion-layer:after{opacity:.77}
 #home .hero-inner{z-index:1}
 #home .hero-motion-toggle{position:absolute;right:clamp(16px,3vw,36px);bottom:20px;z-index:2;border:1px solid var(--border);background:var(--dark-card);color:var(--text);border-radius:50%;width:37px;height:37px;display:grid;place-items:center;cursor:pointer;opacity:.8}
 #home .hero-motion-toggle:hover,#home .hero-motion-toggle:focus-visible{opacity:1}
-#home .hero-motion-toggle[hidden]{display:none}
+#home .hero-motion-toggle[hidden],#home .hero-tilt-toggle[hidden]{display:none}
+#home .hero-tilt-toggle{position:absolute;right:60px;bottom:16px;z-index:2;border:1px solid var(--border);background:var(--dark-card);color:var(--text);border-radius:18px;min-height:37px;padding:0 12px;font:600 12px Montserrat,sans-serif;cursor:pointer;opacity:.88}
+#home .hero-tilt-toggle:focus-visible{opacity:1}
 #home .hero-motion-toggle svg{width:15px;height:15px;fill:currentColor}
 #home .hero-motion-toggle[aria-pressed="true"] .motion-pause,#home .hero-motion-toggle[aria-pressed="false"] .motion-play{display:none}
-@media(max-width:760px){#home .hero-motion-layer canvas{filter:blur(3.5px);opacity:.64}#home .hero-motion-layer:after{background:linear-gradient(130deg,var(--black) 0%,transparent 90%);opacity:.63}#home .hero-motion-toggle{right:14px;bottom:16px}}
-@media(prefers-reduced-motion:reduce){#home .hero-motion-toggle{display:none}#home .hero-eyebrow,#home .hero-title,#home .hero-sub,#home .hero-actions,#home .hero-stats{animation:none!important;opacity:1!important;transform:none!important}}
+@media(max-width:760px){#home .hero-motion-layer canvas{filter:blur(2px);opacity:.78}#home .hero-motion-layer:after{background:linear-gradient(130deg,var(--black) 0%,transparent 90%);opacity:.63}#home .hero-motion-toggle{right:14px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){#home .hero-motion-toggle,#home .hero-tilt-toggle{display:none}#home .hero-eyebrow,#home .hero-title,#home .hero-sub,#home .hero-actions,#home .hero-stats{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
-<script defer src="/hero-atmosphere.js?v=20261223-1"></script>
+<script defer src="/hero-atmosphere.js?v=20261223-2"></script>
 </head>
 <body class="page-enter">
 
@@ -1008,6 +1010,7 @@ function toggleTheme(){
     <svg class="motion-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
     <svg class="motion-play" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>
   </button>
+  <button class="hero-tilt-toggle" type="button" hidden aria-label="Enable motion with phone tilt">Enable tilt</button>
 
   <div class="hero-inner">
     <div class="hero-eyebrow">Erthdot Design Studio — Lusaka, Zambia</div>

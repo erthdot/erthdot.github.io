@@ -1,120 +1,136 @@
-/* Lightweight decorative 3-D-style atmosphere. No CDN or WebGL dependency. */
+/* Soft, interactive orbit. Self-contained Canvas 2D; no WebGL/CDN dependency. */
 (() => {
   'use strict';
-  const canvas = document.getElementById('heroAtmosphere');
-  if (!canvas) return;
-  const hero = canvas.closest('#home');
-  const toggle = hero?.querySelector('.hero-motion-toggle');
-  if (!hero || !toggle) return;
-  let ctx;
-  try { ctx = canvas.getContext('2d', { alpha: true }); } catch { return; }
-  if (!ctx) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const TAU = Math.PI * 2;
-  let seed = 14732;
-  function random() {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  // Recreate the original green orbital rings and distant floating particles.
-  const particles = Array.from({length: 460}, () => ({
-    x:(random()-.5)*3.8, y:(random()-.5)*2.8, z:(random()-.5)*2.8,
-    size:.6+random()*2.5, alpha:.12+random()*.50, phase:random()*TAU
+  const canvas=document.getElementById('heroAtmosphere');
+  const hero=canvas?.closest('#home'),toggle=hero?.querySelector('.hero-motion-toggle'),tiltButton=hero?.querySelector('.hero-tilt-toggle');
+  if(!canvas||!hero||!toggle)return;
+  let ctx;try{ctx=canvas.getContext('2d',{alpha:true});}catch{return;}if(!ctx)return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)'),coarse=matchMedia('(pointer: coarse)');
+  const TAU=Math.PI*2,clamp=(n,min=-1,max=1)=>Math.min(max,Math.max(min,n));
+  let seed=14732;
+  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;}
+  const particles=Array.from({length:840},()=>({
+    x:(random()-.5)*4.6,y:(random()-.5)*3.2,z:(random()-.5)*3,
+    size:.55+Math.pow(random(),1.8)*4.2,alpha:.20+random()*.58,phase:random()*TAU
   }));
-  function torus(major, minor, uCount, vCount) {
-    const lines = [];
-    const point = (u,v) => ({x:(major+minor*Math.cos(v))*Math.cos(u),
-      y:(major+minor*Math.cos(v))*Math.sin(u), z:minor*Math.sin(v)});
-    for(let j=0;j<vCount;j++) {
-      const line=[];for(let i=0;i<=uCount;i++)line.push(point(i/uCount*TAU,j/vCount*TAU));lines.push(line);
-    }
-    for(let i=0;i<uCount;i+=3) {
-      const line=[];for(let j=0;j<=vCount;j++)line.push(point(i/uCount*TAU,j/vCount*TAU));lines.push(line);
-    }
+  function ring(major,minor,uCount,vCount){
+    const lines=[],point=(u,v)=>({x:(major+minor*Math.cos(v))*Math.cos(u),y:(major+minor*Math.cos(v))*Math.sin(u),z:minor*Math.sin(v)});
+    // Smooth concentric curves, with just a few curved meridians, avoid a boxy wireframe.
+    for(let j=0;j<vCount;j++){const line=[];for(let i=0;i<=uCount;i++)line.push(point(i/uCount*TAU,j/vCount*TAU));lines.push({points:line,minor:false});}
+    for(let i=0;i<uCount;i+=8){const line=[];for(let j=0;j<=24;j++)line.push(point(i/uCount*TAU,j/24*TAU));lines.push({points:line,minor:true});}
     return lines;
   }
-  const inner=torus(.79,.24,36,9), outer=torus(1.30,.085,45,7);
-  let width=1,height=1,dpr=1,frame=0,last=0,elapsed=0,visible=true,paused=false,light=false;
-  let pointerX=0,pointerY=0,driftX=0,driftY=0;
-  const position = () => {
-    const w=Math.max(1,hero.clientWidth),h=Math.max(1,hero.clientHeight);
-    width=w;height=h;
-    dpr=Math.min(window.devicePixelRatio||1,1.25,1450/w,1100/h);
-    canvas.width=Math.max(1,Math.round(w*dpr));
-    canvas.height=Math.max(1,Math.round(h*dpr));
-    ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
-  };
-  function rotate(p,rx,ry,rz) {
-    const cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);
-    const y1=p.y*cx-p.z*sx,z1=p.y*sx+p.z*cx;
-    const x2=p.x*cy+z1*sy,z2=-p.x*sy+z1*cy;
-    return {x:x2*cz-y1*sz,y:x2*sz+y1*cz,z:z2};
+  const inner=ring(.83,.23,64,9),outer=ring(1.36,.09,72,5);
+  let width=1,height=1,frame=0,last=0,elapsed=0,angle=0,visible=true,paused=false,light=false;
+  let pointerX=0,pointerY=0,driftX=0,driftY=0,sensorActive=false,sensorPermissionSettled=false,baseline=null,baselineAngle=null;
+  const phone=()=>coarse.matches||width<760;
+  function position(){width=Math.max(1,hero.clientWidth);height=Math.max(1,hero.clientHeight);
+    const dpr=Math.min(window.devicePixelRatio||1,phone()?1.10:1.35,1550/width,1200/height);
+    canvas.width=Math.max(1,Math.round(width*dpr));canvas.height=Math.max(1,Math.round(height*dpr));
+    ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
   }
-  function draw() {
+  function rotation(rx,ry,rz){
+    const cx=Math.cos(rx),sx=Math.sin(rx),cy=Math.cos(ry),sy=Math.sin(ry),cz=Math.cos(rz),sz=Math.sin(rz);
+    return p=>{const y=p.y*cx-p.z*sx,z=p.y*sx+p.z*cx,x=p.x*cy+z*sy;
+      return{x:x*cz-y*sz,y:x*sz+y*cz,z:-p.x*sy+z*cy};};
+  }
+  function sprite(rgb){
+    const stamp=document.createElement('canvas');stamp.width=stamp.height=48;
+    const g=stamp.getContext('2d');if(!g)return null;
+    const glow=g.createRadialGradient(24,24,0,24,24,24);
+    glow.addColorStop(0,'rgba('+rgb+',1)');glow.addColorStop(.18,'rgba('+rgb+',.86)');glow.addColorStop(.5,'rgba('+rgb+',.30)');glow.addColorStop(1,'rgba('+rgb+',0)');
+    g.fillStyle=glow;g.fillRect(0,0,48,48);return stamp;
+  }
+  const sprites={dark:sprite('92,211,153'),light:sprite('18,123,79')};
+  function draw(){
     ctx.clearRect(0,0,width,height);
     light=document.documentElement.getAttribute('data-theme')==='light';
-    const mobile=width<760;
-    const scale=Math.min(width*(mobile?.55:.37),height*.58);
-    const centerX=width*(mobile?.69:.73)+driftX*15;
-    const centerY=height*(mobile?.42:.46)+driftY*12;
-    const project=p=>{const k=3.9/(3.9-p.z);return [centerX+p.x*scale*k,centerY+p.y*scale*k,k];};
-    const color=light?'21,123,85':'62,181,124';
-    const glow=ctx.createRadialGradient(centerX,centerY,0,centerX,centerY,scale*1.32);
-    glow.addColorStop(0,light?'rgba(35,161,111,.07)':'rgba(34,144,93,.14)');
-    glow.addColorStop(.62,light?'rgba(35,161,111,.08)':'rgba(34,144,93,.12)');
-    glow.addColorStop(1,'rgba(34,144,93,0)');
-    ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
-    const rings=[{lines:inner,rx:.80+elapsed*.055,ry:.42+elapsed*.09,rz:-.34+elapsed*.025,alpha:light?.15:.20},
-      {lines:outer,rx:.3+elapsed*.035,ry:-.50+elapsed*.045,rz:.3-elapsed*.025,alpha:light?.075:.105}];
-    rings.forEach(ring=>{
-      ctx.beginPath();
-      for(const line of ring.lines)line.forEach((point,i)=>{
-        const p=project(rotate(point,ring.rx,ring.ry,ring.rz));
-        if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);
-      });
-      ctx.lineWidth=mobile?1.45:1.25;ctx.strokeStyle='rgba('+color+','+ring.alpha+')';ctx.stroke();
-    });
-    for(let i=0;i<(mobile?220:particles.length);i++) {
-      const particle=particles[i];
-      const p=project(rotate(particle,.08+elapsed*.007,elapsed*.025,.07));
-      const r=particle.size*p[2]*(mobile?.82:1);
-      const alpha=particle.alpha*(light?.60:1)*(.78+.22*Math.sin(elapsed*.5+particle.phase));
-      if(p[0]<-8||p[0]>width+8||p[1]<-8||p[1]>height+8)continue;
-      ctx.beginPath();ctx.fillStyle='rgba('+color+','+alpha.toFixed(3)+')';
-      ctx.arc(p[0],p[1],r,0,TAU);ctx.fill();
+    const mobile=phone(),intro=Math.exp(-elapsed/1.10);
+    const scale=Math.min(width*(mobile?.61:.38),height*.56)*(1+.18*intro);
+    const cx=width*(mobile?.68:.76)+driftX*(mobile?42:85),cy=height*(mobile?.43:.45)+driftY*(mobile?38:70);
+    const project=p=>{const k=4.5/(4.5-p.z);return[cx+p.x*scale*k,cy+p.y*scale*k,k];};
+    const rgb=light?'21,123,85':'65,184,128';
+    const glow=ctx.createRadialGradient(cx,cy,0,cx,cy,scale*1.50);
+    glow.addColorStop(0,light?'rgba(35,161,111,.07)':'rgba(34,144,93,.16)');
+    glow.addColorStop(.60,light?'rgba(35,161,111,.08)':'rgba(34,144,93,.11)');
+    glow.addColorStop(1,'rgba(34,144,93,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+    const rings=[
+      {lines:inner,rx:.48+.22*Math.sin(angle*.43)+driftY*.45,ry:.28+.24*Math.cos(angle*.35)+driftX*.48,rz:angle*.55-.36,alpha:light?.13:.19},
+      {lines:outer,rx:.42+.18*Math.sin(angle*.31+1)+driftY*.32,ry:-.32+.18*Math.cos(angle*.24)+driftX*.35,rz:-angle*.4+.55,alpha:light?.075:.10}
+    ];
+    for(const r of rings){
+      const transform=rotation(r.rx,r.ry,r.rz);
+      for(const minor of [false,true]){
+        ctx.beginPath();
+        for(const line of r.lines){
+          if(line.minor!==minor)continue;
+          line.points.forEach((point,i)=>{const p=project(transform(point));if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});
+        }
+        ctx.lineWidth=minor?.75:1.3;ctx.strokeStyle='rgba('+rgb+','+(r.alpha*(minor?.36:1))+')';ctx.stroke();
+      }
     }
+    const transform=rotation(angle*.15+driftY*.20,angle*.42+driftX*.26,angle*.30);
+    const dot=sprites[light?'light':'dark'];
+    for(let i=0;i<(mobile?430:particles.length);i++){
+      const particle=particles[i],p=project(transform(particle));
+      const r=particle.size*p[2]*(mobile?.85:1.12)*2.2;
+      const alpha=particle.alpha*(light?.64:1)*(.80+.20*Math.sin(elapsed*.9+particle.phase));
+      if(p[0]<-12||p[0]>width+12||p[1]<-12||p[1]>height+12)continue;
+      if(dot){ctx.globalAlpha=alpha;ctx.drawImage(dot,p[0]-r,p[1]-r,r*2,r*2);}
+      else{ctx.fillStyle='rgba('+rgb+','+alpha.toFixed(3)+')';ctx.beginPath();ctx.arc(p[0],p[1],r*.30,0,TAU);ctx.fill();}
+    }
+    ctx.globalAlpha=1;
   }
-  function sync() {
+  function sync(){
     const animate=visible&&!document.hidden&&!paused&&!reduced.matches;
     if(animate&&!frame){last=0;frame=requestAnimationFrame(tick);}
     if(!animate&&frame){cancelAnimationFrame(frame);frame=0;last=0;}
     toggle.hidden=reduced.matches;
+    if(tiltButton)tiltButton.hidden=reduced.matches||!phone()||sensorActive||sensorPermissionSettled||typeof window.DeviceOrientationEvent?.requestPermission!=='function';
   }
-  function tick(now) {
-    frame=0;
-    if(!visible||document.hidden||paused||reduced.matches){sync();return;}
-    const interval=width<760?62:42; // Cap painting to ~16 fps mobile, 24 fps desktop.
-    if(!last||now-last>=interval) {
-      elapsed+=last?Math.min((now-last)/1000,.14):0;
-      last=now;driftX+=(pointerX-driftX)*.09;driftY+=(pointerY-driftY)*.09;
-      draw();
+  function tick(now){
+    frame=0;if(!visible||document.hidden||paused||reduced.matches){sync();return;}
+    const interval=phone()?31:15; // Smooth 60 fps desktop, lighter ~30 fps phone.
+    if(!last||now-last>=interval){
+      const dt=last?Math.min((now-last)/1000,.10):0;
+      elapsed+=dt;last=now;
+      // Strong but brief initial orbital movement, gradually settles into a slow drift.
+      angle+=dt*(.12+2.25*Math.exp(-elapsed/.77));
+      const ease=1-Math.exp(-dt*7);
+      driftX+=(pointerX-driftX)*ease;driftY+=(pointerY-driftY)*ease;draw();
     }
     frame=requestAnimationFrame(tick);
   }
   function resize(){position();draw();sync();}
-  function pause(){paused=!paused;toggle.setAttribute('aria-pressed',String(paused));const label=paused?'Resume background movement':'Pause background movement';toggle.setAttribute('aria-label',label);toggle.title=label;sync();}
-  toggle.addEventListener('click',pause);
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));const label=paused?'Resume background movement':'Pause background movement';toggle.setAttribute('aria-label',label);toggle.title=label;sync();});
   hero.addEventListener('pointermove',event=>{
-    if(event.pointerType!=='mouse')return;
-    const r=hero.getBoundingClientRect();pointerX=(event.clientX-r.left)/width-.5;pointerY=(event.clientY-r.top)/height-.5;
+    if(reduced.matches||paused||(event.pointerType!=='mouse'&&sensorActive))return;
+    const r=hero.getBoundingClientRect();
+    pointerX=clamp((event.clientX-r.left)/width*2-1);pointerY=clamp((event.clientY-r.top)/height*2-1);
   },{passive:true});
-  hero.addEventListener('pointerleave',()=>{pointerX=pointerY=0;},{passive:true});
+  hero.addEventListener('pointerleave',()=>{if(!sensorActive){pointerX=0;pointerY=0;}},{passive:true});
+  // Use only relative angles in memory; no sensor data is saved or transmitted.
+  function orientation(event){
+    if(!phone()||!visible||document.hidden||paused||reduced.matches)return;
+    if(!Number.isFinite(event.gamma)||!Number.isFinite(event.beta))return;
+    const screenAngle=window.screen?.orientation?.angle??0;
+    if(!baseline||baselineAngle!==screenAngle){baseline={gamma:event.gamma,beta:event.beta};baselineAngle=screenAngle;}
+    const x=clamp((event.gamma-baseline.gamma)/26),y=clamp((event.beta-baseline.beta)/26);
+    if(screenAngle===90){pointerX=y;pointerY=-x;}else if(screenAngle===270||screenAngle===-90){pointerX=-y;pointerY=x;}else if(screenAngle===180){pointerX=-x;pointerY=-y;}else{pointerX=x;pointerY=y;}
+    sensorActive=true;sync();
+  }
+  function startSensor(){window.addEventListener('deviceorientation',orientation,{passive:true});}
+  const orientationSupported=typeof window.DeviceOrientationEvent==='function';
+  if(orientationSupported&&typeof window.DeviceOrientationEvent.requestPermission!=='function')startSensor();
+  if(tiltButton)tiltButton.addEventListener('click',async()=>{
+    if(!orientationSupported||reduced.matches)return;
+    try{if(await window.DeviceOrientationEvent.requestPermission()==='granted'){sensorPermissionSettled=true;startSensor();tiltButton.hidden=true;tiltButton.textContent='Tilt enabled';}else{tiltButton.textContent='Tilt unavailable';}}catch{tiltButton.textContent='Tilt unavailable';}
+  });
   window.addEventListener('resize',resize,{passive:true});
   document.addEventListener('visibilitychange',sync);
-  const reducedChange=()=>{if(reduced.matches)draw();sync();};
-  if(reduced.addEventListener)reduced.addEventListener('change',reducedChange);
-  else if(reduced.addListener)reduced.addListener(reducedChange);
-  if('MutationObserver' in window)new MutationObserver(()=>{draw();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  const reducedChange=()=>{if(reduced.matches){pointerX=pointerY=driftX=driftY=0;draw();}sync();};
+  if(reduced.addEventListener)reduced.addEventListener('change',reducedChange);else if(reduced.addListener)reduced.addListener(reducedChange);
+  if('MutationObserver' in window)new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:.02}).observe(hero);
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);
   resize();
