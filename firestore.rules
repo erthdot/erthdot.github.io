@@ -30,6 +30,29 @@ service cloud.firestore {
     function activeWorkspace(id) {
       return exists(/databases/$(database)/documents/previews/$(id)) && (admin() || workspaceMember(id));
     }
+    // Notification proofs expose no email or project contents. The separate
+    // self-binding is visible to its owner only and rechecked against admin list.
+    match /notificationOwnerBindings/{uid} {
+      allow get: if admin() && uid == request.auth.uid;
+      allow list: if false;
+      allow create, update: if admin() && uid == request.auth.uid &&
+        request.resource.data.keys().hasOnly(['email']) &&
+        request.resource.data.email == request.auth.token.email.lower();
+      allow delete: if admin() && uid == request.auth.uid;
+    }
+    function currentNotificationOwner(uid) {
+      let binding = /databases/$(database)/documents/notificationOwnerBindings/$(uid);
+      return exists(binding) &&
+        get(binding).data.email in get(/databases/$(database)/documents/studioAccess/owner).data.emails;
+    }
+    match /previews/{id}/notificationOwnerProof/{uid} {
+      allow get: if activeWorkspace(id) && currentNotificationOwner(uid);
+      allow list: if false;
+      allow create, update: if admin() && uid == request.auth.uid && activeWorkspace(id) &&
+        request.resource.data.keys().hasOnly(['active']) &&
+        request.resource.data.active == true;
+      allow delete: if admin() && uid == request.auth.uid;
+    }
     match /previews/{id}/comments/{commentId} {
       allow get: if activeWorkspace(id);
       allow list: if activeWorkspace(id) && request.query.limit != null && request.query.limit <= 100;
