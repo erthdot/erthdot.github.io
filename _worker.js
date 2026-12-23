@@ -1,3 +1,5 @@
+import {route as pushRoute,PushState} from './server/push-worker.mjs';
+export {PushState};
 import {handle as privatePreview} from "./server/private-preview-worker.mjs";
 import {ProjectBoard} from "./board.js";
 export {ProjectBoard};
@@ -5,6 +7,9 @@ export {ProjectBoard};
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/push/")) {
+      return pushRoute(request,env);
+    }
     if (url.pathname.startsWith("/api/private-previews/")) {
       return privatePreview(request,env);
     }

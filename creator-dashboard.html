@@ -674,6 +674,7 @@
         <label class="form-label">Progress % <span id="editPvPctLabel" style="color:var(--green-light);">0%</span></label>
         <input type="range" id="editPvPct" min="0" max="100" value="0" style="width:100%; accent-color:var(--green-light);"
           oninput="document.getElementById('editPvPctLabel').textContent=this.value+'%'">
+        <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;"><input type="checkbox" id="editPvNotifyMilestone"> Send optional milestone alert (Started / 50% / 75% / 100%)</label>
       </div>
       <div class="form-group">
         <label class="form-label">Status</label>
@@ -1044,22 +1045,29 @@ async function loadPreviews() {
   } catch(e) { throw e; }
 }
 
-async function savePreview(preview) {
+async function savePreview(preview,notifyMilestone=false) {
   if (!_db()) { showToast('⚠','Firebase not ready'); return false; }
   try {
-    const {doc,runTransaction}=window.__firestoreAPI;
+    const {doc,runTransaction,serverTimestamp}=window.__firestoreAPI;
     const {id,published,clientUid,...content}=preview;
     if(!studioClientInvites.validId(id))return false;
     const ref=doc(_db(),'previews',id);
     const revision=Number(preview.revision)||0;
-    await runTransaction(_db(),async tx=>{
+    const alert=await runTransaction(_db(),async tx=>{
       const snap=await tx.get(ref);
       if(preview===_editingPreviewData){
         if(!snap.exists()||snap.data().archived===true|| (Number(snap.data().revision)||0)!==revision)throw Error('Project changed or archived');
-        tx.update(ref,{note:String(preview.note||''),progress:Math.max(0,Math.min(100,Number(preview.progress)||0)),status:preview.status||'active',stages:Array.isArray(preview.stages)?preview.stages:[],items:Array.isArray(preview.items)?preview.items:[],revision:revision+1});
+        const progress=Math.max(0,Math.min(100,Number(preview.progress)||0));
+        const send=notifyMilestone && studioUser && snap.data().published===true && [0,50,75,100].includes(progress) && snap.data().lastNotifiedMilestone!==progress;
+        tx.update(ref,{note:String(preview.note||''),progress,status:preview.status||'active',stages:Array.isArray(preview.stages)?preview.stages:[],items:Array.isArray(preview.items)?preview.items:[],revision:revision+1,...(send?{lastNotifiedMilestone:progress,progressUpdatedAt:serverTimestamp(),progressUpdatedBy:studioUser.uid}:{})});
+        return !!send;
       }else{if(snap.exists())throw Error('Project already exists');tx.set(ref,{...content,published:false,revision:1});}
     });
     if(preview===_editingPreviewData)preview.revision=revision+1;
+    if(alert){
+      try{const {pushApi}=await import('./push-client.mjs');await pushApi(studioUser,id)('notify',{kind:'milestone',id});}
+      catch{showToast('⚠','Project saved; milestone alert could not be queued.');}
+    }
     return true;
   } catch(e) { console.error('savePreview', e); showToast('⚠','Save failed — refresh if the project changed or was archived.'); return false; }
 }
@@ -1229,6 +1237,7 @@ async function openEditPreview(id) {
   document.getElementById('editPvId').value           = id;
   document.getElementById('editPvNote').value         = p.note || '';
   document.getElementById('editPvPct').value          = p.progress || 0;
+  document.getElementById('editPvNotifyMilestone').checked=false;
   document.getElementById('editPvPctLabel').textContent = (p.progress || 0) + '%';
   document.getElementById('editPvStatus').value       = p.status || 'active';
 
@@ -1354,7 +1363,7 @@ async function savePreviewEdits() {
   _editingPreviewData.progress = parseInt(document.getElementById('editPvPct').value);
   _editingPreviewData.status   = document.getElementById('editPvStatus').value;
   _editingPreviewData.stages   = collectPvStages();
-  if(!await savePreview(_editingPreviewData))return;
+  if(!await savePreview(_editingPreviewData,document.getElementById('editPvNotifyMilestone').checked))return;
   await refreshProjects();await renderPreviews();
   closeModal('editPreviewModal');
   showToast('✓', 'Preview updated.');

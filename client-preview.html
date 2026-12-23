@@ -295,7 +295,7 @@ function erthdotToolFor(raw){
       </div>
     </div>
     <section id="clientWorkspace" class="workspace-panel" hidden>
-      <h2>Project workspace</h2><p id="workspaceFeed" role="status">Connecting…</p>
+      <h2>Project workspace</h2><p id="workspaceFeed" role="status">Connecting…</p><div id="projectPushPanel"></div>
       <h3>Private review files</h3><form id="reviewUpload" hidden><label>Preview title<input id="reviewCaption" maxlength="160" required></label><label>Image or self-contained HTML file<input type="file" id="reviewFile" accept="image/jpeg,image/png,image/webp,.html,.htm" required></label><button type="submit">Upload protected preview</button><p>Images are resized and visibly watermarked. HTML is a static sandboxed preview only; scripts and external assets will not load. Do not upload original production assets.</p></form><div id="reviewMedia"></div><div id="largerPrivatePreviews"></div><p>Private access and watermarks deter copying. Screenshots and recording cannot be guaranteed to be blocked.</p>
       <h3>Shared checklist <span id="checklistCount"></span></h3>
       <form id="taskCreate" hidden><input id="taskTitle" aria-label="New task" maxlength="180" required placeholder="Add a project task"><button type="submit">Add task</button></form>
