@@ -74,3 +74,29 @@ body .svc-name,body .tnc-name,body .ct-name{font-size:1.125rem}
 body .modal-title,body .color-theory-title{font-size:clamp(1.5rem,3vw,2rem)}
 body .section-label,body .hero-eyebrow,body .svc-hub-eyebrow,body .shop-banner-badge,
 body .promo-eyebrow,body .eyebrow,body .tools-eyebrow{letter-spacing:.04em}
+
+/* Keep desktop navigation on one line; use the existing menu at tablet widths. */
+body #mainNav{gap:clamp(10px,1.2vw,18px)}
+body #mainNav .nav-logo,body #mainNav .nav-right{flex-shrink:0}
+body #mainNav .nav-links{gap:clamp(10px,1.15vw,18px);align-items:center;margin:0;padding:0}
+body #mainNav .nav-links a,body #mainNav .nav-creator-btn,body #mainNav .nav-cta{white-space:nowrap;font-size:.875rem;letter-spacing:.015em}
+body #mainNav .nav-right{gap:8px}
+body #mainNav .nav-creator-btn,body #mainNav .nav-cta{padding:10px 12px}
+body #mainNav .nav-tools-link{padding:6px 10px!important}
+html:not([data-theme="light"]) #mainNav .nav-links a:not(.nav-tools-link),
+html:not([data-theme="light"]) #mainNav .nav-creator-btn{color:#b5b5b5}
+html:not([data-theme="light"]) .hero-sub,
+html:not([data-theme="light"]) .section-sub,
+html:not([data-theme="light"]) .stat-label{color:#a5a5a5}
+@media(max-width:1240px){
+ body #mainNav .nav-links{display:none}
+ body #mainNav .hamburger{display:flex}
+}
+@media(max-width:600px){
+ body #mainNav .nav-right .nav-creator-btn{display:none!important}
+ body #mainNav .nav-logo{gap:7px}
+ body #mainNav .nav-cta{padding:10px 11px;font-size:.8125rem}
+ body #mainNav .nav-right{gap:9px}
+ body #mainNav .hamburger{padding:6px}
+ body #mainNav .nav-brand{letter-spacing:1px;font-size:18px}
+}
