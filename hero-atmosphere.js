@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const canvas=document.getElementById('heroAtmosphere');
-  const hero=canvas?.closest('#home'),toggle=hero?.querySelector('.hero-motion-toggle'),tiltButton=hero?.querySelector('.hero-tilt-toggle');
+  const hero=canvas?.closest('#home'),toggle=hero?.querySelector('.hero-motion-toggle'),tiltButton=hero?.querySelector('.hero-tilt-toggle'),status=hero?.querySelector('.hero-motion-status');
   if(!canvas||!hero||!toggle)return;
   let ctx;try{ctx=canvas.getContext('2d',{alpha:true});}catch{return;}if(!ctx)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),coarse=matchMedia('(pointer: coarse)');
@@ -22,7 +22,7 @@
   }
   const inner=ring(.83,.23,64,9),outer=ring(1.36,.09,72,5);
   let width=1,height=1,frame=0,last=0,elapsed=0,angle=0,visible=true,paused=false,light=false;
-  let pointerX=0,pointerY=0,driftX=0,driftY=0,sensorActive=false,sensorPermissionSettled=false,baseline=null,baselineAngle=null;
+  let pointerX=0,pointerY=0,driftX=0,driftY=0,sensorActive=false,sensorPermissionSettled=false,sensorStarted=false,detectTimer=0,statusTimer=0,baseline=null,baselineAngle=null;
   const phone=()=>coarse.matches||width<760;
   function position(){width=Math.max(1,hero.clientWidth);height=Math.max(1,hero.clientHeight);
     const dpr=Math.min(window.devicePixelRatio||1,phone()?1.10:1.35,1550/width,1200/height);
@@ -81,11 +81,30 @@
     }
     ctx.globalAlpha=1;
   }
+  function announce(message){
+    if(!status||!phone()||reduced.matches||paused||document.hidden)return;
+    if(status.textContent===message&&status.classList.contains('is-visible'))return;
+    clearTimeout(statusTimer);status.classList.remove('is-visible');
+    status.textContent=message;
+    // Restart the short left-to-right reveal after a meaningful state transition.
+    void status.offsetWidth;status.classList.add('is-visible');
+    statusTimer=setTimeout(()=>status.classList.remove('is-visible'),3500);
+  }
+  function detectTilt(){
+    if(!phone()||reduced.matches||paused)return;
+    if(sensorActive){announce('Tilt active');return;}
+    if(!orientationSupported){announce('Touch motion active');return;}
+    if(typeof window.DeviceOrientationEvent.requestPermission==='function'&&!sensorPermissionSettled){announce('Tilt needs permission');return;}
+    if(!sensorStarted){announce('Touch motion active');return;}
+    announce('Detecting tilt…');clearTimeout(detectTimer);
+    detectTimer=setTimeout(()=>{if(!sensorActive)announce('Touch motion active');},2500);
+  }
   function sync(){
     const animate=visible&&!document.hidden&&!paused&&!reduced.matches;
     if(animate&&!frame){last=0;frame=requestAnimationFrame(tick);}
     if(!animate&&frame){cancelAnimationFrame(frame);frame=0;last=0;}
     toggle.hidden=reduced.matches;
+    if((paused||reduced.matches||!visible)&&status)status.classList.remove('is-visible');
     if(tiltButton)tiltButton.hidden=reduced.matches||!phone()||sensorActive||sensorPermissionSettled||typeof window.DeviceOrientationEvent?.requestPermission!=='function';
   }
   function tick(now){
@@ -102,7 +121,7 @@
     frame=requestAnimationFrame(tick);
   }
   function resize(){position();draw();sync();}
-  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));const label=paused?'Resume background movement':'Pause background movement';toggle.setAttribute('aria-label',label);toggle.title=label;sync();});
+  toggle.addEventListener('click',()=>{paused=!paused;toggle.setAttribute('aria-pressed',String(paused));const label=paused?'Resume background movement':'Pause background movement';toggle.setAttribute('aria-label',label);toggle.title=label;sync();if(!paused&&phone())detectTilt();});
   hero.addEventListener('pointermove',event=>{
     if(reduced.matches||paused||(event.pointerType!=='mouse'&&sensorActive))return;
     const r=hero.getBoundingClientRect();
@@ -117,14 +136,14 @@
     if(!baseline||baselineAngle!==screenAngle){baseline={gamma:event.gamma,beta:event.beta};baselineAngle=screenAngle;}
     const x=clamp((event.gamma-baseline.gamma)/26),y=clamp((event.beta-baseline.beta)/26);
     if(screenAngle===90){pointerX=y;pointerY=-x;}else if(screenAngle===270||screenAngle===-90){pointerX=-y;pointerY=x;}else if(screenAngle===180){pointerX=-x;pointerY=-y;}else{pointerX=x;pointerY=y;}
-    sensorActive=true;sync();
+    if(!sensorActive){sensorActive=true;clearTimeout(detectTimer);announce('Tilt active');}sync();
   }
-  function startSensor(){window.addEventListener('deviceorientation',orientation,{passive:true});}
+  function startSensor(){if(sensorStarted)return;sensorStarted=true;window.addEventListener('deviceorientation',orientation,{passive:true});}
   const orientationSupported=typeof window.DeviceOrientationEvent==='function';
   if(orientationSupported&&typeof window.DeviceOrientationEvent.requestPermission!=='function')startSensor();
   if(tiltButton)tiltButton.addEventListener('click',async()=>{
     if(!orientationSupported||reduced.matches)return;
-    try{if(await window.DeviceOrientationEvent.requestPermission()==='granted'){sensorPermissionSettled=true;startSensor();tiltButton.hidden=true;tiltButton.textContent='Tilt enabled';}else{tiltButton.textContent='Tilt unavailable';}}catch{tiltButton.textContent='Tilt unavailable';}
+    try{if(await window.DeviceOrientationEvent.requestPermission()==='granted'){sensorPermissionSettled=true;startSensor();tiltButton.hidden=true;detectTilt();}else{sensorPermissionSettled=true;tiltButton.hidden=true;announce('Touch motion active');}}catch{sensorPermissionSettled=true;tiltButton.hidden=true;announce('Touch motion active');}
   });
   window.addEventListener('resize',resize,{passive:true});
   document.addEventListener('visibilitychange',sync);
@@ -133,5 +152,5 @@
   if('MutationObserver' in window)new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:.02}).observe(hero);
   if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);
-  resize();
+  resize();if(phone())detectTilt();
 })();
