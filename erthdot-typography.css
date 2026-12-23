@@ -208,3 +208,6 @@ html:not([data-theme="light"]) .stat-label{color:#a5a5a5}
   body:has(header>nav):not(:has(#mainNav)) .hero{gap:18px}
   body:has(header>nav):not(:has(#mainNav)) .hero h1{font-size:clamp(1.9rem,8vw,3rem);line-height:1.15;letter-spacing:-.02em;overflow-wrap:normal}
 }
+
+/* Prevent off-screen entrance transforms from widening the mobile layout viewport. */
+@media(max-width:900px){body .reveal-left,body .reveal-right,body .reveal{transform:none!important;opacity:1!important;transition:none!important}}
