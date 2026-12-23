@@ -42,9 +42,9 @@ function erthdotToolFor(raw){
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;}
 
-  /* GLOBAL PROTECTION — no select, no drag */
-  body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-touch-callout:none;}
-  img,video{pointer-events:none;-webkit-user-drag:none;}
+  /* Interaction and media preview */
+  body{font-family:'DM Sans',sans-serif;background:var(--black);color:var(--text);min-height:100vh;overflow-x:hidden;}
+  img{-webkit-user-drag:none;}
 
   /* LOADER */
   #loader{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .5s ease;}
@@ -196,6 +196,7 @@ function erthdotToolFor(raw){
   .empty-state{padding:48px 24px;text-align:center;color:var(--text-muted);}
   .empty-state-icon{font-size:36px;margin-bottom:12px;opacity:.3;}
   .empty-state-text{font-size:14px;}
+.workspace-panel{background:#111b16;border:1px solid #29392e;border-radius:14px;padding:20px;margin:0 0 24px;color:#e7eee9}.workspace-panel h2{font-size:20px;margin-bottom:10px}.workspace-panel h3{font-size:16px;margin:20px 0 10px}.workspace-panel p{line-height:1.5;margin:8px 0}.workspace-panel button,#clientSignOut{border:1px solid #577b65;background:#174f36;color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;margin:5px}.workspace-panel input,.workspace-panel textarea{background:#18241d;color:#fff;border:1px solid #577b65;border-radius:8px;padding:10px;margin:6px 0;width:100%;font:inherit}.workspace-panel textarea{resize:vertical}.workspace-task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #29392e}.workspace-task input{width:auto;margin:4px 0}.workspace-task span{flex:1}.workspace-task small{display:block;color:#a7beb1;margin-top:3px}.workspace-comment{margin:10px 0;padding:12px;border:1px solid #29392e;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.workspace-comment small{color:#b1c4b8}.preview-media{position:relative}.media-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;text-shadow:0 1px 2px #000;font-size:14px;font-weight:600;opacity:.7;transform:rotate(-15deg);text-align:center}.preview-upload-frame{width:100%;height:360px;border:1px solid #526658;border-radius:8px;background:white;pointer-events:none}.review-file img{display:block;width:100%;max-height:420px;object-fit:contain}.review-file{padding:12px;border:1px solid #29392e;margin:10px 0;border-radius:10px}.workspace-panel a{color:#a4e5bc}.workspace-panel[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -245,7 +246,7 @@ function erthdotToolFor(raw){
       <div class="preview-brand-name">ERTHDOT</div>
     </div>
     <div class="preview-top-right">
-      <div class="protected-notice">🔒 Protected</div>
+      <a href="/client-preview.html" style="color:var(--text)">My projects</a><button id="clientSignOut" type="button">Sign out</button><div class="protected-notice">Private workspace</div>
       <div class="preview-badge" id="statusBadge">Live Preview</div>
     </div>
   </div>
@@ -275,6 +276,8 @@ function erthdotToolFor(raw){
   </div>
 
   <div class="preview-content">
+    <section id="clientInstall" class="workspace-panel" hidden><h2>Keep your project close</h2><p>Install Erthdot Client Space for quick access to your projects. It will still require sign-in and internet access.</p><button id="clientInstallButton" type="button">Install Client Space</button><button id="clientInstallLater" type="button">Not now</button><p id="clientInstallHelp" hidden>On iPhone, open in Safari and choose Share → Add to Home Screen. On Android or PC, use your browser menu’s Install app or Add to Home screen option.</p></section>
+    <section id="clientProjects" class="workspace-panel" hidden><h2>Your projects</h2><div id="clientProjectList"></div></section>
     <div id="noteWrap" style="display:none;">
       <div class="note-card">
         <div class="note-card-label">✦ Message from your designer</div>
@@ -291,6 +294,15 @@ function erthdotToolFor(raw){
         <div class="stages-list" id="stagesList"></div>
       </div>
     </div>
+    <section id="clientWorkspace" class="workspace-panel" hidden>
+      <h2>Project workspace</h2><p id="workspaceFeed" role="status">Connecting…</p>
+      <h3>Private review files</h3><form id="reviewUpload" hidden><label>Preview title<input id="reviewCaption" maxlength="160" required></label><label>Image or self-contained HTML file<input type="file" id="reviewFile" accept="image/jpeg,image/png,image/webp,.html,.htm" required></label><button type="submit">Upload protected preview</button><p>Images are resized and visibly watermarked. HTML is a static sandboxed preview only; scripts and external assets will not load. Do not upload original production assets.</p></form><div id="reviewMedia"></div><p>Private access and watermarks deter copying. Screenshots and recording cannot be guaranteed to be blocked.</p>
+      <h3>Shared checklist <span id="checklistCount"></span></h3>
+      <form id="taskCreate" hidden><input id="taskTitle" aria-label="New task" maxlength="180" required placeholder="Add a project task"><button type="submit">Add task</button></form>
+      <details id="taskBulk" hidden><summary>Import checklist</summary><form id="taskImport"><label>Paste one task per line (up to 100)<textarea id="taskImportText" rows="6" maxlength="18000" required></textarea></label><button type="submit">Add checklist tasks</button></form></details><div id="workspaceTasks"></div>
+      <h3>Discussion & feedback</h3><div id="workspaceComments"></div>
+      <form id="workspaceCommentForm"><label for="workspaceComment">Share feedback or request a change</label><textarea id="workspaceComment" maxlength="1500" required rows="4"></textarea><button type="submit">Send comment</button></form>
+    </section>
     <div id="emptyWrap" class="empty-state" style="display:none;">
       <div class="empty-state-icon">◈</div>
       <div class="empty-state-text">Your designer is still preparing this preview.<br>Check back shortly.</div>
@@ -323,57 +335,9 @@ function erthdotToolFor(raw){
 // CONTENT PROTECTION
 // ══════════════════════════════════════════════
 
-// Block right-click context menu on entire page
-document.addEventListener('contextmenu', e => e.preventDefault());
-
-// Block drag on everything
-document.addEventListener('dragstart', e => e.preventDefault());
-
-// Block keyboard shortcuts
-document.addEventListener('keydown', e => {
-  const ctrl = e.ctrlKey || e.metaKey;
-  // Ctrl+S (save), Ctrl+U (source), Ctrl+P (print), Ctrl+A (select all), Ctrl+C (copy)
-  if (ctrl && ['s','u','p','a','c'].includes(e.key.toLowerCase())) {
-    e.preventDefault(); return false;
-  }
-  // F12 dev tools
-  if (e.key === 'F12') { e.preventDefault(); return false; }
-  // Ctrl+Shift+I/J/C (dev tools)
-  if (ctrl && e.shiftKey && ['i','j','c'].includes(e.key.toLowerCase())) {
-    e.preventDefault(); return false;
-  }
-  // PrintScreen — blur the page for half a second
-  if (e.key === 'PrintScreen') {
-    document.getElementById('app').style.filter = 'blur(24px) brightness(0.2)';
-    setTimeout(() => document.getElementById('app').style.filter = '', 600);
-  }
-});
-
-// Block print (Ctrl+P or browser File > Print)
-window.addEventListener('beforeprint', () => { document.body.style.visibility = 'hidden'; });
-window.addEventListener('afterprint',  () => { document.body.style.visibility = '';       });
-
-// Blur when tab is hidden (screenshot tools, screen recording pause frames)
-document.addEventListener('visibilitychange', () => {
-  const app = document.getElementById('app');
-  if (!app) return;
-  if (document.hidden) {
-    app.style.filter = 'blur(20px) brightness(0.1)';
-  } else {
-    setTimeout(() => app.style.filter = '', 200);
-  }
-});
-
-// Block long-press save on iOS (images / background divs)
-document.addEventListener('touchstart', e => {
-  if (e.target.classList.contains('item-img-bg') ||
-      e.target.classList.contains('item-img-shield') ||
-      e.target.tagName === 'IMG') {
-    e.preventDefault();
-  }
-}, { passive: false });
-
-
+// A browser cannot prevent screen captures or saving. Restrict casual media actions only.
+document.addEventListener('contextmenu',e=>{if(e.target.closest('.preview-media'))e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(e.target.closest('.preview-media'))e.preventDefault();});
 // ══════════════════════════════════════════════
 // DATA LOAD — Firestore
 // ══════════════════════════════════════════════
@@ -382,6 +346,8 @@ const previewId = new URLSearchParams(location.search).get('id');
 function previewState(title,detail,canSignIn=false){
   document.getElementById('loader').classList.add('out');
   document.getElementById('app').style.display='none';
+  for(const id of ['itemsGrid','stagesList','workspaceTasks','workspaceComments','reviewMedia'])document.getElementById(id)?.replaceChildren();
+  for(const id of ['noteText','heroClientName','heroProjectName','metaBalance'])document.getElementById(id).textContent='';
   document.getElementById('notFound').style.display='flex';
   document.querySelector('.nf-title').textContent=title;
   document.querySelector('.nf-body').textContent=detail;
@@ -390,6 +356,9 @@ function previewState(title,detail,canSignIn=false){
 }
 window.previewState=previewState;
 window.renderAuthorizedPreview=function(p){
+  for(const id of ['itemsGrid','stagesList'])document.getElementById(id).replaceChildren();
+  for(const id of ['noteWrap','itemsWrap','stagesWrap','emptyWrap','metaBalanceWrap'])document.getElementById(id).style.display='none';
+  document.getElementById('metaStage').textContent='—';document.getElementById('statusBadge').textContent='Live Preview';document.getElementById('statusBadge').removeAttribute('style');
   document.getElementById('loader').classList.add('out');
   document.getElementById('notFound').style.display='none';
   document.getElementById('app').style.removeProperty('display');
@@ -481,15 +450,15 @@ function buildCard(item) {
     const image=document.createElement('img');
     image.src=url; image.alt=caption; image.loading='lazy'; image.referrerPolicy='no-referrer';
     image.style.cssText='width:100%;max-height:360px;object-fit:contain;display:block';
-    card.append(image);
+    const wrap=document.createElement('div');wrap.className='preview-media';image.draggable=false;wrap.append(image);const mark=document.createElement('span');mark.className='media-watermark';mark.textContent='ERTHDOT · PRIVATE REVIEW · '+document.getElementById('heroClientName').textContent;wrap.append(mark);card.append(wrap);
   }else if(url&&item.type==='video'){
     const player=document.createElement('video');
-    player.src=url;player.controls=true;player.preload='metadata';
+    player.src=url;player.controls=true;player.controlsList='nodownload noremoteplayback';player.disablePictureInPicture=true;player.preload='metadata';
     player.style.cssText='width:100%;max-height:300px';
     card.append(player);
   }else if(url){
     const link=document.createElement('a');
-    link.href=url;link.textContent='Open attachment';link.target='_blank';link.rel='noopener noreferrer';
+    link.href=url;link.textContent=item.type==='website'?'Open website preview':'Open attachment';link.target='_blank';link.rel='noopener noreferrer';
     link.className='item-link-wrap';card.append(link);
   }
   const footer=document.createElement('div');
@@ -533,9 +502,14 @@ document.addEventListener('keydown', e => {
 
 <script src="studio-client-invites.js"></script>
 <script type="module">
-  import { app, observe, signIn, signInGoogle, signOut, registerPreviewClient, sendPreviewVerification, refreshPreviewAccount } from './studio-auth.js';
-  import { getFirestore, doc, getDocFromServer, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+  import { app, observe, isAdmin, signIn, signInGoogle, signOut, registerPreviewClient, sendPreviewVerification, refreshPreviewAccount } from './studio-auth.js';
+  import { getFirestore, doc, getDocFromServer, writeBatch, collection, getDocsFromServer, query, where, limit, orderBy, onSnapshot, addDoc, serverTimestamp, runTransaction, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
   const db=getFirestore(app), code=window.previewCode, out=window.previewState;
+  const api={doc,collection,query,where,limit,orderBy,onSnapshot,addDoc,serverTimestamp,runTransaction,deleteDoc,writeBatch};
+  let closeWorkspace=()=>{},closeProject=()=>{};
+  const room=await import('./studio-client-workspace.js');
+  document.getElementById('clientSignOut').onclick=()=>signOut();
+  room.setUpInstall();
   const form=document.getElementById('previewSignIn');
   const extra=document.getElementById('previewAccountOptions');
   const google=document.getElementById('previewGoogle');
@@ -602,14 +576,25 @@ document.addEventListener('keydown', e => {
   }));
   async function showPreview(user){
     const attempt=++generation;
+    closeWorkspace();closeProject();closeWorkspace=()=>{};closeProject=()=>{};
+    document.getElementById('clientProjects').hidden=true;document.getElementById('clientWorkspace').hidden=true;
     account=user;
-    if(!studioClientInvites.validId(code)){out('Project code required','Open the link from Erthdot or enter your project code on the homepage.');extra.hidden=true;return;}
+    if(code && !studioClientInvites.validId(code)){out('Project code required','Open the link from Erthdot or enter your project code on the homepage.');extra.hidden=true;return;}
     if(!user){
       out(key?'Accept your private project invite':'Sign in to see your project',key?'Use the email address you gave Erthdot. If you don’t have an account, sign in with Google or create one below.':'Use the account Erthdot assigned to this preview.',true);
       notice.textContent='';showControls(false);return;
     }
     out('Loading your project','Checking access.');
     extra.hidden=true;
+    if(!code){try{
+      const list=await getDocsFromServer(query(collection(db,'previews'),where('clientUid','==',user.uid),where('published','==',true),limit(50)));
+      if(attempt!==generation)return;
+      room.showProjects(list);
+      document.getElementById('notFound').style.display='none';document.getElementById('app').style.display='flex';document.querySelector('.preview-hero').hidden=true;
+      room.offerInstall();
+    }catch{out('Projects unavailable','Sign in with your verified account and try again.');showControls(true);}
+      return;
+    }
     const ref=doc(db,'previews',code);
     try {
       let snap;
@@ -626,9 +611,14 @@ document.addEventListener('keydown', e => {
         snap=await getDocFromServer(ref);
       }
       if(attempt!==generation)return;
-      if(!snap.exists()||snap.data().published!==true){out('Preview not available','Check the project code or contact Erthdot.');showControls(true);return;}
+      const owner=await isAdmin(user);
+      if(attempt!==generation)return;
+      if(!snap.exists()||snap.data().archived===true||(!owner&&snap.data().published!==true)){out('Preview not available','Check the project code or contact Erthdot.');showControls(true);return;}
       if(key){key=null;history.replaceState(null,'',location.pathname+location.search);}
       window.renderAuthorizedPreview(snap.data());
+      room.offerInstall();
+      closeWorkspace=room.openWorkspace(db,api,code,user,owner);
+      closeProject=onSnapshot(ref,{includeMetadataChanges:true},next=>{if(attempt!==generation||next.metadata.fromCache)return;if(!next.exists()||next.data().archived===true||(!owner&&next.data().published!==true)){closeWorkspace();out('Project not available','Ask Erthdot for access.');showControls(true);return;}window.renderAuthorizedPreview(next.data());},()=>{closeWorkspace();out('Project unavailable','Your access may have changed. Sign in again.');showControls(true);});
     }catch(error){
       if(attempt!==generation)return;
       out(error.code==='permission-denied'?'Preview not available':'Preview temporarily unavailable',

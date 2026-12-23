@@ -15,7 +15,7 @@
     'Erthdot | Quotation '+quoteNo(id),'Client: '+q.client,'Service: '+q.service,
     ...(q.validUntil ? ['Valid until: '+q.validUntil] : []),'',
     ...q.items.map(l=>l.description+' × '+l.quantity+' @ '+money(l.unitCents)+' = '+money(l.quantity*l.unitCents)),
-    '', 'Quoted total: '+money(total(q.items)), ...(q.notes?['','Notes: '+q.notes]:[])
+    '', 'Quoted total: '+money(total(q.items)), ...(q.notes?['','Notes: '+q.notes]:[]),'','Payment terms: 50% deposit required before work commences ('+money(Math.ceil(total(q.items)/2))+').','Airtel Money: +260 971 009 632'
   ].join('\n');
   function validate(q) {
     return (q.client.length>=1 && q.client.length<=120 && q.service.length>=1 && q.service.length<=120 &&

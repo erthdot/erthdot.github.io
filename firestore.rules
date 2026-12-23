@@ -4,7 +4,7 @@ service cloud.firestore {
     function verified() { return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email is string; }
     function admin() { return verified() && exists(/databases/$(database)/documents/studioAccess/owner) && request.auth.token.email.lower() in get(/databases/$(database)/documents/studioAccess/owner).data.emails; }
     function assigned() { return verified() && resource.data.published == true && resource.data.clientUid == request.auth.uid; }
-    function unassigned() { return resource.data.published == false && (!('clientUid' in resource.data) || resource.data.clientUid == ''); }
+    function unassigned() { return resource.data.published == false && (!('archived' in resource.data) || resource.data.archived != true) && (!('clientUid' in resource.data) || resource.data.clientUid == ''); }
     function inviteValid(i) { return verified() && i.email == request.auth.token.email.lower() && i.createdAt is timestamp && i.createdAt <= request.time && request.time < i.createdAt + duration.value(7,'d') && !('acceptedBy' in i); }
     function claimPreview(id) {
       let invite = get(/databases/$(database)/documents/previewInvites/$(id)).data;
@@ -14,14 +14,41 @@ service cloud.firestore {
     function claimInvitation(id) {
       let oldPreview = get(/databases/$(database)/documents/previews/$(id)).data;
       let afterPreview = getAfter(/databases/$(database)/documents/previews/$(id)).data;
-      return inviteValid(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acceptedBy','proof']) && request.resource.data.acceptedBy == request.auth.uid && request.resource.data.proof == resource.data.token && oldPreview.published == false && (!('clientUid' in oldPreview) || oldPreview.clientUid == '') && afterPreview.published == true && afterPreview.clientUid == request.auth.uid;
+      return inviteValid(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acceptedBy','proof']) && request.resource.data.acceptedBy == request.auth.uid && request.resource.data.proof == resource.data.token && oldPreview.published == false && (!('archived' in oldPreview) || oldPreview.archived != true) && (!('clientUid' in oldPreview) || oldPreview.clientUid == '') && afterPreview.published == true && afterPreview.clientUid == request.auth.uid;
     }
     match /studioAccess/owner { allow get: if admin(); allow list, create, update, delete: if false; }
     match /previews/{id} {
-      allow get: if admin() || assigned(); allow list: if admin();
+      allow get: if admin() || assigned(); allow list: if admin() || (assigned() && request.query.limit != null && request.query.limit <= 50);
       allow create: if admin() && request.resource.data.published == false;
       allow update: if (admin() && (request.resource.data.published == false || (request.resource.data.published == true && request.resource.data.clientUid is string && request.resource.data.clientUid.size() > 0 && request.resource.data.clientUid.size() <= 128))) || claimPreview(id);
       allow delete: if admin();
+    }
+    function workspaceMember(id) {
+      let p = get(/databases/$(database)/documents/previews/$(id)).data;
+      return verified() && p.published == true && p.clientUid == request.auth.uid && (!('archived' in p) || p.archived != true);
+    }
+    function activeWorkspace(id) {
+      return exists(/databases/$(database)/documents/previews/$(id)) && (admin() || workspaceMember(id));
+    }
+    match /previews/{id}/comments/{commentId} {
+      allow get: if activeWorkspace(id);
+      allow list: if activeWorkspace(id) && request.query.limit != null && request.query.limit <= 100;
+      allow create: if activeWorkspace(id) && request.resource.data.keys().hasOnly(['text','authorUid','createdAt','role']) && request.resource.data.keys().hasAll(['text','authorUid','createdAt','role']) && request.resource.data.text is string && request.resource.data.text.size()>0 && request.resource.data.text.size()<=1500 && request.resource.data.authorUid==request.auth.uid && request.resource.data.createdAt==request.time && request.resource.data.role==(admin()?'Erthdot':'Client');
+      allow update, delete: if false;
+    }
+    match /previews/{id}/tasks/{taskId} {
+      allow get: if activeWorkspace(id);
+      allow list: if activeWorkspace(id) && request.query.limit != null && request.query.limit <= 100;
+      allow create: if admin() && activeWorkspace(id) && request.resource.data.keys().hasOnly(['title','done','createdAt','updatedAt','updatedBy']) && request.resource.data.keys().hasAll(['title','done','createdAt','updatedAt','updatedBy']) && request.resource.data.title is string && request.resource.data.title.size()>0 && request.resource.data.title.size()<=180 && request.resource.data.done==false && request.resource.data.createdAt==request.time && request.resource.data.updatedAt==request.time && request.resource.data.updatedBy=='Erthdot';
+      allow update: if activeWorkspace(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['done','updatedAt','updatedBy']) && request.resource.data.done is bool && request.resource.data.updatedAt==request.time && request.resource.data.updatedBy==(admin()?'Erthdot':'Client');
+      allow delete: if admin() && activeWorkspace(id);
+    }
+    match /previews/{id}/reviewMedia/{mediaId} {
+      allow get: if activeWorkspace(id);
+      allow list: if activeWorkspace(id) && request.query.limit != null && request.query.limit <= 12;
+      allow create: if admin() && activeWorkspace(id) && request.resource.data.keys().hasOnly(['kind','caption','content','createdAt']) && request.resource.data.keys().hasAll(['kind','caption','content','createdAt']) && request.resource.data.caption is string && request.resource.data.caption.size()>0 && request.resource.data.caption.size()<=160 && request.resource.data.content is string && request.resource.data.createdAt==request.time && ((request.resource.data.kind=='image' && request.resource.data.content.size()<=500000) || (request.resource.data.kind=='html' && request.resource.data.content.size()<=150000));
+      allow update: if false;
+      allow delete: if admin() && activeWorkspace(id);
     }
     match /previewInvites/{id} {
       allow get, list, delete: if admin();
