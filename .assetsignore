@@ -1,0 +1,24 @@
+# Wrangler packages these files as server-side code, not public assets.
+_worker.js
+board.js
+server/
+wrangler.jsonc
+wrangler.toml
+wrangler.json
+firestore.rules
+
+# Repository metadata, internal notes, old backups and local tooling.
+.git/
+.github/
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+*.log
+*.test.js
+*.test.cjs
+*.test.mjs
+PRIVATE-LINK.txt
+backup*.html
+README-DEPLOY.md
+ERTHDOT-SEO-GUIDE.md
