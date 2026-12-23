@@ -14,7 +14,8 @@
    const token=await current.getIdToken();
    const response=await fetch(ENDPOINT+'?period='+encodeURIComponent(period),{headers:{Authorization:'Bearer '+token},cache:'no-store',signal:AbortSignal.timeout(15000)});
    const result=await response.json();
-   if(!response.ok||!Number.isFinite(result.visits)||!Number.isFinite(result.views)||result.period!==period)throw Error('No report');
+   if(!response.ok){const message=typeof result.error==='string'?result.error:'Visitor statistics request failed.';throw Error(message+' (HTTP '+response.status+')');}
+   if(!Number.isFinite(result.visits)||!Number.isFinite(result.views)||result.period!==period)throw Error('Visitor report was incomplete.');
    if(mine!==request||user!==current)return;
    el('studioVisitorCount').textContent=fmt.format(result.visits);
    el('studioVisitorViews').textContent=fmt.format(result.views);
@@ -22,7 +23,7 @@
    const stamp=new Intl.DateTimeFormat('en-ZM',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Lusaka'}).format(new Date(result.until));
    status.textContent=result.views===0?'No recorded page views yet. New data may take time to arrive.':'Updated '+stamp+' · Zambia time · estimated aggregates';
    report.hidden=false;last=Date.now();
-  }catch{if(mine===request&&user===current){status.textContent='Statistics could not load. Use the Cloudflare report or try again.';report.hidden=true;}}
+  }catch(error){if(mine===request&&user===current){const detail=typeof error?.message==='string'&&error.message.length<200?error.message:'Statistics could not load.';status.textContent=detail+' Open the Cloudflare report or try again.';report.hidden=true;}}
   finally{if(mine===request){pending=false;button.disabled=false;}}
  }
  window.studioVisitorMetrics={authorize(u){reset();user=u;},reset,open(){void refresh()},refresh(){void refresh(true)},changePeriod(){request++;pending=false;last=0;void refresh(true)}};

@@ -49,11 +49,12 @@ export async function handleVisitorMetrics(req,env,fetcher=fetch,now=Date.now())
   const until=new Date(now).toISOString().replace(/\.\d{3}Z$/,'Z');
   const since=new Date(now-PERIODS[period]*HOUR).toISOString().replace(/\.\d{3}Z$/,'Z');
   const cf=await fetcher(GRAPHQL,{method:'POST',headers:{Authorization:'Bearer '+env.CF_WEB_ANALYTICS_READ_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({query:queryFor(since,until)}),signal:AbortSignal.timeout(10000),redirect:'error',cache:'no-store'});
-  if(!cf.ok)return reply({error:'Cloudflare statistics are temporarily unavailable.'},503,origin);
+  if(!cf.ok)return reply({error:cf.status===401||cf.status===403?'Cloudflare rejected the read-only analytics credential.':'Cloudflare statistics are temporarily unavailable.'},503,origin);
   const result=await cf.json();
   const account=result.data?.viewer?.accounts?.[0];
   // GraphQL can return HTTP 200 with errors; never present that as zero.
-  if(result.errors?.length||!account||!Array.isArray(account.total)||account.total.length>1)return reply({error:'Cloudflare statistics are temporarily unavailable.'},503,origin);
+  if(result.errors?.length){const reasons=result.errors.map(e=>String(e.message||'')).join(' ').toLowerCase();const detail=/cannot query|unknown (?:argument|field)|does not exist|invalid (?:value|argument)|expected type/.test(reasons)?'Cloudflare report schema did not match.':/permission|not authorized|not have access|unauthorized/.test(reasons)?'Cloudflare did not authorize this analytics dataset.':/duration|too old|older than|date range|date.*range|period/.test(reasons)?'Cloudflare does not support this report range.':'Cloudflare returned an analytics query error.';return reply({error:detail},503,origin);}
+  if(!account||!Array.isArray(account.total)||account.total.length>1)return reply({error:'Cloudflare returned an incomplete analytics report.'},503,origin);
   const total=account.total[0];
   const output={source:'Cloudflare Web Analytics',period,since,until,views:total?number(total.count):0,visits:total?number(total.sum?.visits):0,
    pages:rows(account.pages,'requestPath','Unknown'),countries:rows(account.countries,'countryName','Unknown'),referrers:rows(account.referrers,'refererHost','Direct / unknown')};
