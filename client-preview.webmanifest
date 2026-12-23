@@ -1,0 +1,10 @@
+{
+  "name":"Erthdot Client Preview",
+  "short_name":"Erthdot",
+  "start_url":"/client-preview.html",
+  "scope":"/",
+  "display":"standalone",
+  "background_color":"#090909",
+  "theme_color":"#090909",
+  "icons":[{"src":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]
+}

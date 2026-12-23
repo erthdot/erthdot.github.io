@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
@@ -10,9 +11,7 @@
    "Root Sisters" and "root-sisters" all match). Add a new tool = add one line.
    Keep this block identical in index.html and client-preview.html. */
 var ERTHDOT_TOOLS = {
-  'CAREANNE': '/careanne',
-  'ROOTSISTERS': 'colorways.html',
-  'PVEKZ6W': 'colorways.html'   /* private link: client-preview.html?id=PV-EKZ6W */
+  'ROOTSISTERS': 'colorways.html'
 };
 function erthdotToolFor(raw){
   if(!raw) return null;
@@ -30,13 +29,10 @@ function erthdotToolFor(raw){
 <meta name="theme-color" content="#090909">
 
 <!-- INSTALLABLE SHORTCUT — one per client -->
-<!-- The manifest below is generated dynamically per project (see _worker.js).
-     When a client opens this link and taps "Add to Home Screen" / installs
-     the app prompt, the icon that lands on their phone opens THEIR project
-     directly — no ID entry, no landing page. iOS reads apple-mobile-web-app-*
-     meta tags (set by JS below once we know the project ID); Android/Chrome
-     reads the manifest link (also set dynamically below). -->
-<link rel="manifest" id="dynManifest">
+
+<link rel="manifest" href="/client-preview.webmanifest">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" id="appleTitleMeta" content="Erthdot Project">
@@ -224,7 +220,20 @@ function erthdotToolFor(raw){
     <div class="nf-reason"><span class="nf-reason-dot">▸</span><span>You're on a different device or browser from before</span></div>
   </div>
   <a class="nf-cta" href="index.html">← Back to Erthdot</a>
-  <div class="nf-support">Need help? Contact your designer directly</div>
+  <div class="nf-support"><a href="https://wa.me/260971009632" rel="noreferrer">Contact Erthdot on WhatsApp</a></div>
+  <form id="previewSignIn" hidden>
+    <label>Email <input id="previewEmail" type="email" autocomplete="username" required></label>
+    <label>Password <input id="previewPassword" type="password" autocomplete="current-password" required></label>
+    <button type="submit">Sign in</button>
+  </form>
+  <div id="previewAccountOptions" hidden style="margin:12px 0">
+    <button id="previewGoogle" type="button">Continue with Google</button>
+    <button id="previewRegister" type="submit" form="previewSignIn" hidden>Create account</button>
+    <button id="previewSwitch" type="button" hidden>Use another account</button>
+    <button id="previewVerify" type="button" hidden>Send verification email</button>
+    <button id="previewRefresh" type="button" hidden>I’ve verified my email</button>
+    <p id="previewAccountMessage" role="status"></p>
+  </div>
 </div>
 
 <!-- MAIN APP -->
@@ -370,51 +379,26 @@ document.addEventListener('touchstart', e => {
 // ══════════════════════════════════════════════
 const previewId = new URLSearchParams(location.search).get('id');
 
-// Point the installable-app manifest at THIS project so "Add to Home Screen" /
-// the browser install prompt creates a shortcut that opens straight to it.
-if (previewId) {
-  const manifestLink = document.getElementById('dynManifest');
-  if (manifestLink) manifestLink.setAttribute('href', `/client-manifest.json?id=${encodeURIComponent(previewId)}`);
-  const appleTitle = document.getElementById('appleTitleMeta');
-  if (appleTitle) appleTitle.setAttribute('content', `${previewId} — Erthdot`);
-}
-
-// Register a lightweight service worker so Chrome/Android treats this as an
-// installable app (required for the "Add to Home Screen" install prompt).
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(() => {});
-}
-
-function showNotFound() {
+function previewState(title,detail,canSignIn=false){
   document.getElementById('loader').classList.add('out');
-  document.getElementById('notFound').style.display = 'flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('notFound').style.display='flex';
+  document.querySelector('.nf-title').textContent=title;
+  document.querySelector('.nf-body').textContent=detail;
+  document.querySelector('.nf-reasons').hidden=true;
+  document.getElementById('previewSignIn').hidden=!canSignIn;
 }
-
-async function loadAndRender() {
-  const fill = document.getElementById('loaderFill');
-  fill.style.width = '70%';
-  if (!previewId) { showNotFound(); return; }
-  try {
-    const { doc, getDoc } = window.__firestoreAPI;
-    const snap = await getDoc(doc(window.__firestoreDb, 'previews', previewId));
-    fill.style.width = '100%';
-    setTimeout(() => {
-      document.getElementById('loader').classList.add('out');
-      if (!snap.exists()) { showNotFound(); return; }
-      const p = { id: snap.id, ...snap.data() };
-      if (!p.published) { showNotFound(); return; }
-      renderPreview(p);
-    }, 400);
-  } catch(e) {
-    console.error('Firestore fetch failed', e);
-    showNotFound();
-  }
-}
-
-window.addEventListener('firestoreReady', loadAndRender);
-
-  document.getElementById('notFound').style.display = 'flex';
-}
+window.previewState=previewState;
+window.renderAuthorizedPreview=function(p){
+  document.getElementById('loader').classList.add('out');
+  document.getElementById('notFound').style.display='none';
+  document.getElementById('app').style.removeProperty('display');
+  renderPreview(p);
+};
+window.previewCode=previewId;
+setTimeout(()=>{
+  if(!window.previewAuthReady) previewState('Preview temporarily unavailable','Try again later or contact Erthdot.');
+},8000);
 
 // ══════════════════════════════════════════════
 // RENDER
@@ -468,7 +452,7 @@ function renderPreview(p) {
       const el = document.createElement('div');
       el.className = 'stage-item';
       const lbl = s.status === 'done' ? '✓ Complete' : s.status === 'active' ? '▶ In progress' : '○ Upcoming';
-      el.innerHTML = `<div class="stage-dot ${s.status}"></div><div><div class="stage-name">${esc(s.name)}</div><div class="stage-status">${lbl}</div></div>`;
+      el.innerHTML = `<div class="stage-dot ${s.status==="active"?"active":s.status==="done"?"done":"pending"}"></div><div><div class="stage-name">${esc(s.name)}</div><div class="stage-status">${lbl}</div></div>`;
       list.appendChild(el);
     });
     document.getElementById('stagesWrap').style.display = '';
@@ -482,78 +466,34 @@ function renderPreview(p) {
 // ══════════════════════════════════════════════
 // CARD BUILDER
 // ══════════════════════════════════════════════
+function safePreviewURL(input){
+  try{
+    const url=new URL(String(input||''),location.origin);
+    return url.protocol==='https:'&&!url.username&&!url.password ? url.href : '';
+  }catch{return '';}
+}
 function buildCard(item) {
-  const card = document.createElement('div');
-  card.className = 'preview-item';
-
-  const tagClass = {image:'tag-image',video:'tag-video',link:'tag-link',website:'tag-website',pdf:'tag-pdf'}[item.type]||'tag-link';
-  const tagLabel = {image:'Image',video:'Video',link:'Link',website:'Website',pdf:'PDF'}[item.type]||'Link';
-  let media = '';
-
-  if (item.type === 'image') {
-    // Use CSS background-image — browser save-image menu saves a blank div, not the picture
-    const u = item.url.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-    media = `
-      <div class="item-img-wrap" onclick="openLb('${u}')">
-        <div class="item-img-bg" style="background-image:url('${u}');"></div>
-        <div class="item-img-shield" onclick="openLb('${u}')"></div>
-        <div class="item-img-overlay"><div class="item-zoom-icon">⤢</div></div>
-      </div>`;
-
-  } else if (item.type === 'video') {
-    // controlsList="nodownload" removes the browser's download button
-    // disablePictureInPicture stops PiP mode
-    // The shield div covers the video visual area, blocking right-click on the frame
-    media = `
-      <div class="item-video-wrap">
-        <video controls preload="metadata"
-          controlsList="nodownload nofullscreen noremoteplayback"
-          disablePictureInPicture
-          style="width:100%;max-height:300px;display:block;object-fit:contain;">
-          <source src="${esc(item.url)}">
-        </video>
-        <div class="item-video-shield"></div>
-      </div>`;
-
-  } else if (item.type === 'pdf') {
-    // #toolbar=0 hides the Chrome PDF toolbar (download button)
-    // navpanes=0 hides side panel; view=FitH scales to width
-    const src = esc(item.url) + '#toolbar=0&navpanes=0&scrollbar=1&view=FitH';
-    media = `
-      <div class="item-pdf-wrap">
-        <iframe src="${src}" loading="lazy" title="${esc(item.caption||'PDF')}"></iframe>
-      </div>`;
-
-  } else if (item.type === 'website') {
-    // Inline preview iframe (sandboxed) + fullscreen button
-    // Fullscreen overlay loads the site without showing folder listings
-    const u = esc(item.url);
-    const cap = esc(item.caption || 'Website Preview');
-    media = `
-      <div class="item-website-wrap">
-        <iframe src="${u}" loading="lazy"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-          title="${cap}"></iframe>
-        <button class="item-website-btn" onclick="openWs('${u}','${cap}')">⤢ Full View</button>
-      </div>`;
-
-  } else if (item.type === 'link') {
-    media = `
-      <a class="item-link-wrap" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">
-        <div class="item-link-icon">🔗</div>
-        <div class="item-link-body">
-          <div class="item-link-title">${esc(item.caption||item.url)}</div>
-          <div class="item-link-url">${esc(item.url)}</div>
-        </div>
-        <div class="item-link-arrow">↗</div>
-      </a>`;
+  const card=document.createElement('div');
+  card.className='preview-item';
+  const url=safePreviewURL(item.url);
+  const caption=String(item.caption||'Project attachment');
+  if(url&&item.type==='image'){
+    const image=document.createElement('img');
+    image.src=url; image.alt=caption; image.loading='lazy'; image.referrerPolicy='no-referrer';
+    image.style.cssText='width:100%;max-height:360px;object-fit:contain;display:block';
+    card.append(image);
+  }else if(url&&item.type==='video'){
+    const player=document.createElement('video');
+    player.src=url;player.controls=true;player.preload='metadata';
+    player.style.cssText='width:100%;max-height:300px';
+    card.append(player);
+  }else if(url){
+    const link=document.createElement('a');
+    link.href=url;link.textContent='Open attachment';link.target='_blank';link.rel='noopener noreferrer';
+    link.className='item-link-wrap';card.append(link);
   }
-
-  card.innerHTML = media + `
-    <div class="item-footer">
-      <div class="item-caption">${esc(item.caption||'')}</div>
-      <div class="item-type-tag ${tagClass}">${tagLabel}</div>
-    </div>`;
+  const footer=document.createElement('div');
+  footer.className='item-footer';footer.textContent=caption;card.append(footer);
   return card;
 }
 
@@ -591,24 +531,112 @@ document.addEventListener('keydown', e => {
 });
 </script>
 
-<!-- FIREBASE MODULE -->
+<script src="studio-client-invites.js"></script>
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-  const app = initializeApp({
-    apiKey:            "AIzaSyCyuxzP6OcMNi7MW9cua9ZspvJzAcW-Pjc",
-    authDomain:        "erthdot26-website.firebaseapp.com",
-    projectId:         "erthdot26-website",
-    storageBucket:     "erthdot26-website.firebasestorage.app",
-    messagingSenderId: "597989992823",
-    appId:             "1:597989992823:web:2f5704da8f7e52c0715972"
+  import { app, observe, signIn, signInGoogle, signOut, registerPreviewClient, sendPreviewVerification, refreshPreviewAccount } from './studio-auth.js';
+  import { getFirestore, doc, getDocFromServer, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+  const db=getFirestore(app), code=window.previewCode, out=window.previewState;
+  const form=document.getElementById('previewSignIn');
+  const extra=document.getElementById('previewAccountOptions');
+  const google=document.getElementById('previewGoogle');
+  const register=document.getElementById('previewRegister');
+  const refresh=document.getElementById('previewRefresh');
+  const verify=document.getElementById('previewVerify');
+  const switchAccount=document.getElementById('previewSwitch');
+  const password=document.getElementById('previewPassword');
+  const email=document.getElementById('previewEmail');
+  const notice=document.getElementById('previewAccountMessage');
+  let key=new URLSearchParams(location.hash.slice(1)).get('invite');
+  if(!studioClientInvites.validToken(key))key=null;
+  let generation=0, account=null, registration=false, busy=false;
+  window.previewAuthReady=true;
+  function showControls(signedIn,checkingVerification=false){
+    extra.hidden=false;
+    google.hidden=!key && signedIn;
+    if (signedIn) google.hidden=true;
+    register.hidden=!key||signedIn;
+    switchAccount.hidden=!signedIn;
+    refresh.hidden=!checkingVerification;
+    verify.hidden=!checkingVerification;
+  }
+  async function authenticate(handler){
+    if(busy)return;
+    busy=true; notice.textContent='';
+    try{await handler();}
+    catch(error){
+      notice.textContent=error.code==='auth/email-already-in-use'
+        ?'This email already has an account. Sign in instead.'
+        : 'Could not finish signing in. Check the account details or use your regular browser rather than the WhatsApp browser.';
+    }finally{busy=false;password.value='';}
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const create=event.submitter===register;
+    if(create&&!key)return;
+    if(create&&password.value.length<6){notice.textContent='Choose a password with at least 6 characters.';return;}
+    authenticate(async()=>{
+      if(!create){await signIn(email.value.trim(),password.value);return;}
+      registration=true;
+      try {
+        const user=await registerPreviewClient(email.value.trim(),password.value);
+        await sendPreviewVerification(user,location.href.split('#')[0]);
+        notice.textContent='Verification email sent. Open it, then return to this invitation and tap I’ve verified my email.';
+      } catch(error){
+        if(account&&!account.emailVerified){notice.textContent='Could not send the verification email. Try Send verification email below.';return;}
+        throw error;
+      } finally {registration=false;}
+    });
   });
-
-  window.__firestoreDb  = getFirestore(app);
-  window.__firestoreAPI = { doc, getDoc };
-  // Signal to the regular script that Firestore is ready
-  window.dispatchEvent(new Event("firestoreReady"));
+  google.addEventListener('click',()=>authenticate(signInGoogle));
+  switchAccount.addEventListener('click',()=>authenticate(signOut));
+  verify.addEventListener('click',()=>authenticate(async()=>{
+    if(!account||registration)return;
+    await sendPreviewVerification(account,location.href.split('#')[0]);
+    notice.textContent='Verification email sent. Return here after verifying.';
+  }));
+  refresh.addEventListener('click',()=>authenticate(async()=>{
+    if(!account)return;
+    const user=await refreshPreviewAccount(account);
+    if(user.emailVerified)await showPreview(user);
+    else notice.textContent='Your email is not verified yet. Check your inbox and spam folder.';
+  }));
+  async function showPreview(user){
+    const attempt=++generation;
+    account=user;
+    if(!studioClientInvites.validId(code)){out('Project code required','Open the link from Erthdot or enter your project code on the homepage.');extra.hidden=true;return;}
+    if(!user){
+      out(key?'Accept your private project invite':'Sign in to see your project',key?'Use the email address you gave Erthdot. If you don’t have an account, sign in with Google or create one below.':'Use the account Erthdot assigned to this preview.',true);
+      notice.textContent='';showControls(false);return;
+    }
+    out('Loading your project','Checking access.');
+    extra.hidden=true;
+    const ref=doc(db,'previews',code);
+    try {
+      let snap;
+      try{snap=await getDocFromServer(ref);}
+      catch(error){
+        if(error.code!=='permission-denied'||!key)throw error;
+        if(attempt!==generation)return;
+        if(!user.emailVerified){
+          out('Verify your email','Check your inbox, then return to this invitation.');
+          showControls(true,true);return;
+        }
+        try {await studioClientInvites.claim(db,{doc,writeBatch},code,key,user.uid);}
+        catch(claimError){if(claimError.code!=='permission-denied')throw claimError;}
+        snap=await getDocFromServer(ref);
+      }
+      if(attempt!==generation)return;
+      if(!snap.exists()||snap.data().published!==true){out('Preview not available','Check the project code or contact Erthdot.');showControls(true);return;}
+      if(key){key=null;history.replaceState(null,'',location.pathname+location.search);}
+      window.renderAuthorizedPreview(snap.data());
+    }catch(error){
+      if(attempt!==generation)return;
+      out(error.code==='permission-denied'?'Preview not available':'Preview temporarily unavailable',
+        error.code==='permission-denied'?(key?'This invite may be expired, revoked, or for a different email. Switch accounts or ask Erthdot for a new link.':'This account does not have access. Switch accounts or contact Erthdot.'):'Try again shortly or contact Erthdot on WhatsApp.');
+      showControls(true);
+    }
+  }
+  observe(showPreview);
 </script>
 </body>
 </html>
