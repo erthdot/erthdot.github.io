@@ -42,7 +42,6 @@ function erthdotToolFor(raw){
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" id="appleTitleMeta" content="Erthdot Project">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{--green:#1a7a4a;--green-light:#22a060;--green-glow:rgba(34,160,96,0.15);--black:#090909;--card:#111;--card2:#161616;--border:#222;--border-light:#2c2c2c;--text:#e0e0e0;--text-muted:#666;--text-dim:#333;--white:#fff;--gold:#c8a84b;}
   *{margin:0;padding:0;box-sizing:border-box;}
@@ -204,7 +203,8 @@ function erthdotToolFor(raw){
   .empty-state-text{font-size:14px;}
 .workspace-panel{background:#111b16;border:1px solid #29392e;border-radius:14px;padding:20px;margin:0 0 24px;color:#e7eee9}.workspace-panel h2{font-size:20px;margin-bottom:10px}.workspace-panel h3{font-size:16px;margin:20px 0 10px}.workspace-panel p{line-height:1.5;margin:8px 0}.workspace-panel button,#clientSignOut{border:1px solid #577b65;background:#174f36;color:#fff;border-radius:8px;padding:10px 14px;cursor:pointer;margin:5px}.workspace-panel input,.workspace-panel textarea{background:#18241d;color:#fff;border:1px solid #577b65;border-radius:8px;padding:10px;margin:6px 0;width:100%;font:inherit}.workspace-panel textarea{resize:vertical}.workspace-task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #29392e}.workspace-task input{width:auto;margin:4px 0}.workspace-task span{flex:1}.workspace-task small{display:block;color:#a7beb1;margin-top:3px}.workspace-comment{margin:10px 0;padding:12px;border:1px solid #29392e;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}.workspace-comment small{color:#b1c4b8}.preview-media{position:relative}.media-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#fff;text-shadow:0 1px 2px #000;font-size:14px;font-weight:600;opacity:.7;transform:rotate(-15deg);text-align:center}.preview-upload-frame{width:100%;height:360px;border:1px solid #526658;border-radius:8px;background:white;pointer-events:none}.review-file img{display:block;width:100%;max-height:420px;object-fit:contain}.review-file{padding:12px;border:1px solid #29392e;margin:10px 0;border-radius:10px}.workspace-panel a{color:#a4e5bc}.workspace-panel[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="./erthdot-portal-typography.css?v=20261223-2">
+<link rel="stylesheet" href="./erthdot-portal-typography.css?v=20261224-3">
+<link rel="stylesheet" href="./client-workspace-layout.css?v=20261224-3">
 </head>
 <body>
 
@@ -253,7 +253,7 @@ function erthdotToolFor(raw){
       <div class="preview-brand-name">ERTHDOT</div>
     </div>
     <div class="preview-top-right">
-      <a href="/client-preview.html" style="color:var(--text)">My projects</a><button id="clientSignOut" type="button">Sign out</button><div class="protected-notice">Private workspace</div>
+      <a id="clientViewToggle" hidden href="#">View as client</a><a id="clientProjectsLink" href="/client-preview.html" style="color:var(--text)">My projects</a><button id="clientSignOut" type="button">Sign out</button><div class="protected-notice">Private workspace</div>
       <div class="preview-badge" id="statusBadge">Live Preview</div>
     </div>
   </div>
@@ -282,8 +282,8 @@ function erthdotToolFor(raw){
     </div>
   </div>
 
+  <div id="clientViewNotice" hidden role="status"></div>
   <div class="preview-content">
-    <section id="clientInstall" class="workspace-panel" hidden><h2>Keep your project close</h2><p>Install Erthdot Client Space for quick access to your projects. It will still require sign-in and internet access.</p><button id="clientInstallButton" type="button">Install Client Space</button><button id="clientInstallLater" type="button">Not now</button><p id="clientInstallHelp" hidden>On iPhone, open in Safari and choose Share → Add to Home Screen. On Android or PC, use your browser menu’s Install app or Add to Home screen option.</p></section>
     <section id="clientProjects" class="workspace-panel" hidden><h2>Your projects</h2><div id="clientProjectList"></div></section>
     <div id="noteWrap" style="display:none;">
       <div class="note-card">
@@ -291,6 +291,20 @@ function erthdotToolFor(raw){
         <div class="note-card-text" id="noteText"></div>
       </div>
     </div>
+    <section id="clientWorkspace" class="workspace-panel" hidden>
+      <h2>Project overview</h2><p id="workspaceFeed" role="status">Connecting…</p><div id="projectPushPanel"></div>
+      <h3>Shared checklist <span id="checklistCount"></span></h3><div id="checklistSummary" aria-live="polite"><p>Loading checklist summary…</p></div>
+      <details id="checklistManage" class="workspace-fold" hidden><summary>Manage checklist</summary><form id="taskCreate" hidden><input id="taskTitle" aria-label="New task" maxlength="180" required placeholder="Add a project task"><button type="submit">Add task</button></form>
+      <details id="taskBulk" hidden><summary>Import checklist</summary><form id="taskImport"><label>Paste one task per line (up to 100)<textarea id="taskImportText" rows="6" maxlength="18000" required></textarea></label><button type="submit">Add checklist tasks</button></form></details></details><div id="workspaceTasks"></div>
+
+      <details id="workspaceFilesFold" class="workspace-fold"><summary>Review files and previews</summary>
+      <h3>Private review files</h3><form id="reviewUpload" hidden><label>Preview title<input id="reviewCaption" maxlength="160" required></label><label>Image or self-contained HTML file<input type="file" id="reviewFile" accept="image/jpeg,image/png,image/webp,.html,.htm" required></label><button type="submit">Upload protected preview</button><p>Images are resized and visibly watermarked. HTML is a static sandboxed preview only; scripts and external assets will not load. Do not upload original production assets.</p></form><div id="reviewMedia"></div><div id="largerPrivatePreviews"></div><p>Private access and watermarks deter copying. Screenshots and recording cannot be guaranteed to be blocked.</p>
+      </details>
+      <details id="workspaceDiscussionFold" class="workspace-fold"><summary>Discussion &amp; feedback</summary>
+      <h3>Discussion & feedback</h3><div id="workspaceComments"></div>
+      <form id="workspaceCommentForm"><label for="workspaceComment">Share feedback or request a change</label><textarea id="workspaceComment" maxlength="1500" required rows="4"></textarea><button type="submit">Send comment</button></form>
+      </details>
+    </section>
     <div id="itemsWrap" style="display:none;margin-bottom:40px;">
       <div class="preview-section-label">Deliverables & Previews</div>
       <div class="items-grid" id="itemsGrid"></div>
@@ -301,15 +315,7 @@ function erthdotToolFor(raw){
         <div class="stages-list" id="stagesList"></div>
       </div>
     </div>
-    <section id="clientWorkspace" class="workspace-panel" hidden>
-      <h2>Project workspace</h2><p id="workspaceFeed" role="status">Connecting…</p><div id="projectPushPanel"></div>
-      <h3>Private review files</h3><form id="reviewUpload" hidden><label>Preview title<input id="reviewCaption" maxlength="160" required></label><label>Image or self-contained HTML file<input type="file" id="reviewFile" accept="image/jpeg,image/png,image/webp,.html,.htm" required></label><button type="submit">Upload protected preview</button><p>Images are resized and visibly watermarked. HTML is a static sandboxed preview only; scripts and external assets will not load. Do not upload original production assets.</p></form><div id="reviewMedia"></div><div id="largerPrivatePreviews"></div><p>Private access and watermarks deter copying. Screenshots and recording cannot be guaranteed to be blocked.</p>
-      <h3>Shared checklist <span id="checklistCount"></span></h3>
-      <form id="taskCreate" hidden><input id="taskTitle" aria-label="New task" maxlength="180" required placeholder="Add a project task"><button type="submit">Add task</button></form>
-      <details id="taskBulk" hidden><summary>Import checklist</summary><form id="taskImport"><label>Paste one task per line (up to 100)<textarea id="taskImportText" rows="6" maxlength="18000" required></textarea></label><button type="submit">Add checklist tasks</button></form></details><div id="workspaceTasks"></div>
-      <h3>Discussion & feedback</h3><div id="workspaceComments"></div>
-      <form id="workspaceCommentForm"><label for="workspaceComment">Share feedback or request a change</label><textarea id="workspaceComment" maxlength="1500" required rows="4"></textarea><button type="submit">Send comment</button></form>
-    </section>
+    <section id="clientInstall" class="workspace-panel" hidden><h2>Keep your project close</h2><p>Install Erthdot Client Space for quick access to your projects. It will still require sign-in and internet access.</p><button id="clientInstallButton" type="button">Install Client Space</button><button id="clientInstallLater" type="button">Not now</button><p id="clientInstallHelp" hidden>On iPhone, open in Safari and choose Share → Add to Home Screen. On Android or PC, use your browser menu’s Install app or Add to Home screen option.</p></section>
     <div id="emptyWrap" class="empty-state" style="display:none;">
       <div class="empty-state-icon">◈</div>
       <div class="empty-state-text">Your designer is still preparing this preview.<br>Check back shortly.</div>
@@ -353,7 +359,8 @@ const previewId = new URLSearchParams(location.search).get('id');
 function previewState(title,detail,canSignIn=false){
   document.getElementById('loader').classList.add('out');
   document.getElementById('app').style.display='none';
-  for(const id of ['itemsGrid','stagesList','workspaceTasks','workspaceComments','reviewMedia'])document.getElementById(id)?.replaceChildren();
+  document.getElementById('clientViewNotice').hidden=true;document.getElementById('clientViewToggle').hidden=true;
+  for(const id of ['itemsGrid','stagesList','workspaceTasks','workspaceComments','reviewMedia','checklistSummary'])document.getElementById(id)?.replaceChildren();
   for(const id of ['noteText','heroClientName','heroProjectName','metaBalance'])document.getElementById(id).textContent='';
   document.getElementById('notFound').style.display='flex';
   document.querySelector('.nf-title').textContent=title;
@@ -515,6 +522,12 @@ document.addEventListener('keydown', e => {
   const api={doc,collection,query,where,limit,orderBy,onSnapshot,addDoc,serverTimestamp,runTransaction,deleteDoc,writeBatch};
   let closeWorkspace=()=>{},closeProject=()=>{};
   const room=await import('./studio-client-workspace.js');
+  const layout=await import('./workspace-layout.mjs');
+  const requestedView=new URLSearchParams(location.search).get('view');
+  function showClientViewMode(p,owner,simulate){
+    const toggle=document.getElementById('clientViewToggle'),notice=document.getElementById('clientViewNotice');toggle.hidden=!owner;notice.hidden=!simulate;document.getElementById('clientProjectsLink').hidden=simulate;document.getElementById('clientSignOut').hidden=simulate;
+    if(!owner)return;const u=new URL(location.href);u.hash='';if(simulate){u.searchParams.delete('view');toggle.textContent='Back to creator workspace';notice.textContent=(p.published===true&&p.clientUid?'CLIENT VIEW · Read-only layout preview. Actual client access requires their own verified assigned account.':'CLIENT VIEW · Read-only draft. The client has no access until the project is published and assigned.');}else{u.searchParams.set('view','client');toggle.textContent='View as client';}toggle.href=u.pathname+u.search;
+  }
   document.getElementById('clientSignOut').onclick=()=>signOut();
   room.setUpInstall();
   const form=document.getElementById('previewSignIn');
@@ -584,7 +597,7 @@ document.addEventListener('keydown', e => {
   async function showPreview(user){
     const attempt=++generation;
     closeWorkspace();closeProject();closeWorkspace=()=>{};closeProject=()=>{};
-    document.getElementById('clientProjects').hidden=true;document.getElementById('clientWorkspace').hidden=true;
+    document.getElementById('clientProjects').hidden=true;document.getElementById('clientWorkspace').hidden=true;document.getElementById('clientInstall').hidden=true;document.getElementById('clientViewNotice').hidden=true;document.getElementById('clientViewToggle').hidden=true;
     account=user;
     if(code && !studioClientInvites.validId(code)){out('Project code required','Open the link from Erthdot or enter your project code on the homepage.');extra.hidden=true;return;}
     if(!user){
@@ -622,10 +635,11 @@ document.addEventListener('keydown', e => {
       if(attempt!==generation)return;
       if(!snap.exists()||snap.data().archived===true||(!owner&&snap.data().published!==true)){out('Preview not available','Check the project code or contact Erthdot.');showControls(true);return;}
       if(key){key=null;history.replaceState(null,'',location.pathname+location.search);}
-      window.renderAuthorizedPreview(snap.data());
-      room.offerInstall();
-      closeWorkspace=room.openWorkspace(db,api,code,user,owner);
-      closeProject=onSnapshot(ref,{includeMetadataChanges:true},next=>{if(attempt!==generation||next.metadata.fromCache)return;if(!next.exists()||next.data().archived===true||(!owner&&next.data().published!==true)){closeWorkspace();out('Project not available','Ask Erthdot for access.');showControls(true);return;}window.renderAuthorizedPreview(next.data());},()=>{closeWorkspace();out('Project unavailable','Your access may have changed. Sign in again.');showControls(true);});
+      const simulate=layout.previewMode(owner,requestedView)==='client-preview';
+      window.renderAuthorizedPreview(snap.data());showClientViewMode(snap.data(),owner,simulate);
+      if(!simulate)room.offerInstall();
+      closeWorkspace=room.openWorkspace(db,api,code,user,owner&&!simulate,{readOnly:simulate,clientAccess:snap.data().published===true&&!!snap.data().clientUid});
+      closeProject=onSnapshot(ref,{includeMetadataChanges:true},next=>{if(attempt!==generation||next.metadata.fromCache)return;if(!next.exists()||next.data().archived===true||(!owner&&next.data().published!==true)){closeWorkspace();out('Project not available','Ask Erthdot for access.');showControls(true);return;}window.renderAuthorizedPreview(next.data());showClientViewMode(next.data(),owner,simulate);},()=>{closeWorkspace();out('Project unavailable','Your access may have changed. Sign in again.');showControls(true);});
     }catch(error){
       if(attempt!==generation)return;
       out(error.code==='permission-denied'?'Preview not available':'Preview temporarily unavailable',

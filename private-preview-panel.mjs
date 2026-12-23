@@ -1,7 +1,7 @@
 import {SITE_MIME,packageSite,renderSitePreview} from './static-site-preview.mjs';
 import {createPrivatePreviewClient} from './private-preview-client.mjs';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
-export function mountPrivatePreviewPanel({container,origin,code,user,owner,onFeedback}){
+export function mountPrivatePreviewPanel({container,origin,code,user,owner,readOnly=false,onFeedback}){
  const api=createPrivatePreviewClient({origin,project:code,user});
  let stopped=false,activeUrl=null;
  const title=el('h3','Larger private previews'),status=el('p','Connecting to private file storage…'),list=el('div'),viewer=el('div');
@@ -36,7 +36,7 @@ export function mountPrivatePreviewPanel({container,origin,code,user,owner,onFee
        viewer.append(head,close,note,media);viewer.scrollIntoView({block:'nearest',behavior:'smooth'});
       }catch(e){message(e.message)}finally{view.disabled=false}
     };row.append(view);
-    const feedback=el('button','Comment on this preview');feedback.type='button';feedback.onclick=()=>onFeedback?.(file.name);row.append(feedback);
+    const feedback=el('button','Comment on this preview');feedback.type='button';feedback.disabled=readOnly;feedback.onclick=()=>{if(!readOnly)onFeedback?.(file.name);};row.append(feedback);
     if(owner){const remove=el('button','Remove preview');remove.type='button';remove.onclick=async()=>{if(!confirm('Remove this uploaded review copy?'))return;remove.disabled=true;try{await api.remove(file.id);closeViewer();await refresh()}catch(e){message(e.message)}finally{remove.disabled=false}};row.append(remove)}
     list.append(row);
    }

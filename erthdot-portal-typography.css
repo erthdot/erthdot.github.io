@@ -1,7 +1,7 @@
 /* Shared readability pass for the actual Creator, CMS and Client Space UI.
    Document/PDF layout and brand artwork remain untouched. */
-@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:block}
 :root{--portal-font:"Erthdot Montserrat","Montserrat",Arial,sans-serif}
 body{font-family:var(--portal-font);font-size:1rem;line-height:1.55}
 body button,body input,body textarea,body select{font-family:var(--portal-font)}
@@ -48,3 +48,18 @@ body .action-btn{white-space:normal}
 body .topbar-title,body .preview-project-name{overflow-wrap:anywhere}
 body :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 @media(max-width:760px){body .preview-eyebrow,body .preview-section-label{letter-spacing:.035em}body .workspace-panel{padding:16px}body .workspace-panel button,body .nf-cta{min-height:42px}body .preview-client-name{font-size:2.2rem}body .protected-notice{font-size:.8125rem}}
+
+/* Local Montserrat is the single text family, including runtime-created UI,
+   browser controls, placeholders, status messages and pseudo-element labels.
+   SVG artwork and dedicated icon glyphs are excluded; logo artwork is unchanged. */
+html,body,
+body :where(*):not(svg,svg *,canvas,img,.material-icons,.material-symbols-outlined,.material-symbols-rounded,.fa,.fas,.far,.fab,[data-icon-font]),
+body :where(*):not(svg,svg *,canvas,img,.material-icons,.material-symbols-outlined,.material-symbols-rounded,.fa,.fas,.far,.fab,[data-icon-font])::before,
+body :where(*):not(svg,svg *,canvas,img,.material-icons,.material-symbols-outlined,.material-symbols-rounded,.fa,.fas,.far,.fab,[data-icon-font])::after,
+body input::placeholder,body textarea::placeholder,body input::file-selector-button,body select option{
+  font-family:"Erthdot Montserrat","Montserrat",sans-serif!important;
+}
+
+/* Loading and error headings match the creator/client workspace. */
+body .loader-logo,body .nf-brand,body .preview-footer-brand{font-weight:700;letter-spacing:.015em}
+body .loader-sub{letter-spacing:.025em}
