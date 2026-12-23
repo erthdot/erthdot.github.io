@@ -954,6 +954,14 @@ body .ala-grid{grid-template-columns:minmax(0,1fr)}
 body .shop-note{padding:15px;margin-top:16px;font-size:.875rem}
 }
 </style>
+<style id="mobile-menu-package">
+@media(max-width:1300px){
+body .mobile-menu{justify-content:flex-start;background:var(--off-black);gap:4px;padding:80px 24px calc(24px + env(safe-area-inset-bottom,0px))}
+body .mobile-menu a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:7px 9px;line-height:1.3;font-size:clamp(1rem,4.4vw,1.25rem);letter-spacing:0;max-width:min(360px,100%);text-align:center}
+body .mobile-menu .package-menu-link{color:var(--green-light);font-weight:700}
+html[data-theme="light"] body .mobile-menu .package-menu-link{color:var(--green-dark)}
+}
+</style>
 </head>
 <body class="page-enter">
 
@@ -998,6 +1006,7 @@ function toggleTheme(){
   <button class="mobile-menu-close" onclick="toggleMobileMenu()">&#10005;</button>
   <a href="index.html#gallery">Work</a>
   <a href="services.html">Services</a>
+  <a class="package-menu-link" href="/build-your-package.html">Build My Package</a>
   <a href="index.html#book">Book</a>
   <a href="index.html#tracker">Track Project</a>
   <a href="index.html#process">How It Works</a>
