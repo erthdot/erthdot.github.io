@@ -1,3 +1,4 @@
+import {SITE_MIME,packageSite,renderSitePreview} from './static-site-preview.mjs';
 import {createPrivatePreviewClient} from './private-preview-client.mjs';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 export function mountPrivatePreviewPanel({container,origin,code,user,owner,onFeedback}){
@@ -13,7 +14,7 @@ export function mountPrivatePreviewPanel({container,origin,code,user,owner,onFee
    list.replaceChildren();message(files.length+' private review file(s)');
    if(!files.length)list.append(el('p','No larger previews uploaded yet.'));
    for(const file of files){
-    const row=el('article');row.className='review-file';row.append(el('h4',file.name),el('p',Math.ceil(file.size/1024)+' KB · '+(file.mime==='video/mp4'?'Video':file.mime==='application/pdf'?'PDF':'Image')));
+    const row=el('article');row.className='review-file';row.append(el('h4',file.name),el('p',Math.ceil(file.size/1024)+' KB · '+(file.mime==='video/mp4'?'Video':file.mime==='application/pdf'?'PDF':file.mime===SITE_MIME?'Website':'Image')));
     const view=el('button','View preview');view.type='button';view.onclick=async()=>{
       closeViewer();view.disabled=true;
       try{
@@ -21,6 +22,12 @@ export function mountPrivatePreviewPanel({container,origin,code,user,owner,onFee
        closeViewer();activeUrl=url;
        const head=el('h4',file.name),close=el('button','Close preview');close.type='button';close.onclick=closeViewer;
        const note=el('p','Private review copy · Do not reproduce or redistribute.');
+       if(file.mime===SITE_MIME){
+        const data=await fetch(url).then(r=>r.blob());if(stopped)return;
+        viewer.append(head,close,note,el('p','Static website review · switch pages below. Scripts, forms and external connections are disabled.'));
+        await renderSitePreview(data,viewer);
+        viewer.scrollIntoView({block:'nearest',behavior:'smooth'});return;
+       }
        let media;
        if(file.mime==='video/mp4'){media=el('video');media.controls=true;media.playsInline=true;media.setAttribute('controlsList','nodownload noremoteplayback');media.disablePictureInPicture=true;}
        else if(file.mime==='application/pdf'){media=el('iframe');media.title=file.name;media.setAttribute('sandbox','');media.referrerPolicy='no-referrer';media.style.height='500px';}
@@ -42,6 +49,13 @@ export function mountPrivatePreviewPanel({container,origin,code,user,owner,onFee
   const submit=el('button','Upload private review');submit.type='submit';
   form.append(label,fLabel,checkLabel,submit);form.onsubmit=async(e)=>{e.preventDefault();submit.disabled=true;try{await api.upload(file.files[0],caption.value,check.checked);form.reset();await refresh();}catch(e){message(e.message)}finally{submit.disabled=false}};
   container.insertBefore(form,list);
+  const siteForm=el('form'),siteTitleLabel=el('label','Website preview title'),siteTitle=el('input');siteTitle.required=true;siteTitle.maxLength=120;siteTitleLabel.append(siteTitle);
+  const siteFolderLabel=el('label','Choose exported website folder (HTML, CSS, images and fonts, up to 8 MiB)'),folder=el('input');folder.type='file';folder.multiple=true;folder.setAttribute('webkitdirectory','');folder.required=true;siteFolderLabel.append(folder);
+  const confirmLabel=el('label'),confirmSite=el('input');confirmSite.type='checkbox';confirmSite.required=true;confirmSite.style.width='auto';confirmLabel.append(confirmSite,document.createTextNode(' This is a prepared client review copy. Interactive scripts, external assets and forms will be disabled.'));
+  const siteSubmit=el('button','Package and upload website preview');siteSubmit.type='submit';
+  siteForm.append(siteTitleLabel,siteFolderLabel,confirmLabel,siteSubmit);
+  siteForm.onsubmit=async e=>{e.preventDefault();siteSubmit.disabled=true;try{message('Building private static website preview…');const blob=await packageSite([...folder.files]);if(stopped)return;await api.upload(blob,siteTitle.value,confirmSite.checked);siteForm.reset();await refresh()}catch(e){message(e.message)}finally{siteSubmit.disabled=false}};
+  container.insertBefore(siteForm,list);
  }
  const reload=el('button','Refresh previews');reload.type='button';reload.onclick=refresh;container.insertBefore(reload,list);
  refresh();

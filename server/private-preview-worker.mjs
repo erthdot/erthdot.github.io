@@ -4,7 +4,7 @@ const ALLOWED=new Set(['https://erthdot.com','https://www.erthdot.com']);
 const MAX=20*1024*1024;
 const ID=/^[A-Za-z0-9_-]{1,128}$/;
 const FILE_ID=/^[a-f0-9]{32}$/;
-const MIME=new Set(['application/pdf','video/mp4','image/jpeg','image/png']);
+const MIME=new Set(['application/pdf','video/mp4','image/jpeg','image/png','application/vnd.erthdot.site+json']);
 class HttpError extends Error{constructor(status,message){super(message);this.status=status}}
 function json(body,status=200,origin){return Response.json(body,{status,headers:headers(origin)})}
 function headers(origin){return {'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',...(ALLOWED.has(origin)?{'Access-Control-Allow-Origin':origin,'Vary':'Origin'}:{})}}
@@ -35,6 +35,12 @@ async function authorize(req,id,write,fetcher){
 }
 function magic(bytes,mime){
  const a=new Uint8Array(bytes);
+ if(mime==='application/vnd.erthdot.site+json'){
+  try{
+   const d=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(a));
+   return d.version===1&&Object.keys(d).every(k=>['version','pages'].includes(k))&&Array.isArray(d.pages)&&d.pages.length>0&&d.pages.length<=20&&d.pages.every(p=>p&&Object.keys(p).every(k=>['name','html'].includes(k))&&typeof p.name==='string'&&p.name.length>0&&p.name.length<=240&&typeof p.html==='string'&&p.html.length<=MAX);
+  }catch{return false}
+ }
  if(mime==='application/pdf')return a.length>=5&&String.fromCharCode(...a.slice(0,5))==='%PDF-';
  if(mime==='image/jpeg')return a[0]===255&&a[1]===216&&a[2]===255;
  if(mime==='image/png')return a.length>=8&&[137,80,78,71,13,10,26,10].every((v,i)=>a[i]===v);
