@@ -314,7 +314,7 @@
 <link rel="stylesheet" href="studio-homepage-progress.css">
 <link rel="stylesheet" href="./erthdot-portal-typography.css?v=20261223-2">
 <link rel="stylesheet" href="./creator-portal-ui.css?v=20261224-1">
-<link rel="stylesheet" href="./studio-activity.css?v=20261224-1">
+<link rel="stylesheet" href="./studio-activity.css?v=20261224-2">
 <script defer src="./studio-activity.js?v=20261224-1"></script>
 <script defer src="./studio-activity-log.js?v=20261224-1"></script>
 </head>
@@ -450,9 +450,13 @@
     <section class="page" id="page-activity" aria-label="Activity">
       <div class="panel activity-content">
         <h2 class="activity-heading">Website visits</h2>
-        <p><strong>Cloudflare Web Analytics</strong></p>
-        <p>See visits, page views, top pages, countries and referrers for the public website. Reports appear in your secure business Cloudflare dashboard; new data may take time to arrive.</p>
-        <p>Anonymous aggregate statistics only. Private client and creator pages are excluded.</p>
+        <p>Anonymous public-site statistics. Private projects and creator pages are excluded.</p>
+        <div class="activity-actions"><label for="studioVisitorPeriod">Report period</label><select id="studioVisitorPeriod" onchange="window.studioVisitorMetrics?.changePeriod()"><option value="7d">Last 7 days</option><option value="24h">Last 24 hours</option></select><button type="button" class="btn-sm btn-outline" id="studioVisitorRefresh" onclick="window.studioVisitorMetrics?.refresh()">Refresh</button></div>
+        <p id="studioVisitorStatus" role="status" aria-live="polite">Loading visitor statistics…</p>
+        <div id="studioVisitorReport" hidden>
+          <div class="visitor-counts"><div><span>Visits</span><strong id="studioVisitorCount">—</strong></div><div><span>Page views</span><strong id="studioVisitorViews">—</strong></div></div>
+          <div class="visitor-groups"><section><h3>Popular pages</h3><ul id="studioVisitorPages"></ul></section><section><h3>Countries</h3><ul id="studioVisitorCountries"></ul></section><section><h3>Traffic sources</h3><ul id="studioVisitorReferrers"></ul></section></div>
+        </div>
         <div class="activity-actions"><a class="btn-sm btn-outline" href="https://dash.cloudflare.com/4a42ece672085e5992de9e5c73003807/web-analytics/overview?siteTag~in=2c67b1dddb1b4631b98407013647f2de&amp;excludeBots=Yes" target="_blank" rel="noopener noreferrer">View visitor analytics</a></div>
       </div>
       <div class="panel activity-content">
@@ -814,6 +818,7 @@ window.enterStudio = function(user){
   if(studioUser)return;
   studioUser=user;
   window.studioActivity?.authorize();
+  window.studioVisitorMetrics?.authorize(user);
   window.studioActivityLog?.authorize(_db(),window.__firestoreAPI);
   const name=user.displayName || user.email || 'Erthdot';
   document.getElementById('sidebarName').textContent=name;
@@ -880,7 +885,7 @@ function showPage(name) {
     document.getElementById('pageTitle').focus();
   }
   if (window.matchMedia('(max-width:860px)').matches) window.scrollTo({top:0,behavior:'instant'});
-  if (name === 'activity' && studioUser) { void window.studioActivityLog?.open(); window.studioActivity?.render(); if(window.studioActivity?.shouldLoadQuotes())window.quoteDesk?.open(_db(),window.__firestoreAPI); }
+  if (name === 'activity' && studioUser) { window.studioVisitorMetrics?.open(); void window.studioActivityLog?.open(); window.studioActivity?.render(); if(window.studioActivity?.shouldLoadQuotes())window.quoteDesk?.open(_db(),window.__firestoreAPI); }
   if (name === 'account') populateAccountPage();
   if (name === 'previews') renderPreviews();
   if (['overview','projects','editor','links'].includes(name)) void refreshProjects();
@@ -1636,11 +1641,11 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 
   window.__firestoreDb  = getFirestore(app);
   window.__firestoreAPI = { collection, doc, getDocs, getDoc, getDocFromServer, setDoc, deleteDoc, updateDoc, query, orderBy, limit, getDocsFromServer, runTransaction, serverTimestamp, writeBatch, onSnapshot };
-  window.studioLogout=async()=>{projectUnsubscribe?.();window.studioActivity?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();await signOut(); location.replace('creator-login.html');};
+  window.studioLogout=async()=>{projectUnsubscribe?.();window.studioActivity?.reset();window.studioVisitorMetrics?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();await signOut(); location.replace('creator-login.html');};
   let returningToLogin = false;
   observe(async user=>{
     if (returningToLogin) return;
-    if (!user) { window.studioActivity?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();location.replace('creator-login.html?reason=sign-in-required'); return; }
+    if (!user) { window.studioActivity?.reset();window.studioVisitorMetrics?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();location.replace('creator-login.html?reason=sign-in-required'); return; }
     try {
       if (await isAdmin(user)) { window.enterStudio(user); return; }
     } catch {
@@ -1648,7 +1653,7 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
       return;
     }
     returningToLogin = true;
-    window.studioActivity?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();
+    window.studioActivity?.reset();window.studioVisitorMetrics?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();
     await signOut().catch(() => {});
     location.replace('creator-login.html?reason=creator-access');
   });
@@ -1659,5 +1664,6 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 <script defer src="studio-quotations.js?v=20261224-1"></script><script defer src="package-builder.js?v=3"></script><script defer src="studio-pricing.js"></script>
 <script defer src="creator-install.js"></script>
 <script defer src="studio-billing-pdf.js?v=20261224-1"></script><script defer src="studio-billing.js?v=20261224-1"></script><script defer src="studio-billing-standalone.js?v=20261224-1"></script>
+<script defer src="studio-visitor-metrics.js?v=20261224-1"></script>
 </body>
 </html>
