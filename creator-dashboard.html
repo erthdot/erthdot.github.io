@@ -377,13 +377,14 @@
     </div>
     <div class="topbar-right">
       <button class="topbar-notif" onclick="showPage('notifications')">🔔</button>
-      <button id="dashCheckCmsBtn" onclick="checkCmsSync()" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:8px 13px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:0.2s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">⟳ Check CMS</button>
+      <button id="dashCheckCmsBtn" onclick="refreshProjects(true)" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:8px 13px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:0.2s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">⟳ Refresh Projects</button>
       <button class="btn-sm btn-green" onclick="openNewProjectModal()">+ New Project</button>
     </div>
   </div>
 
   <!-- CONTENT -->
   <div class="content">
+<p id="sharedProjectStatus" role="status" style="font-size:12px;color:var(--text-muted);margin-bottom:10px">Loading shared projects…</p>
 
     <!-- ═══ OVERVIEW PAGE ═══ -->
     <div class="page active" id="page-overview">
@@ -391,12 +392,12 @@
         <div class="stat-card">
           <div class="stat-card-label">Active Projects</div>
           <div class="stat-card-val green" id="overviewActiveCount">0</div>
-          <div class="stat-card-sub">On this browser only</div>
+          <div class="stat-card-sub">Live Firebase records</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-label">Completed Projects</div>
           <div class="stat-card-val" id="overviewCompleteCount">0</div>
-          <div class="stat-card-sub">On this browser only</div>
+          <div class="stat-card-sub">Live Firebase records</div>
         </div>
         <div class="stat-card">
           <div class="stat-card-label">Pending Bookings</div>
@@ -445,6 +446,7 @@
               <option value="active">Active</option>
               <option value="review">In Review</option>
               <option value="complete">Complete</option>
+              <option value="archived">Archived</option>
             </select>
             <button class="btn-sm btn-green" onclick="openNewProjectModal()">+ New</button>
           </div>
@@ -540,95 +542,14 @@
 
     <!-- ═══ PROJECT EDITOR PAGE ═══ -->
     <div class="page" id="page-editor">
-      <div class="two-col" style="align-items:start;">
-
-        <!-- LEFT: Select + details -->
-        <div style="display:flex; flex-direction:column; gap:20px;">
-          <div class="panel">
-            <div class="panel-header"><div class="panel-title">Select Project</div></div>
-            <div class="panel-body">
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">Active Projects</label>
-                <select class="form-select" id="editorProjectSelect" onchange="loadProjectIntoEditor()">
-                  <option value="">— Choose a project —</option>
-                  <option value="0">Chanda Mwale — ERT-2604-007</option>
-                  <option value="1">Lufuno Brands — ERT-2604-008</option>
-                  <option value="2">Zima Ventures — ERT-2604-009</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" id="editorDetailsPanel" style="display:none;">
-            <div class="panel-header"><div class="panel-title">Project Details</div></div>
-            <div class="panel-body">
-              <div class="three-col" style="margin-bottom:20px;">
-                <div style="text-align:center; padding:14px; background:rgba(255,255,255,0.03); border-radius:6px;">
-                  <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--green-light);" id="editorPctDisplay">65%</div>
-                  <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px;">Progress</div>
-                </div>
-                <div style="text-align:center; padding:14px; background:rgba(255,255,255,0.03); border-radius:6px;">
-                  <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--gold);" id="editorStagesDone">3/5</div>
-                  <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px;">Stages</div>
-                </div>
-                <div style="text-align:center; padding:14px; background:rgba(255,255,255,0.03); border-radius:6px;">
-                  <div style="font-family:'Bebas Neue',sans-serif; font-size:28px; color:var(--white);" id="editorDaysActive">4</div>
-                  <div style="font-size:10px; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px; margin-top:2px;">Days</div>
-                </div>
-              </div>
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">Overall Progress — <span id="editorSliderVal">65</span>%</label>
-                <div class="progress-row">
-                  <input type="range" min="0" max="100" value="65" id="editorSlider" oninput="onSliderChange(this.value)">
-                  <div class="progress-val" id="editorProgressVal">65%</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- TRACKER LINK PANEL -->
-          <div class="panel" id="editorLinkPanel" style="display:none;">
-            <div class="panel-header"><div class="panel-title">🔗 Client Tracker Link</div></div>
-            <div class="panel-body">
-              <p id="editorTrackerLink">This browser-only project has no client link.</p>
-              <button type="button" class="btn-sm btn-outline" onclick="showPage('previews')">Open Client Previews</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: Stage editor + notify -->
-        <div style="display:flex; flex-direction:column; gap:20px;">
-          <div class="panel" id="editorStagesPanel" style="display:none;">
-            <div class="panel-header"><div class="panel-title">◈ Stage Manager</div></div>
-            <div class="panel-body">
-              <div class="stages-editor" id="stagesEditorList"></div>
-              <button class="add-stage-btn" onclick="addEditorStage()">+ Add Stage</button>
-              <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
-                <button class="btn-sm btn-green" onclick="pushProjectUpdate()">Save progress locally</button>
-                
-              </div>
-              <div class="notif-preview" id="editorNotifPreview">
-                Push notifications are not connected.
-              </div>
-            </div>
-          </div>
-
-          <!-- COMPLETE CONFIRM -->
-          <div class="panel" id="completePanel" style="display:none;">
-            <div class="panel-header"><div class="panel-title">✓ Project Sign-Off</div></div>
-            <div class="panel-body">
-              <p style="font-size:14px; color:var(--text-muted); margin-bottom:16px;">Both parties must confirm project completion. Once confirmed, the tracker link will be deactivated and the client's shortcut app will self-destruct.</p>
-              <div class="complete-banner">
-                <div class="complete-banner-text">
-                  <strong>Creator signed off ✓</strong>
-                  Waiting for client confirmation via tracker link.
-                </div>
-                <button class="btn-sm" style="background:var(--blue); color:white; border:none;" onclick="showToast('✓', 'Sign-off recorded. Awaiting client.')">Simulate Client ✓</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="panel"><div class="panel-header"><div class="panel-title">Project editor</div></div>
+      <div class="panel-body" style="padding:18px 24px;">
+       <p style="margin-bottom:12px;color:var(--text-muted)">Edit the shared project record and its private client preview in one place.</p>
+       <label class="form-label" for="editorProjectSelect">Choose project</label>
+       <select class="form-select" id="editorProjectSelect"><option value="">— Choose a live project —</option></select>
+       <button type="button" class="btn-sm btn-green" style="margin-top:14px" onclick="loadProjectIntoEditor()">Open project editor</button>
+       <button type="button" class="btn-sm btn-outline" style="margin-top:14px" onclick="refreshProjects(true)">Refresh</button>
+      </div></div>
     </div>
 
     <!-- ═══ NOTIFICATIONS PAGE ═══ -->
@@ -669,38 +590,7 @@
     <!-- ═══ ACCOUNT & PASSWORD PAGE ═══ -->
     <div class="page" id="page-account">
       <div class="two-col" style="max-width:720px;">
-        <div class="panel" style="grid-column:1/-1;">
-          <div class="panel-header">
-            <div class="panel-title">🔑 Change Your Password</div>
-          </div>
-          <div class="panel-body">
-            <p style="font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.6;">
-              Update your own login password here. Your new password takes effect immediately — you'll need it on your next sign-in.<br>
-              <strong style="color:var(--text);">Forgotten your password?</strong> Ask the admin to reset it for you from the CMS → Creators panel, or use the emergency reset below.
-            </p>
-            <div style="display:grid;gap:14px;max-width:380px;">
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">Current Password</label>
-                <input type="password" class="form-input" id="acc_cur_pass" placeholder="Enter your current password" autocomplete="current-password">
-              </div>
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">New Password</label>
-                <input type="password" class="form-input" id="acc_new_pass" placeholder="Minimum 6 characters" autocomplete="new-password">
-              </div>
-              <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">Confirm New Password</label>
-                <input type="password" class="form-input" id="acc_confirm_pass" placeholder="Repeat new password" autocomplete="new-password">
-              </div>
-              <button class="btn-sm btn-green" style="width:fit-content;padding:10px 24px;" onclick="changeOwnPassword()">Update Password</button>
-            </div>
-            <div style="margin-top:28px;padding:16px 18px;background:rgba(26,122,74,0.06);border:1px solid rgba(26,122,74,0.2);border-radius:8px;max-width:480px;">
-              <div style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--green);text-transform:uppercase;margin-bottom:6px;">How password changes work</div>
-              <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
-                Your password is saved alongside your creator account in the CMS. After changing it here, the admin must <strong style="color:var(--text);">Publish</strong> from the CMS for the change to persist across all devices permanently. Until then it is valid for this session.
-              </div>
-            </div>
-          </div>
-        </div>
+        <div class="panel" style="grid-column:1/-1;"><div class="panel-header"><div class="panel-title">🔑 Secure sign-in</div></div><div class="panel-body" style="padding:18px 24px;color:var(--text-muted)">Authentication is managed by Firebase and Google, not the CMS. Change your Google password in your Google Account settings. For email/password access, use the account recovery process managed by Firebase. Project permissions are separate from content editing.</div></div>
 
         <div class="panel" style="grid-column:1/-1;">
           <div class="panel-header">
@@ -715,7 +605,7 @@
               </div>
             </div>
             <div style="font-size:12px;color:var(--text-muted);line-height:1.7;">
-              To change your <strong style="color:var(--text);">username</strong> or <strong style="color:var(--text);">role</strong>, ask the admin to edit your account in the CMS → Creators panel and re-publish.
+              Creator permissions are maintained by the Firebase project administrator. CMS publishing cannot change access.
             </div>
           </div>
         </div>
@@ -728,64 +618,12 @@
 </div><!-- /main -->
 
 <!-- NEW PROJECT MODAL -->
-<div class="modal-overlay" id="newProjectModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('newProjectModal')">×</button>
-    <div class="modal-title">New Project</div>
-    <div class="modal-sub">Create a project and generate the client tracker link.</div>
-    <div class="editor-grid">
-      <div class="form-group">
-        <label class="form-label">Client Name</label>
-        <input type="text" class="form-input" id="npName" placeholder="e.g. Mwiza Phiri">
-      </div>
-      <div class="form-group">
-        <label class="form-label">WhatsApp Number</label>
-        <input type="tel" class="form-input" id="npPhone" placeholder="+260 9XX XXX XXX">
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Service / Package</label>
-      <select class="form-select" id="npService">
-        <option>Identity Lite — K1,500</option>
-        <option>Startup Foundation — K4,000</option>
-        <option>Corporate Growth Suite — K9,500</option>
-        <option>Elite Executive — K17,500</option>
-        <option>Foundation Kit — K800</option>
-        <option>Professional Kit — K1,600</option>
-        <option>Identity Kit — K2,300</option>
-        <option>Full Suite Kit — K3,500</option>
-        <option>Starter Sprint — K5,000</option>
-        <option>Growth Momentum — K9,400</option>
-        <option>Market Authority — K17,000</option>
-      </select>
-    </div>
-    <div class="editor-grid">
-      <div class="form-group">
-        <label class="form-label">Start Date</label>
-        <input type="date" class="form-input" id="npDate">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Deposit Received?</label>
-        <select class="form-select" id="npDeposit">
-          <option value="yes">Yes — 50% paid</option>
-          <option value="no">No — pending</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-group">
-      <label class="form-label">Initial Notes</label>
-      <textarea class="form-textarea" id="npNotes" placeholder="Brief, style direction, assets to collect..."></textarea>
-    </div>
-    <button class="btn-sm btn-green" style="width:100%; padding:13px; font-size:14px;" onclick="createNewProject()">Create Project & Generate Link →</button>
-  </div>
-</div>
-
 <!-- NEW PREVIEW MODAL -->
 <div class="modal-overlay" id="newPreviewModal">
   <div class="modal" style="max-width:500px;">
     <button class="modal-close" onclick="closeModal('newPreviewModal')">×</button>
-    <div class="modal-title">New Preview Room</div>
-    <div class="modal-sub">Set up a presentation space for your client.</div>
+    <div class="modal-title">New Project / Preview</div>
+    <div class="modal-sub">Create one shared project record and private client presentation space.</div>
     <div class="editor-grid">
       <div class="form-group">
         <label class="form-label">Client Name</label>
@@ -801,10 +639,7 @@
         <label class="form-label">Package / Service</label>
         <input type="text" class="form-input" id="pvNewPkg" placeholder="e.g. Startup Foundation">
       </div>
-      <div class="form-group">
-        <label class="form-label">Link to Project Code (optional)</label>
-        <input type="text" class="form-input" id="pvNewCode" placeholder="e.g. ERT-2604-007">
-      </div>
+      
     </div>
     <button class="btn-sm btn-green" style="width:100%; padding:13px; font-size:14px;" onclick="createPreview()">Create Preview Room →</button>
   </div>
@@ -947,33 +782,36 @@ function logout(){
   if (confirm('Sign out of the creator portal?') && window.studioLogout) window.studioLogout();
 }
 
-// ─── DATA ────────────────────────────────────────────────
-const PROJ_KEY = 'erthdot_projects';
-
-// Load projects from shared localStorage (synced with CMS), fallback to defaults
-function loadProjects() {
-  try {
-    const raw = localStorage.getItem(PROJ_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length) return parsed;
-    }
-  } catch(e) {}
-  return [];
+// ─── SHARED PROJECTS ──────────────────────────────────
+// Never import historical browser data. It may contain demos; leave it untouched.
+let projects=[], projectReadState='loading', projectFilter='', projectUnsubscribe=null;
+function mapSharedProject(d){
+ const p=d.data(); if(!/^[A-Za-z0-9_-]{1,100}$/.test(d.id)||!p||typeof p.clientName!=='string')return null;
+ const pct=Math.max(0,Math.min(100,Number(p.progress)||0));
+ return {id:d.id,client:p.clientName,pkg:p.package||p.projectTitle||'',pct,status:p.archived===true?'archived':(p.status||'active'),started:p.started||'',createdAt:Number(p.createdAt)||0,published:p.published===true,clientUid:typeof p.clientUid==='string'?p.clientUid:'',stages:Array.isArray(p.stages)?p.stages:[]};
 }
-
-function saveProjects(arr) {
-  localStorage.setItem(PROJ_KEY, JSON.stringify(arr));
+function showProjectRows(snapshot){projects=snapshot.docs.map(mapSharedProject).filter(Boolean).sort((a,b)=>b.createdAt-a.createdAt);projectReadState='ready';renderProjectViews();}
+function projectFailure(){projects=[];projectReadState='error';renderProjectViews();}
+function renderProjectViews(){
+ renderOverviewTable();renderAllProjectsTable();renderLinksTable();
+ const sel=document.getElementById('editorProjectSelect'),selected=sel.value;
+ sel.replaceChildren(new Option('— Choose a live project —',''));
+ projects.filter(p=>p.status!=='archived').forEach(p=>sel.add(new Option(p.client+' · '+p.id,p.id)));
+ if(projects.some(p=>p.id===selected&&p.status!=='archived'))sel.value=selected;
+ const hint=document.getElementById('sharedProjectStatus');
+ if(hint)hint.textContent=projectReadState==='error'?'Could not reach live projects. Retry Refresh.':projectReadState==='loading'?'Loading shared projects…':'Live Firebase projects · synced across devices';
 }
-
-let projects = loadProjects();
-
-let activeEditorProject = null;
-
-function initDashboard() {
-  renderOverviewTable();
-  renderAllProjectsTable();
-  renderLinksTable();
+function initDashboard(){
+ projectReadState='loading';renderProjectViews();
+ try{const {collection,onSnapshot}=window.__firestoreAPI;
+  if(projectUnsubscribe)projectUnsubscribe();
+  projectUnsubscribe=onSnapshot(collection(_db(),'previews'),{includeMetadataChanges:true},snap=>{if(!snap.metadata.fromCache)showProjectRows(snap);},projectFailure);
+ }catch{projectFailure();}
+}
+async function refreshProjects(showFeedback=false){
+ if(!studioUser)return;
+ try{const {collection,getDocsFromServer}=window.__firestoreAPI;showProjectRows(await getDocsFromServer(collection(_db(),'previews')));if(showFeedback)showToast('✓','Live projects refreshed.');}
+ catch{projectFailure();if(showFeedback)showToast('⚠','Could not refresh live projects. No local data used.');}
 }
 
 // ─── PAGES ───────────────────────────────────────────────
@@ -992,6 +830,7 @@ function showPage(name) {
   }
   if (name === 'account') populateAccountPage();
   if (name === 'previews') renderPreviews();
+  if (['overview','projects','editor','links'].includes(name)) void refreshProjects();
   if (name === 'bookings' || name === 'overview') renderBookings();
   if (name === 'pricing' && studioUser) window.studioPricing?.open(_db(),window.__firestoreAPI);
   if (name === 'home-progress' && studioUser) window.homepageProgress?.open(_db(),window.__firestoreAPI);
@@ -1007,236 +846,37 @@ function populateAccountPage() {
   } catch(e) {}
 }
 
-function changeOwnPassword(){
-  const a=document.getElementById('acc_cur_pass'), b=document.getElementById('acc_new_pass'), c=document.getElementById('acc_confirm_pass');
-  a.value=b.value=c.value='';
-  showToast('Use the Firebase account reset process to change your password.',true);
-}
-
 // ─── TABLES ──────────────────────────────────────────────
 function statusPill(s) {
-  const map = { active:'status-active Active', review:'status-review In Review', complete:'status-complete Complete', pending:'status-pending Pending' };
+  const map = { active:'status-active Active', review:'status-review In Review', complete:'status-complete Complete', pending:'status-pending Pending', archived:'status-pending Archived' };
   const parts = (map[s] || 'status-pending Unknown').split(' ');
   return `<span class="status-pill ${parts[0]}">● ${parts.slice(1).join(' ')}</span>`;
 }
 
-function renderOverviewTable() {
-  const tbody = document.getElementById('overviewProjectsBody');
-  const active = projects.filter(p => p && p.status !== 'complete');
-  const completed = projects.filter(p => p?.status === 'complete');
-  document.getElementById('overviewActiveCount').textContent = active.length;
-  document.getElementById('overviewCompleteCount').textContent = completed.length;
-  document.getElementById('badge-active').textContent = active.length;
-  tbody.innerHTML = active.filter(p=>/^[A-Za-z0-9_-]+$/.test(p.id)).map(p => {
-    const pct=Math.min(100,Math.max(0,Number(p.pct)||0));
-    return `<tr>
-      <td><div class="proj-name">${esc(p.client)}</div></td>
-      <td><div class="proj-meta" style="color:var(--text-muted);font-size:13px;">${esc(p.pkg)}</div></td>
-      <td><div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div><span>${pct}%</span></td>
-      <td>${statusPill(p.status)}</td>
-      <td><button class="action-btn" onclick="openEditorForProject('${p.id}')">Edit</button></td>
-    </tr>`;
-  }).join('') || '<tr><td colspan="5" style="padding:16px">No active projects saved in this browser.</td></tr>';
+function projectEmptyText(){return projectReadState==='error'?'Unable to load shared projects. Use Refresh Projects.':projectReadState==='loading'?'Loading shared projects…':'No live projects yet. Create a new project to get started.';}
+function renderOverviewTable(){
+ const tbody=document.getElementById('overviewProjectsBody'),active=projects.filter(p=>!['complete','archived'].includes(p.status)),completed=projects.filter(p=>p.status==='complete'),ready=projectReadState==='ready';
+ document.getElementById('overviewActiveCount').textContent=ready?active.length:'–';document.getElementById('overviewCompleteCount').textContent=ready?completed.length:'–';document.getElementById('badge-active').textContent=ready?active.length:'–';
+ tbody.innerHTML=active.map(p=>`<tr><td><div class="proj-name">${esc(p.client)}</div></td><td>${esc(p.pkg)}</td><td><div class="mini-bar"><div class="mini-fill" style="width:${p.pct}%"></div></div><span>${p.pct}%</span></td><td>${statusPill(p.status)}</td><td><button class="action-btn" onclick="openEditorForProject('${p.id}')">Edit</button></td></tr>`).join('')||'<tr><td colspan="5" style="padding:16px">'+(ready&&projects.length?'No active projects.':projectEmptyText())+'</td></tr>';
 }
-
-function renderAllProjectsTable() {
-  const tbody = document.getElementById('allProjectsBody');
-  tbody.innerHTML = projects.map(p => `
-    <tr>
-      <td><div class="proj-name">${p.client}</div></td>
-      <td><div class="proj-code">${p.id}</div></td>
-      <td><div class="proj-meta" style="color:var(--text-muted);font-size:12px;">${p.pkg}</div></td>
-      <td>
-        <div class="mini-bar" style="width:80px;"><div class="mini-fill" style="width:${p.pct}%"></div></div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${p.pct}%</div>
-      </td>
-      <td>${statusPill(p.status)}</td>
-      <td><div style="font-size:12px;color:var(--text-muted);">${p.started}</div></td>
-      <td>
-        <div class="action-btns">
-          <button class="action-btn" onclick="openEditorForProject('${p.id}')">Edit</button>
-          <button class="action-btn" onclick="copyLink('${p.id}')">Link</button>
-          <button class="action-btn danger" onclick="archiveProject('${p.id}')">Archive</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
+function renderAllProjectsTable(){
+ const rows=projects.filter(p=>projectFilter?p.status===projectFilter:p.status!=='archived');
+ document.getElementById('allProjectsBody').innerHTML=rows.map(p=>`<tr><td><div class="proj-name">${esc(p.client)}</div></td><td><div class="proj-code">${esc(p.id)}</div></td><td>${esc(p.pkg)}</td><td><div class="mini-bar" style="width:80px"><div class="mini-fill" style="width:${p.pct}%"></div></div>${p.pct}%</td><td>${statusPill(p.status)}</td><td>${esc(p.started)}</td><td><div class="action-btns">${p.status==='archived'?`<button class="action-btn" onclick="restoreProject('${p.id}')">Restore</button>`:`<button class="action-btn" onclick="openEditorForProject('${p.id}')">Edit</button><button class="action-btn" onclick="openSharePreview('${p.id}')">Client access</button><button class="action-btn danger" onclick="archiveProject('${p.id}')">Archive</button>`}</div></td></tr>`).join('')||'<tr><td colspan="7" style="padding:16px">'+(projectReadState==='ready'&&projects.length?'No projects in this view.':projectEmptyText())+'</td></tr>';
 }
-
-function renderLinksTable() {
-  document.getElementById('linksTableBody').innerHTML='<tr><td colspan="5">Browser-only projects do not have shareable links. Use Client Previews to publish or unpublish an assigned client preview.</td></tr>';
+function renderLinksTable(){const rows=projects.filter(p=>p.status!=='archived'&&p.published&&p.clientUid);
+ document.getElementById('linksTableBody').innerHTML=rows.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.client)}</td><td>Private assigned tracker</td><td>Live</td><td><button class="action-btn" onclick="openSharePreview('${p.id}')">Share</button></td></tr>`).join('')||'<tr><td colspan="5">'+(projectReadState==='ready'?'No assigned, published trackers yet. Invite a client from Projects.':projectEmptyText())+'</td></tr>';
 }
+function filterProjects(status){projectFilter=status;renderAllProjectsTable();}
 
-function filterProjects(status) {
-  const rows = document.querySelectorAll('#allProjectsBody tr');
-  rows.forEach((r, i) => {
-    if (!status || projects[i]?.status === status) r.style.display = '';
-    else r.style.display = 'none';
-  });
-}
-
-// ─── EDITOR ──────────────────────────────────────────────
-function openEditorForProject(id) {
-  showPage('editor');
-  const sel = document.getElementById('editorProjectSelect');
-  const idx = projects.findIndex(p => p.id === id);
-  if (idx >= 0) {
-    sel.value = idx;
-    loadProjectIntoEditor();
-  }
-}
-
-function loadProjectIntoEditor() {
-  const idx = document.getElementById('editorProjectSelect').value;
-  if (idx === '') {
-    document.getElementById('editorDetailsPanel').style.display = 'none';
-    document.getElementById('editorStagesPanel').style.display = 'none';
-    document.getElementById('editorLinkPanel').style.display = 'none';
-    document.getElementById('completePanel').style.display = 'none';
-    return;
-  }
-  activeEditorProject = projects[parseInt(idx)];
-  const p = activeEditorProject;
-
-  document.getElementById('editorDetailsPanel').style.display = '';
-  document.getElementById('editorStagesPanel').style.display = '';
-  document.getElementById('editorLinkPanel').style.display = '';
-  document.getElementById('completePanel').style.display = 'none';
-
-  document.getElementById('editorPctDisplay').textContent = p.pct + '%';
-  document.getElementById('editorSlider').value = p.pct;
-  document.getElementById('editorSliderVal').textContent = p.pct;
-  document.getElementById('editorProgressVal').textContent = p.pct + '%';
-  const done = p.stages.filter(s => s.status === 'done').length;
-  document.getElementById('editorStagesDone').textContent = `${done}/${p.stages.length}`;
-  document.getElementById('editorTrackerLink').textContent = 'This browser-only project has no client link.';
-
-  renderEditorStages(p.stages);
-  updateNotifPreview(p.pct, p.client, p.id);
-}
-
-function renderEditorStages(stages) {
-  const list = document.getElementById('stagesEditorList');
-  list.innerHTML = stages.map((s, i) => `
-    <div class="stage-row" id="stageRow${i}">
-      <input type="text" class="form-input" value="${s.name}" placeholder="Stage name" oninput="updateNotifFromEditor()">
-      <input type="number" class="form-input" value="${s.pct}" min="0" max="100" placeholder="%" oninput="updateNotifFromEditor()" style="padding:9px 8px;">
-      <select class="stage-status-sel" onchange="updateNotifFromEditor()">
-        <option ${s.status==='done'?'selected':''}>Done ✓</option>
-        <option ${s.status==='active'?'selected':''}>Active ↻</option>
-        <option ${s.status==='pending'?'selected':''}>Pending</option>
-      </select>
-      <button class="remove-stage-btn" onclick="removeEditorStage(${i})">×</button>
-    </div>
-  `).join('');
-}
-
-function addEditorStage() {
-  if (!activeEditorProject) return;
-  activeEditorProject.stages.push({name:'', pct:0, status:'pending'});
-  renderEditorStages(activeEditorProject.stages);
-}
-
-function removeEditorStage(i) {
-  if (!activeEditorProject) return;
-  activeEditorProject.stages.splice(i, 1);
-  renderEditorStages(activeEditorProject.stages);
-}
-
-function onSliderChange(val) {
-  document.getElementById('editorSliderVal').textContent = val;
-  document.getElementById('editorProgressVal').textContent = val + '%';
-  document.getElementById('editorPctDisplay').textContent = val + '%';
-  updateNotifPreview(val, activeEditorProject?.client, activeEditorProject?.id);
-}
-
-function updateNotifFromEditor() {
-  if (!activeEditorProject) return;
-  const val = document.getElementById('editorSlider').value;
-  updateNotifPreview(val, activeEditorProject.client, activeEditorProject.id);
-}
-
-function updateNotifPreview(pct) {
-  document.getElementById('editorNotifPreview').textContent='Local progress: '+pct+'%. Push notifications are not connected. Update the assigned Client Preview for progress the client can see.';
-}
-
-function pushProjectUpdate() {
-  if (!activeEditorProject) { showToast('⚠', 'Select a project first.'); return; }
-  const pct = document.getElementById('editorSlider').value;
-  activeEditorProject.pct = parseInt(pct);
-  persistProjects(); // sync to shared localStorage
-  renderOverviewTable();
-  renderAllProjectsTable();
-  showToast('📲', 'Progress saved on this browser at '+pct+'%. No notification was sent.');
-}
-
-function markProjectComplete() {
-  if (!activeEditorProject) { showToast('⚠', 'Select a project first.'); return; }
-  showToast('!', 'Client sign-off is not connected. Nothing was sent.');
-}
-
-// ─── NEW PROJECT ─────────────────────────────────────────
-function openNewProjectModal() { document.getElementById('newProjectModal').classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-function createNewProject() {
-  const name = document.getElementById('npName').value.trim();
-  const phone = document.getElementById('npPhone').value.trim();
-  const service = document.getElementById('npService').value;
-  if (!name || !phone) { showToast('⚠', 'Name and phone required.'); return; }
-  const code = 'ERT-' + Date.now().toString().slice(-7);
-  const newProj = {
-    id: code, client: name, pkg: service, pct: 0, status: 'active',
-    started: new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'}),
-    stages: [
-      {name:'Requirements Gathering', pct:10, status:'active'},
-      {name:'Concept Development', pct:40, status:'pending'},
-      {name:'Client Review', pct:70, status:'pending'},
-      {name:'Revisions', pct:85, status:'pending'},
-      {name:'Final Delivery', pct:100, status:'pending'},
-    ]
-  };
-  projects.unshift(newProj);
-  renderOverviewTable();
-  renderAllProjectsTable();
-  renderLinksTable();
-  persistProjects(); // sync to shared localStorage so CMS sees the change
-  document.getElementById('badge-active').textContent = projects.filter(p => p.status !== 'complete').length;
-  closeModal('newProjectModal');
-  showToast('✓', 'Project saved in this browser. No client link was sent.');
-  document.getElementById('npName').value = '';
-  document.getElementById('npPhone').value = '';
-}
-
-// ─── LINK TOOLS ──────────────────────────────────────────
-function copyLink(id) { navigator.clipboard.writeText(`${location.origin}/client-preview.html?id=${id}`).then(() => showToast('📋', `Link copied for ${id}`)); }
-function copyEditorLink() { if (!activeEditorProject) return; copyLink(activeEditorProject.id); }
-function sendLinkWhatsApp() {
-  if (!activeEditorProject) return;
-  const link = `${location.origin}/client-preview.html?id=${activeEditorProject.id}`;
-  window.open(`https://wa.me/?text=Hi! Track your Erthdot project here: ${link}`, '_blank');
-}
-function sendLinkForProject(id, client) {
-  const link = `${location.origin}/client-preview.html?id=${id}`;
-  window.open(`https://wa.me/?text=Hi ${client}! Track your Erthdot project here: ${link}`, '_blank');
-}
-function generateQR() { showToast('📷', 'QR code generation — connect a QR library in production.'); }
-function deactivateLink() {showToast('!', 'Use Client Previews to unpublish a real client link. Nothing was sent.');}
-function deactivateLinkForProject(id) {showToast('!', 'Use Client Previews to unpublish a real client link.');}
-function archiveProject(id) {
-  if (confirm(`Archive project ${id}? It will be removed from the active list.`)) {
-    const idx = projects.findIndex(p => p.id === id);
-    if (idx >= 0) { projects.splice(idx, 1); persistProjects(); renderAllProjectsTable(); renderOverviewTable(); renderLinksTable(); }
-    showToast('📁', `Project ${id} archived.`);
-  }
-}
-function convertBookingToProject(name, pkg) {
-  document.getElementById('npName').value = name;
-  document.getElementById('npService').value = pkg + ' — K' + ({
-    'Startup Foundation':'4,000', 'Corporate Growth Suite':'9,500'
-  }[pkg] || '0');
-  openNewProjectModal();
-}
+// ─── EDITOR / NEW PROJECT ──────────────────────────────
+function openEditorForProject(id){if(!studioUser||!studioClientInvites.validId(id))return;showPage('previews');return openEditPreview(id);}
+function loadProjectIntoEditor(){const id=document.getElementById('editorProjectSelect').value;if(!id){showToast('⚠','Select a project.');return;}return openEditorForProject(id);}
+function openNewProjectModal(){showPage('previews');openNewPreviewModal();}
+function closeModal(id){document.getElementById(id)?.classList.remove('open');}
+async function archiveProject(id){if(!studioUser||!studioClientInvites.validId(id)||!confirm('Archive this project and unpublish its tracker? The record is retained.'))return;
+ try{const {doc,updateDoc}=window.__firestoreAPI;await updateDoc(doc(_db(),'previews',id),{archived:true,published:false});await refreshProjects();void renderPreviews();showToast('✓','Project archived. Restore it from Archived if needed.');}catch{showToast('⚠','Archive failed. No project was deleted.');}}
+async function restoreProject(id){if(!studioUser||!studioClientInvites.validId(id))return;
+ try{const {doc,updateDoc}=window.__firestoreAPI;await updateDoc(doc(_db(),'previews',id),{archived:false,published:false});await refreshProjects();void renderPreviews();showToast('✓','Restored as a private draft.');}catch{showToast('⚠','Restore failed.');}}
 
 // Verified studio staff share a single booking queue in Firestore.
 let currentBookings=[];
@@ -1328,22 +968,7 @@ async function addWhatsAppBooking(){
     await renderBookings();
   }catch{showToast('⚠','Booking not saved. Keep the original WhatsApp request.');}
 }
-async function convertBookingFromData(idx){
-  const b=currentBookings[idx];
-  if(!b)return;
-  document.getElementById('npName').value=b.name;
-  document.getElementById('npPhone').value=b.phone;
-  const options=document.getElementById('npService');
-  options.querySelector('[data-booking-service]')?.remove();
-  const service=String(b.service||'').trim();
-  const known=Array.from(options.options).find(o=>o.value===service||o.value.split(' - K')[0]===service);
-  if(known)options.value=known.value;
-  else if(service){const opt=document.createElement('option');opt.value=service;opt.textContent=service;opt.dataset.bookingService='true';options.append(opt);options.value=service;}
-  const d=document.getElementById('npDate');
-  d.value=/^\d{4}-\d{2}-\d{2}$/.test(b.date)?b.date:'';
-  document.getElementById('npDeposit').value='no';
-  openNewProjectModal();
-}
+async function convertBookingFromData(idx){const b=currentBookings[idx];if(!studioUser||!b)return;openNewProjectModal();document.getElementById('pvNewClient').value=b.name||'';document.getElementById('pvNewTitle').value=b.service||'';document.getElementById('pvNewPkg').value=b.service||'';}
 async function trackerFromBooking(idx,button) {
   const b=currentBookings[idx];
   if (!studioUser || !b || !_db() || b.status!=='Confirmed' || button.disabled) return;
@@ -1401,25 +1026,32 @@ const PREVIEW_BASE_URL = location.origin + '/client-preview.html?id=';
 function _db() { return window.__firestoreDb; }
 
 async function loadPreviews() {
-  if (!_db()) return [];
+  if (!_db()) throw Error('Firestore unavailable');
   try {
-    const { getDocs, collection, query, orderBy } = window.__firestoreAPI;
-    const q    = query(collection(_db(), 'previews'), orderBy('createdAt','desc'));
-    const snap = await getDocs(q);
-    return snap.docs.filter(d=>/^[A-Za-z0-9_-]{1,100}$/.test(d.id)).map(d => ({ ...d.data(), id:d.id }));
-  } catch(e) { console.error('loadPreviews', e); return []; }
+    const {getDocsFromServer,collection}=window.__firestoreAPI;
+    const snap=await getDocsFromServer(collection(_db(),'previews'));
+    return snap.docs.filter(d=>/^[A-Za-z0-9_-]{1,100}$/.test(d.id)).map(d=>({...d.data(),id:d.id})).filter(p=>p.archived!==true).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+  } catch(e) { throw e; }
 }
 
 async function savePreview(preview) {
   if (!_db()) { showToast('⚠','Firebase not ready'); return false; }
   try {
-    const { doc, setDoc, updateDoc } = window.__firestoreAPI;
-    const { id, published, clientUid, ...content } = preview;
+    const {doc,runTransaction}=window.__firestoreAPI;
+    const {id,published,clientUid,...content}=preview;
+    if(!studioClientInvites.validId(id))return false;
     const ref=doc(_db(),'previews',id);
-    if(preview===_editingPreviewData) await updateDoc(ref,content);
-    else await setDoc(ref,{...content,published:false});
+    const revision=Number(preview.revision)||0;
+    await runTransaction(_db(),async tx=>{
+      const snap=await tx.get(ref);
+      if(preview===_editingPreviewData){
+        if(!snap.exists()||snap.data().archived===true|| (Number(snap.data().revision)||0)!==revision)throw Error('Project changed or archived');
+        tx.update(ref,{note:String(preview.note||''),progress:Math.max(0,Math.min(100,Number(preview.progress)||0)),status:preview.status||'active',stages:Array.isArray(preview.stages)?preview.stages:[],items:Array.isArray(preview.items)?preview.items:[],revision:revision+1});
+      }else{if(snap.exists())throw Error('Project already exists');tx.set(ref,{...content,published:false,revision:1});}
+    });
+    if(preview===_editingPreviewData)preview.revision=revision+1;
     return true;
-  } catch(e) { console.error('savePreview', e); showToast('⚠','Save failed — check connection or access'); return false; }
+  } catch(e) { console.error('savePreview', e); showToast('⚠','Save failed — refresh if the project changed or was archived.'); return false; }
 }
 
 async function deletePreviewDoc(id) {
@@ -1442,7 +1074,7 @@ async function renderPreviews() {
   empty.style.display = '';
   empty.textContent   = 'Loading previews…';
 
-  const list = await loadPreviews();
+  let list;try{list=await loadPreviews();}catch{empty.textContent='Could not load shared previews. Try Refresh Projects.';return;}
   grid.querySelectorAll('.pv-card').forEach(c => c.remove());
 
   if (!list.length) {
@@ -1494,7 +1126,6 @@ function openNewPreviewModal() {
   document.getElementById('pvNewClient').value = '';
   document.getElementById('pvNewTitle').value  = '';
   document.getElementById('pvNewPkg').value    = '';
-  document.getElementById('pvNewCode').value   = '';
   document.getElementById('newPreviewModal').classList.add('open');
 }
 
@@ -1504,22 +1135,20 @@ async function createPreview() {
   if (!clientName) { showToast('⚠', 'Client name is required.'); return; }
 
   const id    = 'PV-' + Date.now().toString(36).toUpperCase();
-  const code  = document.getElementById('pvNewCode').value.trim();
-  const matchedProj = code ? projects.find(p => p.id === code) : null;
 
   const newPreview = {
     clientName,
     projectTitle:    projectTitle || 'Design Project',
-    package:         document.getElementById('pvNewPkg').value.trim() || (matchedProj ? matchedProj.pkg : ''),
+    package:         document.getElementById('pvNewPkg').value.trim(),
     started:         new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),
     createdAt:       Date.now(),
-    progress:        matchedProj ? matchedProj.pct : 0,
+    progress:        0,
     status:          'active',
     published:       false,
     note:            '',
     items:           [],
-    linkedProjectId: code || '',
-    stages:          matchedProj ? JSON.parse(JSON.stringify(matchedProj.stages)) : [
+    linkedProjectId: '',
+    stages:          [
       {name:'Requirements Gathering', pct:10, status:'active'},
       {name:'Concept Development',    pct:40, status:'pending'},
       {name:'Client Review',          pct:70, status:'pending'},
@@ -1529,7 +1158,7 @@ async function createPreview() {
   };
 
   if(!await savePreview({ id, ...newPreview }))return;
-  await renderPreviews();
+  await refreshProjects();await renderPreviews();
   closeModal('newPreviewModal');
   showToast('◉', `Preview room created for ${clientName}`);
   openEditPreview(id);
@@ -1544,6 +1173,7 @@ async function togglePublish(id, pub) {
     const ref=doc(_db(),'previews',id);
     const snap=await getDocFromServer(ref);
     if(!snap.exists())return;
+    if(snap.data().archived===true){showToast('!','Restore the archived project first.');return;}
     if(pub&&!snap.data().clientUid){await openClientInvite(id);return;}
     await updateDoc(ref,{published:pub});
     await renderPreviews();
@@ -1566,10 +1196,11 @@ let _editingPreviewData = null;
 
 async function openEditPreview(id) {
   if (!_db()) { showToast('⚠','Firebase not ready'); return; }
-  const { doc, getDoc } = window.__firestoreAPI;
-  const snap = await getDoc(doc(_db(), 'previews', id));
-  if (!snap.exists()) { showToast('⚠','Preview not found'); return; }
-  const p = { id, ...snap.data() };
+  if(!studioUser||!studioClientInvites.validId(id))return;
+  const {doc,getDocFromServer}=window.__firestoreAPI;
+  let snap;try{snap=await getDocFromServer(doc(_db(),'previews',id));}catch{showToast('⚠','Could not load the project. Try again.');return;}
+  if(!snap.exists()||snap.data().archived===true){showToast('⚠','Project not found or archived.');return;}
+  const p={...snap.data(),id};
   _editingPreviewData = p;
   editingPreviewId    = id;
 
@@ -1587,17 +1218,6 @@ async function openEditPreview(id) {
   onAddTypeChange();
   renderEditItems(p.items || []);
   renderPvStages(p.stages || []);
-
-  // Populate project sync dropdown
-  const sel = document.getElementById('editPvProjectLink');
-  sel.innerHTML = '<option value="">— Select a project to sync from —</option>';
-  projects.forEach(proj => {
-    const opt      = document.createElement('option');
-    opt.value      = proj.id;
-    opt.textContent = `${proj.id} — ${proj.client} (${proj.pct}%)`;
-    if (p.linkedProjectId === proj.id) opt.selected = true;
-    sel.appendChild(opt);
-  });
 
   document.getElementById('editPreviewModal').classList.add('open');
 }
@@ -1665,7 +1285,7 @@ function renderPvStages(stages) {
   const list = document.getElementById('editPvStagesList');
   list.innerHTML = '';
   if (!stages || !stages.length) {
-    list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">No stages yet — add one below or sync from a project.</div>';
+    list.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:8px 0;">No stages yet — add one below.</div>';
     return;
   }
   stages.forEach((s, i) => {
@@ -1708,25 +1328,6 @@ function collectPvStages() {
   });
 }
 
-async function syncFromProject() {
-  const projId = document.getElementById('editPvProjectLink').value;
-  if (!projId) { showToast('⚠', 'Select a project to sync from.'); return; }
-  const proj = projects.find(p => p.id === projId);
-  if (!proj || !_editingPreviewData) return;
-
-  document.getElementById('editPvPct').value = proj.pct;
-  document.getElementById('editPvPctLabel').textContent = proj.pct + '%';
-  document.getElementById('editPvStatus').value = proj.status || 'active';
-
-  _editingPreviewData.progress        = proj.pct;
-  _editingPreviewData.status          = proj.status || 'active';
-  _editingPreviewData.stages          = JSON.parse(JSON.stringify(proj.stages || []));
-  _editingPreviewData.linkedProjectId = projId;
-  if(!await savePreview(_editingPreviewData))return;
-  renderPvStages(_editingPreviewData.stages);
-  showToast('↻', `Synced from ${proj.client} (${proj.id})`);
-}
-
 async function savePreviewEdits() {
   if (!_editingPreviewData) return;
   _editingPreviewData.note     = document.getElementById('editPvNote').value.trim();
@@ -1734,7 +1335,7 @@ async function savePreviewEdits() {
   _editingPreviewData.status   = document.getElementById('editPvStatus').value;
   _editingPreviewData.stages   = collectPvStages();
   if(!await savePreview(_editingPreviewData))return;
-  await renderPreviews();
+  await refreshProjects();await renderPreviews();
   closeModal('editPreviewModal');
   showToast('✓', 'Preview updated.');
 }
@@ -1922,41 +1523,18 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
   m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
 });
 
-// ─── CMS SYNC CHECK ──────────────────────────────────────
-function checkCmsSync() {
-  // Re-load projects from shared localStorage (CMS may have updated it)
-  const refreshed = loadProjects();
-  if (JSON.stringify(refreshed) !== JSON.stringify(projects)) {
-    if (confirm('The CMS has updated project data. Pull the latest changes into your dashboard?')) {
-      projects = refreshed;
-      renderOverviewTable();
-      renderAllProjectsTable();
-      renderLinksTable();
-      showToast('✓', 'Projects updated from CMS');
-    }
-  } else {
-    // Count in each source
-    const cmsRaw = localStorage.getItem(PROJ_KEY);
-    const count = cmsRaw ? JSON.parse(cmsRaw).length : 0;
-    showToast('⟳', 'In sync — ' + count + ' project(s). Last checked now.');
-  }
-}
-
-// Auto-save projects to shared localStorage whenever they change
-function persistProjects() {
-  saveProjects(projects);
-}
+// CMS edits content only. Project data is never read from browser storage.
 </script>
 
 <!-- FIREBASE MODULE — initialises Firestore and exposes it globally -->
 <script type="module">
   import { app, observe, isAdmin, signOut } from './studio-auth.js';
   import { getFirestore, collection, doc, getDocs, getDoc, getDocFromServer, setDoc,
-           deleteDoc, updateDoc, query, orderBy, limit, getDocsFromServer, runTransaction, serverTimestamp, writeBatch } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
+           deleteDoc, updateDoc, query, orderBy, limit, getDocsFromServer, runTransaction, serverTimestamp, writeBatch, onSnapshot } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
   window.__firestoreDb  = getFirestore(app);
-  window.__firestoreAPI = { collection, doc, getDocs, getDoc, getDocFromServer, setDoc, deleteDoc, updateDoc, query, orderBy, limit, getDocsFromServer, runTransaction, serverTimestamp, writeBatch };
-  window.studioLogout=async()=>{await signOut(); location.replace('creator-login.html');};
+  window.__firestoreAPI = { collection, doc, getDocs, getDoc, getDocFromServer, setDoc, deleteDoc, updateDoc, query, orderBy, limit, getDocsFromServer, runTransaction, serverTimestamp, writeBatch, onSnapshot };
+  window.studioLogout=async()=>{projectUnsubscribe?.();await signOut(); location.replace('creator-login.html');};
   let returningToLogin = false;
   observe(async user=>{
     if (returningToLogin) return;
