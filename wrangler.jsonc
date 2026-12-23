@@ -17,7 +17,8 @@
     ]
   },
   "compatibility_flags": [
-    "nodejs_compat"
+    "nodejs_compat",
+    "fetch_redirect_error"
   ],
   "durable_objects": {
     "bindings": [
