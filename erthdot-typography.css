@@ -1,8 +1,8 @@
 /* Public site typography only. Existing colour tokens, display artwork and layout remain intact. */
-@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:block}
+@font-face{font-family:Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:block}
+@font-face{font-family:Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:block}
 :root{--erthdot-body-font:"Erthdot Montserrat","Montserrat",Arial,sans-serif}
 body{font-family:var(--erthdot-body-font);font-size:1rem;line-height:1.6}
 button,input,select,textarea{font-family:var(--erthdot-body-font)}
@@ -211,3 +211,21 @@ html:not([data-theme="light"]) .stat-label{color:#a5a5a5}
 
 /* Prevent off-screen entrance transforms from widening the mobile layout viewport. */
 @media(max-width:900px){body .reveal-left,body .reveal-right,body .reveal{transform:none!important;opacity:1!important;transition:none!important}}
+
+/* Local Montserrat is the single text family, including runtime-created UI,
+   browser controls, placeholders, status messages and pseudo-element labels.
+   SVG artwork and dedicated icon glyphs are excluded; logo artwork is unchanged. */
+html,body,
+body :where(*):not(svg,svg *,canvas,img,.material-icons,.material-symbols-outlined,.material-symbols-rounded,.fa,.fas,.far,.fab,[data-icon-font]),
+body :where(*):not(svg,svg *,canvas,img,.material-icons,.material-symbols-outlined,.material-symbols-rounded,.fa,.fas,.far,.fab,[data-icon-font])::before,
+body :where(*):not(svg,svg *,canvas,img,.material-icons,.material-symbols-outlined,.material-symbols-rounded,.fa,.fas,.far,.fab,[data-icon-font])::after,
+body input::placeholder,body textarea::placeholder,body input::file-selector-button,body select option{
+  font-family:"Erthdot Montserrat","Montserrat",sans-serif!important;
+}
+
+/* Preserve the headline's three-line composition, colour/stroke and animation.
+   Montserrat is local; the former remote/missing display font is unnecessary. */
+@media(min-width:761px){
+ body #home .hero-title{font-weight:700;letter-spacing:-.035em;line-height:1.02}
+ body #home .hero-final-line{white-space:nowrap}
+}

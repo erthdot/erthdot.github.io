@@ -1,0 +1,26 @@
+/* Scoped to client workspace, not global dashboard. */
+#clientWorkspace{padding:clamp(14px,3vw,22px)}
+#clientWorkspace .workspace-count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#clientWorkspace .workspace-count-grid>div{border:1px solid #3b5948;border-radius:8px;padding:10px;min-width:0}
+#clientWorkspace .workspace-count-grid strong{display:block;font-size:clamp(1.2rem,4vw,1.65rem);font-variant-numeric:tabular-nums}
+#clientWorkspace .workspace-count-grid span{display:block;color:#b7c9be;font-size:.875rem}
+#clientWorkspace progress{width:100%;height:10px;accent-color:#8bd7a9}
+#clientWorkspace .workspace-group{border:1px solid #30493a;border-radius:10px;margin:10px 0;padding:12px}
+#clientWorkspace .workspace-group h4{font-size:1rem;margin:0 0 6px;color:#e6efe9;line-height:1.35}
+#clientWorkspace .workspace-group .group-count{font-size:.875rem;color:#abcbb7;font-weight:400;display:block}
+#clientWorkspace .workspace-task{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:12px 2px;overflow-wrap:anywhere}
+#clientWorkspace .workspace-task input{width:19px;height:19px;margin:2px 0;accent-color:#81d5a1}
+#clientWorkspace .workspace-task>button{grid-column:2;justify-self:start;margin:1px 0;min-height:40px}
+#clientWorkspace .workspace-task span{min-width:0}
+#clientWorkspace .workspace-task small{font-size:.8125rem;line-height:1.35}
+#clientWorkspace details.workspace-fold{border:1px solid #3b5948;border-radius:10px;margin:14px 0;padding:12px}
+#clientWorkspace details.workspace-fold>summary{cursor:pointer;font-size:1.05rem;font-weight:700;padding:8px 2px;min-height:44px}
+#clientWorkspace details.workspace-fold>summary:focus-visible,#clientViewToggle:focus-visible,#clientWorkspace input:focus-visible,#clientWorkspace button:focus-visible{outline:2px solid #a4e5bc;outline-offset:3px}
+#clientWorkspace .simulation-note{padding:8px 10px;border:1px solid #577b65;border-radius:8px;color:#d4e5db}
+#clientViewNotice{margin:12px auto;padding:12px;max-width:1100px;border:1px solid #8bc099;background:#172e20;color:#e6fae9;border-radius:8px}
+#clientViewToggle{display:inline-block;color:var(--text);padding:9px 12px;border:1px solid currentColor;border-radius:8px;text-decoration:none;font-size:.875rem}
+#clientViewToggle[hidden],#clientViewNotice[hidden],#clientWorkspace [hidden]{display:none!important}
+@media(max-width:480px){#clientWorkspace .workspace-count-grid{gap:5px}#clientWorkspace .workspace-count-grid>div{padding:9px 6px}#clientWorkspace .workspace-group{padding:9px}#clientWorkspace .workspace-task{grid-template-columns:22px minmax(0,1fr)}#clientViewNotice{margin:10px}}
+
+#app .preview-top-right [hidden]{display:none!important}
+@media(max-width:600px){#app .preview-top{height:auto;min-height:60px;padding:10px 12px;flex-wrap:wrap;gap:8px}#app .preview-top-right{gap:6px;justify-content:flex-start;max-width:100%;flex-wrap:wrap}#clientViewToggle{min-height:38px;white-space:normal;overflow-wrap:anywhere}}
