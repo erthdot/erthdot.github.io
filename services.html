@@ -88,21 +88,25 @@ body *{transition:background-color .35s ease, color .35s ease, border-color .35s
 
 /* ═══ THEME TOGGLE BUTTON — fixed, always visible while scrolling ═══ */
 #themeToggle{
-  position:fixed;bottom:20px;left:20px;z-index:9998;
-  width:44px;height:44px;border-radius:50%;border:0;
-  background:transparent;box-shadow:none;
-  display:flex;align-items:center;justify-content:center;cursor:pointer;
-  padding:0;
+  position:absolute;bottom:15px;left:clamp(20px,4vw,44px);z-index:3;
+  display:grid;place-items:center;width:44px;height:44px;border:0;padding:0;
+  background:transparent;box-shadow:none;outline-offset:2px;cursor:pointer;
+  color:var(--green-light);opacity:calc(var(--theme-visibility,1)*.76);
+  transition:opacity .18s ease;color-scheme:normal;
 }
-#themeToggle::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid var(--border);background:var(--dark-card);box-shadow:0 2px 7px rgba(0,0,0,.14);transition:border-color .2s,box-shadow .2s;}
-#themeToggle:hover::before{border-color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.18);}
-#themeToggle svg{width:16px;height:16px;position:absolute;transition:transform .25s ease,opacity .2s ease;}
-#themeToggle .icon-sun{color:var(--gold);opacity:0;transform:rotate(-90deg) scale(.4);}
-#themeToggle .icon-moon{color:var(--green-light);opacity:1;transform:rotate(0) scale(1);}
-html[data-theme="light"] #themeToggle .icon-sun{opacity:1;transform:rotate(0) scale(1);}
-html[data-theme="light"] #themeToggle .icon-moon{opacity:0;transform:rotate(90deg) scale(.4);}
-@media (max-width:640px){#themeToggle{bottom:10px;left:10px;}}
-@media(prefers-reduced-motion:reduce){#themeToggle svg,#themeToggle::before{transition:none}}
+#themeToggle::before,#themeToggle::after{content:none}
+#themeToggle:hover,#themeToggle:focus-visible{opacity:var(--theme-visibility,1)}
+#themeToggle svg{width:21px;height:21px;display:block;transform-origin:50% 50%}
+html[data-theme="light"] #themeToggle{color:var(--green-dark)}
+#themeToggle.is-turning svg{animation:themeIconTurn .62s ease-in-out 1 both}
+@keyframes themeIconTurn{0%{transform:rotate(0deg);opacity:1}48%{transform:rotate(172deg);opacity:.08}52%{transform:rotate(188deg);opacity:0}100%{transform:rotate(360deg);opacity:1}}
+#themeToggle.is-offscreen{pointer-events:none;opacity:0}
+#home #themeToggle{left:clamp(20px,4vw,44px)}
+.shop-header{position:relative}
+.shop-header #themeToggle{left:clamp(20px,4vw,44px);bottom:5px}
+@media(max-width:760px){#home #themeToggle,.shop-header #themeToggle{left:var(--mobile-gutter,20px)}body .shop-header{padding-bottom:62px}}
+@media(prefers-reduced-motion:reduce){#themeToggle{transition:none}#themeToggle.is-turning svg{animation:none}}
+
 
 /* ═══ PACKAGE BADGE — solid fill, not just text color, so it reads
    instantly against dark AND light theme alike ═══ */
@@ -1092,21 +1096,10 @@ body a:focus-visible,body button:focus-visible{outline:2px solid var(--green-lig
  body .shop-note{font-size:.9375rem;line-height:1.65;overflow-wrap:break-word}
 }
 </style>
-</head>
+<style>@media(max-width:760px){body .shop-header{padding-bottom:62px}}</style></head>
 <body class="page-enter">
 
-<button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
-  <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-  <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-</button>
-<script>
-function toggleTheme(){
-  const html = document.documentElement;
-  const isLight = html.getAttribute('data-theme') === 'light';
-  if (isLight) { html.removeAttribute('data-theme'); localStorage.setItem('erthdot_theme','dark'); }
-  else { html.setAttribute('data-theme','light'); localStorage.setItem('erthdot_theme','light'); }
-}
-</script>
+<script defer src="/theme-control.js?v=1"></script>
 
 <!-- NAV -->
 <nav id="mainNav">
@@ -1147,6 +1140,9 @@ function toggleTheme(){
 
 <!-- SHOP HEADER -->
 <section class="shop-header">
+  <button id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
   <a class="shop-crumb" href="index.html">&larr; Back to Home</a>
   <h1>The <span>Shop.</span></h1>
   <p>Compare design packages, or choose individual services. Enquire directly on WhatsApp.</p>
