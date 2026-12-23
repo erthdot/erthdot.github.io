@@ -43,12 +43,6 @@
 <link rel="icon" type="image/png" sizes="16x16" href="https://erthdot.com/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://erthdot.com/apple-touch-icon.png">
 <style>
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:300;font-display:swap;src:url('/fonts/montserrat-latin-300-normal.woff2') format('woff2');}
-@font-face{font-family:'Montserrat';font-style:italic;font-weight:300;font-display:swap;src:url('/fonts/montserrat-latin-300-italic.woff2') format('woff2');}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/montserrat-latin-400-normal.woff2') format('woff2');}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:500;font-display:swap;src:url('/fonts/montserrat-latin-500-normal.woff2') format('woff2');}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:600;font-display:swap;src:url('/fonts/montserrat-latin-600-normal.woff2') format('woff2');}
-@font-face{font-family:'Montserrat';font-style:normal;font-weight:700;font-display:swap;src:url('/fonts/montserrat-latin-700-normal.woff2') format('woff2');}
 @font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -852,6 +846,7 @@ function erthdotToolFor(raw){
 </script>
 <title>Erthdot Design | Branding and Graphic Design in Zambia</title>
 <link rel="stylesheet" href="./studio-homepage-progress.css">
+<link rel="stylesheet" href="./erthdot-typography.css">
 </head>
 <body class="page-enter">
 
@@ -1653,13 +1648,12 @@ function toggleTheme(){
   <div class="section-inner">
     <div class="section-label reveal">What We Offer</div>
     <h2 class="section-title reveal">Pick Your Package</h2>
-    <p class="section-sub reveal">Every service, every rate card, all in one place — browse the shop and book straight from there.</p>
+    <p class="section-sub reveal">Browse services and prices, or build your own package.</p>
     <div class="svc-hub-grid reveal">
       <a class="svc-hub-card" style="--panel-bg:#EF761B;--panel-fg:#0f0800;--panel-fg-soft:rgba(15,8,0,.62);" href="services.html#logos">
         <div class="svc-hub-copy">
-          <div class="svc-hub-eyebrow">Identity</div>
           <div class="svc-hub-name">Logo Design</div>
-          <div class="svc-hub-desc">Concepts, revisions &amp; full brand marks built to hold up anywhere.</div>
+          <div class="svc-hub-desc">Logo concepts, revisions &amp; finished brand marks.</div>
           <div class="svc-hub-from">Packages from <b>K1,500</b></div>
           <span class="svc-hub-cta">Browse Packages &rarr;</span>
         </div>
@@ -1670,9 +1664,8 @@ function toggleTheme(){
 
       <a class="svc-hub-card" style="--panel-bg:#f4f1ea;--panel-fg:#141410;--panel-fg-soft:rgba(20,20,16,.6);" href="services.html#brandkits">
         <div class="svc-hub-copy">
-          <div class="svc-hub-eyebrow">Brand Systems</div>
           <div class="svc-hub-name">Company Brand Kits</div>
-          <div class="svc-hub-desc">Profiles, stationery &amp; identity bundles that travel together.</div>
+          <div class="svc-hub-desc">Company profiles, stationery &amp; identity bundles.</div>
           <div class="svc-hub-from">Packages from <b>K950</b></div>
           <span class="svc-hub-cta">Browse Packages &rarr;</span>
         </div>
@@ -1683,7 +1676,6 @@ function toggleTheme(){
 
       <a class="svc-hub-card" style="--panel-bg:#0c2426;--panel-fg:#ffffff;--panel-fg-soft:rgba(255,255,255,.65);" href="services.html#social">
         <div class="svc-hub-copy">
-          <div class="svc-hub-eyebrow">Content &amp; Growth</div>
           <div class="svc-hub-name">Social Media Mgmt</div>
           <div class="svc-hub-desc">Content, scheduling &amp; growth plans run for you, week to week.</div>
           <div class="svc-hub-from">Packages from <b>K5,000</b></div>
@@ -1696,7 +1688,6 @@ function toggleTheme(){
 
       <a class="svc-hub-card" style="--panel-bg:#dcefe9;--panel-fg:#0f2b22;--panel-fg-soft:rgba(15,43,34,.62);" href="services.html#websites">
         <div class="svc-hub-copy">
-          <div class="svc-hub-eyebrow">Web</div>
           <div class="svc-hub-name">Web Building</div>
           <div class="svc-hub-desc">Websites, domain &amp; hosting sorted — live and ready to sell.</div>
           <div class="svc-hub-from">Packages from <b>K7,500</b></div>
@@ -2002,7 +1993,7 @@ function toggleTheme(){
     <!-- Section header -->
     <div class="promo-eyebrow reveal" style="margin-bottom:10px;">What's New at Erthdot</div>
     <h2 class="section-title reveal" style="color:var(--white);">More Than <span style="color:var(--cyan-light);">Design</span></h2>
-    <p class="section-sub reveal" style="max-width:600px;">Tools, services and innovations built to give every business an unfair advantage — most of them free.</p>
+    <p class="section-sub reveal" style="max-width:600px;">Tools and resources to help you plan your brand.</p>
 
     <div class="promo-grid reveal">
 
@@ -2032,10 +2023,9 @@ function toggleTheme(){
           </div>
         </div>
         <div class="promo-cta-block">
-          <div class="promo-free-badge">100% FREE</div>
-          <br>
+          
           <a href="erthdot-tools.html" class="btn-cyan" style="display:inline-block;text-decoration:none;">Open Tools &rarr;</a>
-          <p style="font-size:12px;color:var(--text-muted);margin-top:12px;font-family:'Montserrat',sans-serif;letter-spacing:1px;">No account needed</p>
+          <p style="font-size:14px;color:var(--text-muted);margin-top:12px;font-family:'Montserrat',sans-serif;letter-spacing:1px;">No account needed</p>
         </div>
       </div>
 
@@ -2046,7 +2036,7 @@ function toggleTheme(){
       <div class="subscribe-text">
         <div class="promo-eyebrow">Stay in the Loop</div>
         <div class="promo-title">Join the <span style="color:var(--cyan-light);">Promo Wishlist</span></div>
-        <p>Early access, launch discounts, and free design tips — no spam.</p>
+        <p>Get early access, launch discounts and free design tips.</p>
         <div class="subscribe-perks" style="margin-top:16px;">
           <span class="subscribe-perk">Early access pricing</span>
           <span class="subscribe-perk">Launch-day discounts</span>
@@ -2190,7 +2180,7 @@ async function handleSubscribe(){
       <div class="pkg-options" id="quotePkgs"></div>
     </div>
     <div class="quote-total" id="quoteTotal" style="display:none;">
-      <div style="font-size:12px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Total Investment</div>
+      <div style="font-size:14px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Total Investment</div>
       <div class="quote-amt" id="quoteTotalAmt">K0</div>
       <div class="quote-sub">50% deposit to book = <span id="quoteDeposit">K0</span></div>
     </div>
@@ -2691,7 +2681,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
     <div class="modal-title">View Your Project</div>
     <div class="modal-sub" style="margin-bottom:22px;">Enter the preview link or ID sent to you by your designer.</div>
     <input type="text" id="clientPreviewInput"
-      style="width:100%; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text); padding:12px 16px; border-radius:6px; font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:1px; outline:none; margin-bottom:14px;"
+      style="width:100%; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text); padding:12px 16px; border-radius:6px; font-family:'Montserrat',sans-serif; font-size:14px; letter-spacing:1px; outline:none; margin-bottom:14px;"
       placeholder="Paste your link or ID here..."
       onkeydown="if(event.key==='Enter') goToClientPreview()">
     <button onclick="goToClientPreview()"
@@ -2699,7 +2689,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
       onmouseover="this.style.background='var(--green-light)'" onmouseout="this.style.background='var(--green)'">
       Open Preview →
     </button>
-    <div style="font-family:'Montserrat',sans-serif; font-size:12px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-top:16px;">Your link looks like: erthdot.com/client-preview.html?id=PV-XXXXX</div>
+    <div style="font-family:'Montserrat',sans-serif; font-size:14px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-top:16px;">Your link looks like: erthdot.com/client-preview.html?id=PV-XXXXX</div>
   </div>
 </div>
 

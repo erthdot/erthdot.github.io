@@ -1,0 +1,50 @@
+/* Shared readability pass for the actual Creator, CMS and Client Space UI.
+   Document/PDF layout and brand artwork remain untouched. */
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+:root{--portal-font:"Erthdot Montserrat","Montserrat",Arial,sans-serif}
+body{font-family:var(--portal-font);font-size:1rem;line-height:1.55}
+body button,body input,body textarea,body select{font-family:var(--portal-font)}
+body input:not([type=checkbox]):not([type=radio]),body textarea,body select{font-size:1rem;line-height:1.45}
+body .sidebar-nav li a,body .btn-sm,body .action-btn,body .btn-pv,
+body .link-action-btn,body .copy-btn,body .nf-cta,body .item-website-btn,
+body .ni,body .tbtn,body .add-btn,body .btn-ok,body .btn-can,body .btn-pub,
+body .btn-folder,body .folder-chg,body .mbtn,body .s-out,body .workspace-panel button{
+ font-family:var(--portal-font);font-size:.875rem;line-height:1.4;letter-spacing:0
+}
+body .sidebar-role,body .sidebar-section-label,body .user-role-tag,body .stat-card-label,
+body .stat-card-sub,body .proj-table th,body .proj-meta,body .status-pill,
+body .form-label,body .booking-info-meta,body .booking-date,body .pv-card-client,
+body .pv-pub-badge,body .pv-card-meta-label,body .pv-card-meta-val,body .pv-items-count,
+body .nf-reasons-title,body .nf-support,body .protected-notice,body .preview-badge,
+body .preview-eyebrow,body .preview-meta-label,body .preview-meta-val,body .pkg-badge,
+body .preview-section-label,body .item-type-tag,body .note-card-label,body .stage-status,
+body .ws-bar-title,body .preview-footer-sub,body .loader-sub,body .security-note,
+body .creator-badge,body .attempts-left,body .fl label,body .s-logo-tag,body .s-grp-lbl,
+body .s-user,body .save-ind,body .cs,body .cl,body .hint,body .ov-lbl,body .ov-sub,
+body .wf-txt,body .pt,body .pfs,body .md-sub,body .act-txt,body .act-time,
+body .toast,body .chk-txt,body .mbadge,body .mwhere,body .suse,body .lfooter,
+body .lt,body .lerr,body .label{
+ font-family:var(--portal-font);font-size:.875rem;line-height:1.5;letter-spacing:.025em
+}
+body .sidebar-section-label{padding-block:15px 6px}
+body .sidebar-role,body .s-logo-tag{letter-spacing:.025em}
+body .sidebar-nav li a .nav-badge,body .user-avatar{font-size:.8125rem}
+body .proj-code,body .link-url,body .pv-item-url-disp,body .item-link-url,
+body .folder-path,body .pub-file-name,body .spath{font-size:.8125rem;line-height:1.4;overflow-wrap:anywhere}
+body .topbar-title,body .panel-title,body .sidebar-brand,body .preview-brand-name,
+body .nf-title,body .preview-client-name,body .progress-ring-label,body .progress-text strong{
+ font-family:var(--portal-font);font-weight:700;letter-spacing:-.025em;line-height:1.2
+}
+body .preview-client-name{font-size:clamp(2rem,5vw,3.75rem);overflow-wrap:anywhere}
+body .workspace-panel h2{font-size:1.35rem;line-height:1.3}
+body .workspace-panel h3{font-size:1.1rem;line-height:1.4}
+body .workspace-panel p,body .workspace-panel label,body .workspace-task span{font-size:.9375rem}
+body .workspace-panel small{font-size:.875rem}
+body .review-file h4{font-size:1rem;overflow-wrap:anywhere}
+body .workspace-panel select{max-width:100%}
+body .proj-table td{overflow-wrap:anywhere}
+body .action-btn{white-space:normal}
+body .topbar-title,body .preview-project-name{overflow-wrap:anywhere}
+body :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:760px){body .preview-eyebrow,body .preview-section-label{letter-spacing:.035em}body .workspace-panel{padding:16px}body .workspace-panel button,body .nf-cta{min-height:42px}body .preview-client-name{font-size:2.2rem}body .protected-notice{font-size:.8125rem}}

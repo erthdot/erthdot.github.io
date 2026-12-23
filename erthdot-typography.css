@@ -1,0 +1,76 @@
+/* Public site typography only. Existing colour tokens, display artwork and layout remain intact. */
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Erthdot Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url("./billing-montserrat-regular.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Montserrat;src:url("./billing-montserrat-bold.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+:root{--erthdot-body-font:"Erthdot Montserrat","Montserrat",Arial,sans-serif}
+body{font-family:var(--erthdot-body-font);font-size:1rem;line-height:1.6}
+button,input,select,textarea{font-family:var(--erthdot-body-font)}
+input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:1rem!important}
+p,li,dd,small{overflow-wrap:break-word}
+small{font-size:max(.875rem,1em)}
+/* Functional labels and pricing must remain legible; icons and graphic numerals may be smaller. */
+body .nav-links a,body .nav-cta,body .nav-creator-btn,body .form-label,
+body .btn-primary,body .btn-secondary,body .svc-btn,body .tab,body .tracker-btn,
+body .copy-btn,body .cal-day,body .shop-jumpnav a,body .promo-tool-pill,
+body .btn-next,body .btn-back-step,body .btn-whatsapp,body .btn-restart,
+body .btn-randomise,body .btn-bookmark,body .btn-export-png,body .btn-save-palette{
+ font-family:var(--erthdot-body-font);font-size:.9375rem;letter-spacing:.025em;line-height:1.35
+}
+body .section-label,body .hero-eyebrow,body .svc-hub-eyebrow,body .shop-banner-badge,
+body .promo-eyebrow,body .eyebrow,body .tools-eyebrow,body .stat-label,body .tag,
+body .cat-chip,body .pkg-badge,body .bestseller,body .promo-free-badge,
+body .gal-tag,body .shop-section-badge,body .footer-col h4{
+ font-family:var(--erthdot-body-font);font-size:.875rem;letter-spacing:.065em;line-height:1.4
+}
+body .svc-hub-from,body .svc-hub-cta,body .svc-tagline,body .svc-price small,
+body .svc-hub-footnote,body .shop-note,body .shop-crumb,body .step-title,
+body .date-selected,body .tracker-id,body .tracker-status,body .progress-label,
+body .stage-name,body .stage-date,body .link-url,body .expiry,body .pwa-note-title,
+body .proj-counter,body .proj-thumb-name,body .pkg-price,body .footer-bottom,
+body .scroll-text,body .gal-ticker,body .gal-hint,body .gal-progress-label,
+body .subscribe-note,body .subscribe-perk,body .toast,body .cal-days-header span,
+body .tnc-desc,body .step-label,body .form-hint,body .style-option,body .chip,
+body .summary-key,body .palette-result-sub,body .palette-tab,body .bookmark-text,
+body .saved-slot-label,body .saved-slot-empty,body .saved-slot-name,
+body .custom-warning,body .custom-color-slot label,body .ct-desc,body .ct-brands{
+ font-family:var(--erthdot-body-font);font-size:.875rem;line-height:1.5
+}
+body .section-sub,body .svc-hub-desc,body .shop-banner p,body .promo-body{font-family:var(--erthdot-body-font);font-size:1rem;line-height:1.6}
+body .fine,body .note,body .row-price,body .qty,body .category-link,
+body .summary li,body .total span,body .group summary span,body .top span,
+body .mobile-package a,body #feedback{font-family:var(--erthdot-body-font);font-size:.875rem;line-height:1.45}
+body .big-swatch .swatch-hex,body .hex-chip-code{font-size:.8125rem}
+body .saved-palettes-title span,body .custom-palette-badge,body .ct-keyword{font-size:.75rem}
+body :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+body .top-inner,body .mast-inner{flex-wrap:wrap}
+body .svc-hub-copy,body .shop-banner-copy{min-width:0}
+body .svc-hub-cta,body .svc-hub-from,body .shop-jumpnav a{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1200px) and (min-width:901px){body .nav-links{gap:clamp(8px,1vw,18px)}body .nav-links a{font-size:.875rem}}
+@media(max-width:760px){
+ body .section-sub{font-size:1rem}
+ body .svc-hub-card .svc-hub-copy,body .shop-banner-copy{padding:clamp(18px,5vw,28px)}
+ body .mobile-menu a{font-family:var(--erthdot-body-font);font-weight:700;font-size:clamp(1.25rem,4vw,1.65rem);letter-spacing:0}
+ body .group summary span{float:none;display:block;margin:.2rem 0 0}
+ body .row-price{min-width:0}
+}
+@media(max-width:400px){
+ body .pick{grid-template-columns:1.15rem minmax(0,1fr)}
+ body .row-price{grid-column:2;text-align:left;justify-self:start}
+ body .mobile-package{gap:.4rem}
+ body .mobile-package a{white-space:normal;text-align:center}
+}
+
+/* Montserrat hierarchy for normal headings; keep the existing large hero and logo artwork. */
+body .section-title,body .shop-section-head h2,body .shop-banner h2,body .tool-title,
+body .color-theory-title,body .svc-hub-name,body .svc-name,body .modal-title,
+body .tnc-name,body .summary-title,body .palette-result-label,body .custom-palette-title,
+body .ct-name,body .cal-month{
+ font-family:var(--erthdot-body-font);font-weight:700;letter-spacing:-.025em;line-height:1.2
+}
+body .section-title,body .shop-section-head h2,body .tool-title{font-size:clamp(1.8rem,3.6vw,3rem)}
+body .svc-hub-name,body .shop-banner h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+body .svc-name,body .tnc-name,body .ct-name{font-size:1.125rem}
+body .modal-title,body .color-theory-title{font-size:clamp(1.5rem,3vw,2rem)}
+body .section-label,body .hero-eyebrow,body .svc-hub-eyebrow,body .shop-banner-badge,
+body .promo-eyebrow,body .eyebrow,body .tools-eyebrow{letter-spacing:.04em}
