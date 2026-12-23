@@ -1,0 +1,33 @@
+.erd-share-host{position:relative}
+button.erd-share-button{display:grid;place-items:center;position:absolute;right:10px;top:10px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid currentColor;color:#173725;background:#f4f1ea;font:700 25px/1 Arial;cursor:pointer}
+.erd-share-host>.erd-share-button~.svc-name{padding-right:44px}
+.erd-share-host>.erd-share-button~h2{padding-right:44px}
+.erd-share-dialog{border:1px solid #bfcec1;border-radius:12px;background:#f4f1ea;color:#193629;width:min(92vw,520px);max-height:90vh;overflow:auto;padding:20px;box-shadow:0 10px 50px #0007;font:16px/1.45 Montserrat,Arial,sans-serif}
+.erd-share-dialog::backdrop{background:#0009}
+.erd-share-dialog h2{font-size:1.3rem;margin:0 0 12px}
+.erd-share-dialog textarea{width:100%;min-height:88px;padding:10px;font:inherit;margin:10px 0;box-sizing:border-box}
+.erd-share-preview{width:min(100%,240px);height:auto;display:block;margin:auto}
+.erd-share-preview[hidden],.erd-share-dialog button[hidden]{display:none!important}
+.erd-share-dialog p{font-size:.9rem}
+.erd-share-actions{display:flex;flex-wrap:wrap;gap:8px}
+.erd-share-actions button{padding:10px 14px;min-height:44px;border:1px solid #16613c;background:#fff;color:#173725;border-radius:6px;font:inherit;cursor:pointer}
+.erd-share-actions button:disabled{opacity:.55;cursor:not-allowed}
+.erd-share-button:focus-visible,.erd-share-actions button:focus-visible{outline:3px solid #1a784b;outline-offset:3px}
+
+.erd-share-actions .erd-share-whatsapp{display:inline-flex;align-items:center;padding:10px 14px;min-height:44px;border:1px solid #16613c;color:#173725;background:#fff;border-radius:6px;font:inherit;text-decoration:none;box-sizing:border-box}
+
+/* Reserve a full button-height heading area even on narrow ala cards. */
+.erd-share-host>.erd-share-button~.ala-name,.erd-share-host>.erd-share-button~.svc-name{padding-right:52px;min-height:44px;overflow-wrap:anywhere}
+@media(max-width:360px){.erd-share-host>.erd-share-button~.ala-name,.erd-share-host>.erd-share-button~.svc-name{padding-right:52px;min-width:0} .erd-share-dialog{padding:14px}}
+
+/* Keep functional share control quiet beside public package titles. */
+body button.erd-share-button{width:42px;height:42px;background:transparent;color:var(--text-muted,#b7bdb9);border:1px solid var(--border,#65746b);border-radius:8px;font:600 24px/1 var(--erthdot-body-font,Montserrat,Arial,sans-serif)}
+body button.erd-share-button:hover{color:var(--white,#fff);border-color:var(--green-light,#22a060)}
+body .shop-banner-copy button.erd-share-button{color:var(--panel-fg);border-color:currentColor}
+body .shop-banner-copy.erd-share-host>h2{padding-right:48px}
+body .erd-share-host>.erd-share-button~.svc-name,body .erd-share-host>.erd-share-button~.ala-name{min-height:42px}
+body .erd-share-dialog{position:fixed;inset:0;margin:auto;max-width:calc(100% - 28px);max-height:calc(100% - 28px);font-family:var(--erthdot-body-font,Montserrat,Arial,sans-serif);box-sizing:border-box}
+body .erd-share-dialog h2{color:#173725}
+body .erd-share-dialog textarea{color:#173725;background:#fff;border:1px solid #bfcec1;border-radius:8px}
+body .erd-share-dialog .erd-share-actions button,body .erd-share-dialog .erd-share-whatsapp{font-size:.9375rem;min-height:44px}
+@media(max-width:600px){body .erd-share-dialog{padding:16px}body .erd-share-actions{display:grid;grid-template-columns:1fr 1fr}body .erd-share-actions button,body .erd-share-actions a{justify-content:center;text-align:center;padding:8px;line-height:1.35}body .erd-share-preview{width:min(100%,194px)}}

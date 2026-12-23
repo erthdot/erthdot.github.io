@@ -890,8 +890,8 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 </script>
 <title>Erthdot Design | Services and Rate Cards in Zambia</title>
 <link rel="stylesheet" href="./erthdot-typography.css?v=20261223-3">
-<link rel="stylesheet" href="/public-site-search.css?v=20261223-1">
-<script defer src="/public-site-search.js?v=20261223-1"></script>
+<link rel="stylesheet" href="/public-site-search.css?v=20261223-3">
+<script defer src="/public-site-search.js?v=20261223-3"></script>
 <style id="services-editorial-cleanup">
 /* Keep service photography and category colours. Remove visual noise from rate cards. */
 body .shop-header{padding-bottom:50px}
@@ -962,7 +962,75 @@ body .mobile-menu .package-menu-link{color:var(--green-light);font-weight:700}
 html[data-theme="light"] body .mobile-menu .package-menu-link{color:var(--green-dark)}
 }
 </style>
-</head>
+<style id="sales-resource-cleanup">
+body .sales-nav-quote{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+body .sales-quote-section{padding-block:clamp(28px,5vw,56px);background:var(--off-black)}
+body .sales-quote-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+body .sales-quote-inner .section-title{margin:0 0 10px;font-size:clamp(1.6rem,3.5vw,2.4rem)}
+body .sales-quote-inner p{max-width:60ch;line-height:1.65;color:var(--text-muted);font-size:1rem}
+body .sales-quote-actions{display:flex;flex-wrap:wrap;gap:10px}
+body .sales-quote-actions a{min-height:44px;padding:12px 18px;text-align:center}
+body .legacy-quote-choice{padding:14px;margin-top:16px;background:var(--dark-card);border:1px solid var(--border);border-radius:9px}
+body .legacy-quote-choice strong{color:var(--white)}
+body .legacy-quote-choice p{margin:8px 0 12px}
+body .useful-resources{padding-block:clamp(30px,5vw,64px);background:var(--off-black)}
+body .useful-resources .section-title{margin:0 0 9px}
+body .useful-resources .section-sub{margin-bottom:18px}
+body .resource-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+body .resource-link-grid a{display:block;padding:16px 18px;border-radius:10px;background:var(--dark-card);border:1px solid var(--border);color:var(--text);text-decoration:none;line-height:1.4}
+body .resource-link-grid a:hover{border-color:var(--green-light)}
+body .resource-link-grid strong{display:block;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:5px}
+body .resource-link-grid span{display:block;font-size:.875rem;color:var(--text-muted)}
+body .newsletter-compact{margin-top:14px;border:1px solid var(--border);border-radius:9px;background:var(--dark-card);padding:14px 17px}
+body .newsletter-compact summary{cursor:pointer;font-weight:700;font-size:.9375rem;color:var(--white)}
+body .newsletter-compact p{font-size:.875rem;color:var(--text-muted);margin:10px 0}
+body .newsletter-compact .subscribe-form{display:grid;gap:8px;max-width:500px;margin-top:12px}
+body .newsletter-compact .subscribe-form label{font-size:.875rem;font-weight:600;color:var(--text)}
+body .newsletter-compact .subscribe-form .btn-primary{margin-top:8px}
+body #subSuccess{color:var(--green-light);font-size:.875rem;margin-top:9px}
+body .compact-footer{padding:28px clamp(20px,4vw,44px) 56px}
+body .compact-footer .footer-top{grid-template-columns:1.1fr 1fr 1fr;gap:18px 26px;margin-bottom:16px}
+body .compact-footer .footer-brand{display:flex;flex-direction:column;gap:5px}
+body .compact-footer .footer-brand-name{font-size:1.1rem;font-weight:700;letter-spacing:.05em;color:var(--white);text-decoration:none}
+body .compact-footer .footer-brand p{font-size:.875rem;line-height:1.45;max-width:none;margin-bottom:3px}
+body .compact-footer .footer-col h4{font-family:var(--erthdot-body-font);font-size:.875rem;font-weight:700;color:var(--white);letter-spacing:0;text-transform:none;margin:0 0 9px}
+body .compact-footer .footer-brand a:not(.footer-brand-name),body .compact-footer .footer-col a,body .compact-footer .footer-service-details a,body .compact-footer .footer-bottom a{font-size:.875rem;color:var(--text-muted);text-decoration:none;line-height:1.4;margin-bottom:6px;overflow-wrap:anywhere}
+body .compact-footer a:hover{color:var(--white)}
+body .footer-service-details{grid-column:1/-1;border-top:1px solid var(--border);padding-top:10px}
+body .footer-service-details summary{font-size:.875rem;color:var(--text-muted);cursor:pointer}
+body .footer-service-details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:6px 12px;margin-top:10px}
+body .footer-bottom{padding-top:12px;font-size:.8125rem;gap:10px}
+body .svc-card{cursor:default}
+body .svc-btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+body .ala-enquire{margin-top:10px;min-height:40px;font-size:.875rem}
+body .svc-card .svc-btn{white-space:normal}
+html:not([data-theme="light"]) body .sales-quote-inner p,html:not([data-theme="light"]) body .resource-link-grid span,html:not([data-theme="light"]) body .compact-footer .footer-col a,html:not([data-theme="light"]) body .compact-footer a:not(.footer-brand-name),html:not([data-theme="light"]) body .compact-footer p,html:not([data-theme="light"]) body .newsletter-compact p,html:not([data-theme="light"]) body .footer-service-details summary{color:#b7bdb9}
+@media(max-width:760px){
+body .sales-quote-inner{grid-template-columns:minmax(0,1fr);gap:16px}
+body .sales-quote-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+body .useful-resources{padding:30px 20px}
+body .resource-link-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+body .resource-link-grid a{padding:12px 14px}
+body .compact-footer{padding:25px 20px 48px}
+body .compact-footer .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;margin-bottom:12px}
+body .compact-footer .footer-brand{grid-column:1/-1}
+body .compact-footer .footer-bottom{flex-wrap:wrap}
+}
+</style>
+<link rel="stylesheet" href="/section-share.css?v=1">
+<script defer src="/section-share.js?v=1"></script>
+<style id="public-reliability-polish">
+body .reveal,body .reveal-left,body .reveal-right{opacity:1!important;transform:none!important}
+body .hero{background:radial-gradient(ellipse at 75% 15%,rgba(34,160,96,.12),transparent 58%),var(--black)}
+body .hero-stats{gap:20px 32px;flex-wrap:wrap}
+body .hero-stats .stat-num{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(15px,1.8vw,23px);letter-spacing:0}
+body .hero-stats .stat-label{font-size:13px;letter-spacing:0;text-transform:none}
+body .compact-footer .footer-bottom{gap:12px;flex-wrap:wrap}
+body .mobile-menu a[href="creator-login.html"]{font-size:.875rem;font-weight:500;color:var(--text-muted);margin-top:8px}
+body a:focus-visible,body button:focus-visible{outline:2px solid var(--green-light);outline-offset:3px}
+@media(max-width:480px){body .hero-stats{gap:16px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body .hero-stats .stat-num{font-size:16px}body .hero-stats .stat-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style></head>
 <body class="page-enter">
 
 <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
@@ -987,15 +1055,13 @@ function toggleTheme(){
   <ul class="nav-links">
     <li><a href="index.html#gallery">Work</a></li>
     <li><a href="services.html" class="active">Services</a></li>
-    <li><a href="index.html#book">Book</a></li>
-    <li><a href="index.html#tracker">Track Project</a></li>
-    <li><a href="index.html#process">How It Works</a></li>
+    <li><a href="/#resources">Resources</a></li>
+    <li><a href="index.html#tracker">Client space</a></li>
     <li><a href="erthdot-tools.html" class="nav-tools-link"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Free Tools</a></li>
   </ul>
   <div class="nav-right">
-    <a class="nav-creator-btn" href="creator-login.html" style="text-decoration:none;display:inline-flex;align-items:center;">Creator Login</a>
-    <a class="nav-cta" href="index.html#book" style="text-decoration:none;">Get a Quote</a>
-    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <a class="nav-cta" href="/build-your-package.html" style="text-decoration:none;">Get a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false" onclick="toggleMobileMenu()">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1003,19 +1069,17 @@ function toggleTheme(){
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" onclick="toggleMobileMenu()">&#10005;</button>
+  <button class="mobile-menu-close" aria-label="Close navigation" onclick="toggleMobileMenu()">&#10005;</button>
   <a href="index.html#gallery">Work</a>
   <a href="services.html">Services</a>
   <a class="package-menu-link" href="/build-your-package.html">Build My Package</a>
-  <a href="index.html#book">Book</a>
-  <a href="index.html#tracker">Track Project</a>
+  <a href="/#resources">Resources &amp; FAQs</a>
+  <a href="index.html#tracker">Client space</a>
   <a href="index.html#process">How It Works</a>
   <a href="erthdot-tools.html" style="color:var(--green-light);display:inline-flex;align-items:center;gap:10px;background:rgba(34,160,96,0.12);border:1px solid rgba(34,160,96,0.45);border-radius:30px;padding:10px 22px;font-size:clamp(16px,4.5vw,20px);">
     <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--green-light);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
     Free Tools
   </a>
-  <a href="index.html#book" style="color:var(--green-light);">Get a Quote</a>
-  <a href="client-preview.html">View My Project</a>
   <a href="creator-login.html">Creator Login</a>
 </div>
 
@@ -1023,12 +1087,14 @@ function toggleTheme(){
 <section class="shop-header">
   <a class="shop-crumb" href="index.html">&larr; Back to Home</a>
   <h1>The <span>Shop.</span></h1>
-  <p>Browse our services, compare packages and book the one that fits your business.</p>
+  <p>Compare design packages, or choose individual services. Enquire directly on WhatsApp.</p>
   <div class="shop-jumpnav">
     <a class="cat-logo" href="#logos">Logo Design</a>
     <a class="cat-brandkit" href="#brandkits">Company Brand Kits</a>
     <a class="cat-social" href="#social">Social Media</a>
     <a class="cat-web" href="#websites">Web Building</a>
+    <a href="/build-your-package.html#category-6">Printing</a>
+    <a href="/build-your-package.html#category-4">Packaging &amp; labels</a>
   </div>
 </section>
 
@@ -1044,27 +1110,28 @@ function toggleTheme(){
         <img data-media="svc-logo" src="projects/attachment_68224226.png" alt="Logo design concept — geometric mark on a construction grid" loading="lazy">
       </div>
     </div>
+    <p style="margin:0 0 18px;font-size:1rem"><a style="color:var(--green-light);text-decoration:underline" href="/build-your-package.html?item=instant-logo">Only need one logo? See Instant Logo →</a></p>
     <div class="services-grid">
-      <div class="svc-card" onclick="goToBook('logo','Identity Lite','K1,500',1500)">
+      <div class="svc-card" id="package-logos-identity-lite" data-service-category="logo">
         <h3 class="svc-name">Identity Lite</h3>
         <div class="svc-desc"><ul class="svc-list"><li>2 primary logo concepts</li><li>High-res PNG/JPG + basic color palette</li><li>2 revisions included</li></ul><span class="svc-tagline">Perfect for individuals and side projects.</span></div>
-        <div class="svc-action-row"><div class="svc-price">K1,500</div><button class="svc-btn" type="button" aria-label="Select and book Identity Lite">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K1,500</div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AIdentity%20Lite%20(Logo%20Design)%0AListed%20price%3A%20K1%2C500%0AIncludes%3A%202%20primary%20logo%20concepts%3B%20High-res%20PNG%2FJPG%20%2B%20basic%20color%20palette%3B%202%20revisions%20included%3B%20Perfect%20for%20individuals%20and%20side%20projects.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-identity-lite" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Identity Lite">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('logo','Startup Foundation','K4,000',4000)">
+      <div class="svc-card" id="package-logos-startup-foundation" data-service-category="logo">
         <h3 class="svc-name">Startup Foundation</h3>
         <div class="bestseller">Best Seller</div>
         <div class="svc-desc"><ul class="svc-list"><li>3 logo concepts + variations</li><li>Vector files (AI/SVG/PDF)</li><li>Company profile + social starter pack</li><li>4 revisions included</li></ul></div>
-        <div class="svc-action-row"><div class="svc-price">K4,000</div><button class="svc-btn" type="button" aria-label="Select and book Startup Foundation">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K4,000</div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AStartup%20Foundation%20(Logo%20Design)%0AListed%20price%3A%20K4%2C000%0AIncludes%3A%203%20logo%20concepts%20%2B%20variations%3B%20Vector%20files%20(AI%2FSVG%2FPDF)%3B%20Company%20profile%20%2B%20social%20starter%20pack%3B%204%20revisions%20included%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-startup-foundation" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Startup Foundation">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('logo','Corporate Growth Suite','K9,500',9500)">
+      <div class="svc-card" id="package-logos-corporate-growth-suite" data-service-category="logo">
         <h3 class="svc-name">Corporate Growth Suite</h3>
         <div class="svc-desc"><ul class="svc-list"><li>Multiple premium concepts</li><li>Full stationery: letterhead, email signature, biz card</li><li>Social brand kit + mini style guide</li><li>6 revisions included</li></ul></div>
-        <div class="svc-action-row"><div class="svc-price">K9,500</div><button class="svc-btn" type="button" aria-label="Select and book Corporate Growth Suite">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K9,500</div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0ACorporate%20Growth%20Suite%20(Logo%20Design)%0AListed%20price%3A%20K9%2C500%0AIncludes%3A%20Multiple%20premium%20concepts%3B%20Full%20stationery%3A%20letterhead%2C%20email%20signature%2C%20biz%20card%3B%20Social%20brand%20kit%20%2B%20mini%20style%20guide%3B%206%20revisions%20included%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-corporate-growth-suite" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Corporate Growth Suite">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('logo','Elite Executive','K17,500',17500)">
+      <div class="svc-card" id="package-logos-elite-executive" data-service-category="logo">
         <h3 class="svc-name">Elite Executive</h3>
         <div class="svc-desc"><ul class="svc-list"><li>Everything pack — all logo variants</li><li>Full corporate stationery</li><li>Brand bible (15+ pages)</li><li>30 days social media management + basic website</li></ul></div>
-        <div class="svc-action-row"><div class="svc-price">K17,500+</div><button class="svc-btn" type="button" aria-label="Select and book Elite Executive">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K17,500+</div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AElite%20Executive%20(Logo%20Design)%0AListed%20price%3A%20K17%2C500%2B%0AIncludes%3A%20Everything%20pack%20%E2%80%94%20all%20logo%20variants%3B%20Full%20corporate%20stationery%3B%20Brand%20bible%20(15%2B%20pages)%3B%2030%20days%20social%20media%20management%20%2B%20basic%20website%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-elite-executive" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Elite Executive">Enquire on WhatsApp</a></div>
       </div>
     </div>
   </div>
@@ -1083,39 +1150,39 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid">
-      <div class="svc-card" onclick="goToBook('brandkit','Foundation Kit','K950',950)">
+      <div class="svc-card" id="package-brandkits-foundation-kit" data-service-category="brandkit">
         <h3 class="svc-name">Foundation Kit</h3>
         <div class="svc-desc">Essential logo (1 concept) + business card design (front &amp; back). The essential starter.</div>
-        <div class="svc-action-row"><div class="svc-price">K950 </div><button class="svc-btn" type="button" aria-label="Select and book Foundation Kit">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K950 </div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AFoundation%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K950%0AIncludes%3A%20Essential%20logo%20(1%20concept)%20%2B%20business%20card%20design%20(front%20%26%20back).%20The%20essential%20starter.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-foundation-kit" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Foundation Kit">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Company Profile','K1,500',1500)">
+      <div class="svc-card" id="package-brandkits-company-profile" data-service-category="brandkit">
         <h3 class="svc-name">Company Profile</h3>
         <div class="svc-desc">Professional company profile design (up to 4 pages), print &amp; digital ready. Great for tenders, pitches and partner decks.</div>
-        <div class="svc-action-row"><div class="svc-price">K1,500 </div><button class="svc-btn" type="button" aria-label="Select and book Company Profile">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K1,500 </div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0ACompany%20Profile%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K1%2C500%0AIncludes%3A%20Professional%20company%20profile%20design%20(up%20to%204%20pages)%2C%20print%20%26%20digital%20ready.%20Great%20for%20tenders%2C%20pitches%20and%20partner%20decks.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-company-profile" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Company Profile">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Professional Kit','K1,900',1900)">
+      <div class="svc-card" id="package-brandkits-professional-kit" data-service-category="brandkit">
         <h3 class="svc-name">Professional Kit</h3>
         <div class="svc-desc">Company profile design (up to 4 pages) + letterhead design (digital-ready).</div>
-        <div class="svc-action-row"><div class="svc-price">K1,900 </div><button class="svc-btn" type="button" aria-label="Select and book Professional Kit">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K1,900 </div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AProfessional%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K1%2C900%0AIncludes%3A%20Company%20profile%20design%20(up%20to%204%20pages)%20%2B%20letterhead%20design%20(digital-ready).%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-professional-kit" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Professional Kit">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Identity Kit','K2,300',2300)">
+      <div class="svc-card" id="package-brandkits-identity-kit" data-service-category="brandkit">
         <h3 class="svc-name">Identity Kit</h3>
         <div class="bestseller">Popular</div>
         <div class="svc-desc">Professional logo design + company profile design (up to 4 pages).</div>
-        <div class="svc-action-row"><div class="svc-price">K2,300 </div><button class="svc-btn" type="button" aria-label="Select and book Identity Kit">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K2,300 </div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AIdentity%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K2%2C300%0AIncludes%3A%20Professional%20logo%20design%20%2B%20company%20profile%20design%20(up%20to%204%20pages).%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-identity-kit" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Identity Kit">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Full Suite Kit','K3,500',3500)">
+      <div class="svc-card" id="package-brandkits-full-suite-kit" data-service-category="brandkit">
         <h3 class="svc-name">Full Suite Kit</h3>
         <div class="svc-desc">Professional logo + company profile (4 pages) + complete stationery documentation set (letterhead, biz card, invoice, quotation, receipt, envelope &amp; more) &mdash; a larger set than the à la carte Quick-Pack.</div>
-        <div class="svc-action-row"><div class="svc-price">K3,500 </div><button class="svc-btn" type="button" aria-label="Select and book Full Suite Kit">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K3,500 </div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AFull%20Suite%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K3%2C500%0AIncludes%3A%20Professional%20logo%20%2B%20company%20profile%20(4%20pages)%20%2B%20complete%20stationery%20documentation%20set%20(letterhead%2C%20biz%20card%2C%20invoice%2C%20quotation%2C%20receipt%2C%20envelope%20%26%20more)%20%E2%80%94%20a%20larger%20set%20than%20the%20%C3%A0%20la%20carte%20Quick-Pack.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-full-suite-kit" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Full Suite Kit">Enquire on WhatsApp</a></div>
       </div>
     </div>
     <div style="margin-top:24px;padding:20px;background:var(--dark-card);border:1px solid var(--border);border-radius:8px;">
       <h4 style="font-size:14px;color:var(--white);margin-bottom:14px;">Stationery &Agrave; La Carte</h4>
       <div class="ala-grid">
-        <div class="ala-card"><div class="ala-name">Stationery Quick-Pack</div><div class="ala-desc">Biz Card + Letterhead + Receipt + Invoice + Quotation + 1 Extra</div><div class="ala-price">K350</div></div>
-        <div class="ala-card"><div class="ala-name">Business Card Design</div><div class="ala-desc">Front &amp; back, print-ready files</div><div class="ala-price">K150</div></div>
-        <div class="ala-card"><div class="ala-name">Letterhead / Invoice / Quote</div><div class="ala-desc">Per item, price varies</div><div class="ala-price">Enquire</div></div>
+        <div class="ala-card" id="package-brandkits-stationery-quick-pack"><div class="ala-name">Stationery Quick-Pack</div><div class="ala-desc">Biz Card + Letterhead + Receipt + Invoice + Quotation + 1 Extra</div><div class="ala-price">K350</div><a class="svc-btn ala-enquire" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AStationery%20Quick-Pack%20(Stationery%20%C3%80%20La%20Carte)%0AListed%20price%3A%20K350%0AIncludes%3A%20Biz%20Card%20%2B%20Letterhead%20%2B%20Receipt%20%2B%20Invoice%20%2B%20Quotation%20%2B%201%20Extra%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-stationery-quick-pack" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Stationery Quick-Pack">Enquire on WhatsApp</a></div>
+        <div class="ala-card" id="package-brandkits-business-card-design"><div class="ala-name">Business Card Design</div><div class="ala-desc">Front &amp; back, print-ready files</div><div class="ala-price">K150</div><a class="svc-btn ala-enquire" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0ABusiness%20Card%20Design%20(Stationery%20%C3%80%20La%20Carte)%0AListed%20price%3A%20K150%0AIncludes%3A%20Front%20%26%20back%2C%20print-ready%20files%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-business-card-design" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Business Card Design">Enquire on WhatsApp</a></div>
+        <div class="ala-card" id="package-brandkits-letterhead-invoice-quote"><div class="ala-name">Letterhead / Invoice / Quote</div><div class="ala-desc">Per item, price varies</div><div class="ala-price">Enquire</div><a class="svc-btn ala-enquire" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0ALetterhead%20%2F%20Invoice%20%2F%20Quote%20(Stationery%20%C3%80%20La%20Carte)%0APrice%3A%20Please%20quote%0AIncludes%3A%20Per%20item%2C%20price%20varies%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-letterhead-invoice-quote" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Letterhead / Invoice / Quote">Enquire on WhatsApp</a></div>
       </div>
     </div>
   </div>
@@ -1134,20 +1201,20 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
-      <div class="svc-card" onclick="goToBook('social','Starter Sprint','K5,000',5000)">
+      <div class="svc-card" id="package-social-starter-sprint" data-service-category="social">
         <h3 class="svc-name">Starter Sprint</h3>
         <div class="svc-desc"><ul class="svc-list"><li>1 month · 12 posts + 2 reels</li><li>Up to 2 platforms</li><li>Audit, content calendar &amp; scheduling</li><li>Monthly analytics</li></ul></div>
-        <div class="svc-action-row"><div class="svc-price">K5,000 <small>1 month</small></div><button class="svc-btn" type="button" aria-label="Select and book Starter Sprint">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K5,000 <small>1 month</small></div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AStarter%20Sprint%20(Social%20Media%20Management)%0AListed%20price%3A%20K5%2C000%0AIncludes%3A%201%20month%20%C2%B7%2012%20posts%20%2B%202%20reels%3B%20Up%20to%202%20platforms%3B%20Audit%2C%20content%20calendar%20%26%20scheduling%3B%20Monthly%20analytics%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-social-starter-sprint" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Starter Sprint">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('social','Growth Momentum','K9,400',9400)">
+      <div class="svc-card" id="package-social-growth-momentum" data-service-category="social">
         <h3 class="svc-name">Growth Momentum</h3>
         <div class="svc-desc"><ul class="svc-list"><li>2 months · 16 posts + 4 reels + 10 stories</li><li>Up to 3 platforms</li><li>Action plan &amp; brand theme</li><li>Community engagement</li></ul></div>
-        <div class="svc-action-row"><div class="svc-price">K9,400 <small>2 months &mdash; save K600</small></div><button class="svc-btn" type="button" aria-label="Select and book Growth Momentum">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K9,400 <small>2 months &mdash; save K600</small></div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AGrowth%20Momentum%20(Social%20Media%20Management)%0AListed%20price%3A%20K9%2C400%0AIncludes%3A%202%20months%20%C2%B7%2016%20posts%20%2B%204%20reels%20%2B%2010%20stories%3B%20Up%20to%203%20platforms%3B%20Action%20plan%20%26%20brand%20theme%3B%20Community%20engagement%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-social-growth-momentum" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Growth Momentum">Enquire on WhatsApp</a></div>
       </div>
-      <div class="svc-card" onclick="goToBook('social','Market Authority','K17,000',17000)">
+      <div class="svc-card" id="package-social-market-authority" data-service-category="social">
         <h3 class="svc-name">Market Authority</h3>
         <div class="svc-desc"><ul class="svc-list"><li>4 months · 22 posts + 8 reels + 15 stories</li><li>Up to 4 platforms</li><li>Full multi-channel strategy</li><li>Priority design &amp; revisions</li></ul></div>
-        <div class="svc-action-row"><div class="svc-price">K17,000 <small>4 months &mdash; save K3,000</small></div><button class="svc-btn" type="button" aria-label="Select and book Market Authority">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K17,000 <small>4 months &mdash; save K3,000</small></div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AMarket%20Authority%20(Social%20Media%20Management)%0AListed%20price%3A%20K17%2C000%0AIncludes%3A%204%20months%20%C2%B7%2022%20posts%20%2B%208%20reels%20%2B%2015%20stories%3B%20Up%20to%204%20platforms%3B%20Full%20multi-channel%20strategy%3B%20Priority%20design%20%26%20revisions%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-social-market-authority" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Market Authority">Enquire on WhatsApp</a></div>
       </div>
     </div>
     <div class="shop-note"><strong style="color:var(--accent,var(--green-light));">Ad Boosting:</strong> Standard (you pay Meta directly) or Managed Budget (K2,000 advance, we handle distribution). Contact <strong>+260971009632</strong></div>
@@ -1167,10 +1234,10 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
-      <div class="svc-card" onclick="goToBook('website','Website Basic','K7,500',7500)">
+      <div class="svc-card" id="package-websites-website-basic" data-service-category="website">
         <h3 class="svc-name">Website Basic</h3>
         <div class="svc-desc"><ul class="svc-list"><li>Domain name registration — 1st year included</li><li>1 year of hosting included</li><li>Core pages built &amp; live (home, about, services, contact)</li><li>Mobile-friendly, ready to share</li></ul><span class="svc-tagline">The foundation — everything you need to be live online.</span></div>
-        <div class="svc-action-row"><div class="svc-price">K7,500 <small>Domain + hosting &middot; 1st year</small></div><button class="svc-btn" type="button" aria-label="Select and book Website Basic">Select &amp; Book</button></div>
+        <div class="svc-action-row"><div class="svc-price">K7,500 <small>Domain + hosting &middot; 1st year</small></div><a class="svc-btn" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20to%20enquire%20about%20this%20service%3A%0A%0AWebsite%20Basic%20(Web%20Building)%0AListed%20price%3A%20K7%2C500%0AIncludes%3A%20Domain%20name%20registration%20%E2%80%94%201st%20year%20included%3B%201%20year%20of%20hosting%20included%3B%20Core%20pages%20built%20%26%20live%20(home%2C%20about%2C%20services%2C%20contact)%3B%20Mobile-friendly%2C%20ready%20to%20share%3B%20The%20foundation%20%E2%80%94%20everything%20you%20need%20to%20be%20live%20online.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-websites-website-basic" target="_blank" rel="noopener noreferrer" aria-label="Enquire on WhatsApp about Website Basic">Enquire on WhatsApp</a></div>
       </div>
     </div>
     <div class="shop-note"><strong style="color:var(--accent,var(--green-light));">Scales with your needs:</strong> the Basic build covers a standard site — price goes up from there for extras like e-commerce, booking systems, member logins, or more pages. Contact <strong>+260971009632</strong> for a tailored quote.</div>
@@ -1178,114 +1245,40 @@ function toggleTheme(){
 </section>
 
 <!-- FOOTER -->
-<footer>
+<footer class="compact-footer">
   <div class="footer-inner">
-    <div class="footer-top reveal">
-      <div class="footer-brand">
-        <span>ERTHDOT</span>
-        <p>For the love of design. Professional branding, logos, and social media management based in Lusaka, Zambia.</p>
-        <div style="margin-top:14px;"><span class="tag">Lusaka, Zambia</span><span class="tag">Est. 2022</span></div>
-      </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <a href="/logo-design.html">Logo Design</a>
-        <a href="/company-branding.html">Company Branding</a>
-        <a href="/company-profile-design.html">Company Profile Design</a>
-        <a href="/corporate-stationery.html">Corporate Stationery Design</a>
-        <a href="/social-media-management.html">Social Media Management</a>
-        <a href="/website-development.html">Website Development</a>
-        <a href="#logos">Logo Design</a>
-        <a href="#brandkits">Company Brand Kits</a>
-        <a href="#social">Social Media Mgmt</a>
-        <a href="#websites">Web Building</a>
-        <a href="#brandkits">Stationery</a>
-      </div>
-      <div class="footer-col">
-        <h4>Client Portal</h4>
-        <a href="index.html#book">Book a Slot</a>
-        <a href="index.html#tracker">Track My Project</a>
-        <a href="index.html#book">Get a Quote</a>
-        <a href="index.html#process">How It Works</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="tel:+260971009632">+260 971 009 632</a>
-        <a href="mailto:caleb@erthdot.com">caleb@erthdot.com</a>
-        <a href="https://wa.me/260971009632" target="_blank">WhatsApp Us</a>
-      </div>
+    <div class="footer-top">
+      <div class="footer-brand"><a href="/" class="footer-brand-name">ERTHDOT</a><p>Design studio · Lusaka, Zambia</p><a href="https://wa.me/260971009632" target="_blank" rel="noopener noreferrer">+260 971 009 632</a><a href="mailto:caleb@erthdot.com">caleb@erthdot.com</a><a href="https://www.linkedin.com/in/Erthdot" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/services.html">Services</a><a href="/build-your-package.html">Build my package</a><a href="/#gallery">Portfolio</a><a href="/erthdot-tools.html">Free tools</a></div>
+      <div class="footer-col"><h4>Client &amp; help</h4><a href="/#tracker">Track my project</a><a href="/branding-in-zambia.html#guide">Branding guide</a><a href="/branding-in-zambia.html#questions">Questions &amp; answers</a><a href="/erthdot-startup-branding-checklist.pdf" download>Startup checklist</a></div>
+      <details class="footer-service-details"><summary>More service information</summary><div><a href="/logo-design.html">Logo design</a><a href="/company-branding.html">Company branding</a><a href="/company-profile-design.html">Company profiles</a><a href="/corporate-stationery.html">Corporate stationery</a><a href="/social-media-management.html">Social media</a><a href="/website-development.html">Website development</a></div></details>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Erthdot Design. All rights reserved.</span>
-      <span>50% deposit to secure &middot; +260971009632</span>
-    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Erthdot Design. All rights reserved.</span><a href="/#process">How it works</a><a href="/creator-login.html">Creator login</a></div>
   </div>
 </footer>
 
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
 <script>
-// ─── NAV SCROLL (hide on scroll-down, show on scroll-up) ───────────────────
-(function(){
-  const nav = document.getElementById('mainNav');
-  let lastY = 0, ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      nav.classList.toggle('scrolled', y > 40);
-      if (window.innerWidth <= 768) {
-        const menu = document.getElementById('mobileMenu');
-        const menuOpen = menu.classList.contains('open');
-        if (!menuOpen) {
-          if (y > lastY && y > 80) { nav.classList.add('nav-hidden'); }
-          else { nav.classList.remove('nav-hidden'); }
-        }
-      } else {
-        nav.classList.remove('nav-hidden');
-      }
-      lastY = y;
-      ticking = false;
-    });
-  });
-})();
-
-// ─── MOBILE MENU ───────────────────────────────────────
+// Keep navigation visible as customers scroll.
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>40),{passive:true});
+// Mobile menu: keyboard and touch friendly, with one destination per action.
 function toggleMobileMenu(){
-  const menu = document.getElementById('mobileMenu');
-  const burger = document.getElementById('hamburger');
-  const nav = document.getElementById('mainNav');
-  const isOpen = menu.classList.contains('open');
-  menu.classList.toggle('open');
-  burger.classList.toggle('open');
-  if (!isOpen) { nav.classList.remove('nav-hidden'); document.body.style.overflow = 'hidden'; }
-  else { document.body.style.overflow = ''; }
+ const menu=document.getElementById('mobileMenu'),burger=document.getElementById('hamburger'),open=!menu.classList.contains('open');
+ menu.classList.toggle('open',open);burger.classList.toggle('open',open);
+ burger.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';
+ if(open)menu.querySelector('.mobile-menu-close').focus();else burger.focus();
 }
-document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(link => {
-  link.addEventListener('click', function(e) {
-    const target = this.getAttribute('href');
-    if (!target || target === '#') return;
-    e.preventDefault();
-    const menu = document.getElementById('mobileMenu');
-    const burger = document.getElementById('hamburger');
-    menu.classList.remove('open');
-    burger.classList.remove('open');
-    document.body.style.overflow = '';
-    setTimeout(() => {
-      const el = document.querySelector(target);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 320);
-  });
-});
-
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('mobileMenu').classList.contains('open'))toggleMobileMenu();});
+document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(link=>{link.removeAttribute('onclick');link.addEventListener('click',()=>{if(document.getElementById('mobileMenu').classList.contains('open'))toggleMobileMenu();});});
 // ─── REVEAL ON SCROLL ──────────────────────────────────
 const reveals = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-const io = new IntersectionObserver(entries=>{
+if('IntersectionObserver' in window){const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
   });
 },{threshold:.12});
-reveals.forEach(r=>io.observe(r));
+reveals.forEach(r=>io.observe(r));}
 
 // ─── CARD GLOW ─────────────────────────────────────────
 function cardGlow(e,el){
@@ -1302,13 +1295,7 @@ function showToast(msg){
   t._t=setTimeout(()=>t.classList.remove('show'),3500);
 }
 
-// ─── SEND SELECTION BACK TO THE MAIN SITE TO BOOK ──────
-// Opens the quote modal on index.html, pre-selected, then scrolls to booking.
-function goToBook(cat,name,price,num){
-  showToast('Taking you to booking with '+name+' selected...');
-  const params = new URLSearchParams({svc:cat,name:name,price:price,num:num});
-  setTimeout(()=>{ window.location.href = 'index.html?'+params.toString()+'#book'; }, 350);
-}
 </script>
 </body>
 </html>
+

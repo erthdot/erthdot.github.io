@@ -465,10 +465,10 @@ code{background:#0c0c0c;padding:1px 5px;border-radius:3px;font-size:11px;}
 // DATA
 // ═══════════════════════════════════════════
 const DEFAULTS = {
-  hero:{ ey:'Erthdot Design Studio \u2014 Lusaka, Zambia', l1:'FOR THE', l2:'LOVE', l3:'DESIGN.', sub:'Professional logos, brand kits, company profiles & social media management. Simply designed and emailed. No long meetings.', b1:'View Packages', b2:'Build My Quote \u2192' },
-  stats:[{n:'150+',l:'Brands Created'},{n:'48hr',l:'Avg Turnaround'},{n:'4',l:'Service Tiers'},{n:'K800',l:'Starting From'}],
+  hero:{ ey:'Erthdot Design Studio \u2014 Lusaka, Zambia', l1:'FOR THE', l2:'LOVE', l3:'DESIGN.', sub:'Branding, print and website design for businesses in Zambia. Choose a service or build your own package.', b1:'View Services', b2:'Build My Package \u2192' },
+  stats:[{n:'ZMW',l:'Clear quotes'},{n:'WhatsApp',l:'Direct enquiries'},{n:'Private',l:'Project space'},{n:'Free',l:'Branding resources'}],
   services:{
-    lbl:'What We Offer', ttl:'Pick Your Package', sub:'Choose a service below to instantly get a quote and book your slot.',
+    lbl:'What We Offer', ttl:'Pick Your Package', sub:'Browse services and prices, or build your own package.',
     pkgs:[
       {name:'Identity Lite',price:'K1,500',desc:'2 primary logo concepts, high-res PNG/JPG, basic colour palette, 2 revisions.'},
       {name:'Startup Foundation',price:'K4,000',desc:'3 logo concepts + variations, vector files, company profile, social media starter pack, 4 revisions.'},
@@ -493,10 +493,10 @@ const DEFAULTS = {
   },
   seo:{
     ttl:'Erthdot Design Studio | Logo, Branding & Social Media \u2014 Lusaka, Zambia',
-    dsc:'Erthdot is a Lusaka-based creative design studio offering professional logo design, brand kits, company profiles and social media management. Fast turnaround, no long meetings. Starting from K800.',
+    dsc:'Erthdot is a Lusaka-based creative design studio offering professional logo design, brand kits, company profiles and social media management. Fast turnaround, no long meetings. Request a quote in ZMW.',
     kw:'logo design Zambia, branding Lusaka, graphic designer Zambia, company profile design, social media management Zambia, brand kit Lusaka, Erthdot',
     img:'og-image.jpg', url:'https://erthdot.com',
-    og:'Professional logos, brand kits, company profiles & social media management. Simply designed and delivered. Starting from K800.',
+    og:'Professional logos, brand kits, company profiles & social media management. Simply designed and delivered. Request a quote in ZMW.',
     og_ttl:'Erthdot Design Studio | Logo & Branding in Lusaka, Zambia',
     phone:'+260971009632',
     toolsTtl:'Erthdot Tools | Logo Brief & Brand Colour Generator \u2014 Lusaka, Zambia',
@@ -683,12 +683,12 @@ function applyCmsGroup(group,src){
     const h=D.hero;
     for(const [re,value,name] of [
       [/(<div class="hero-eyebrow">)[^<]*(<\/div>)/,x(h.ey),'Hero eyebrow'],
-      [/(<h1 class="hero-title">)[\s\S]*?(<\/h1>)/,x(h.l1)+'<br><span class="accent">'+x(h.l2)+'</span><br>OF <span class="stroke">'+x(h.l3)+'</span>','Hero title'],
+      [/(<h1 class="hero-title">)[\s\S]*?(<\/h1>)/,x(h.l1)+'<br><span class="accent">'+x(h.l2)+'</span><br><span class="hero-final-line">OF <span class="stroke">'+x(h.l3)+'</span></span>','Hero title'],
       [/(<p class="hero-sub">)[^<]*(<\/p>)/,x(h.sub),'Hero description']
     ])src=replaceRequired(src,re,(m,a,b)=>a+value+b,name);
     return replaceRequired(src,/(<div class="hero-actions">)([\s\S]*?)(<\/div>)/,(m,a,links,z)=>{
       links=links.replace(/(<a\b[^>]*class="btn-primary"[^>]*>)[^<]*(<\/a>)/,(all,o,c)=>o+x(h.b1)+c);
-      links=links.replace(/(<button\b[^>]*class="btn-secondary"[^>]*>)[^<]*(<\/button>)/,(all,o,c)=>o+x(h.b2)+c);
+      links=links.replace(/(<a\b[^>]*class="btn-secondary"[^>]*>)[^<]*(<\/a>)/,(all,o,c)=>o+x(h.b2)+c);
       return a+links+z;
     },'Hero actions');
   }

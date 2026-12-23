@@ -24,7 +24,7 @@
 <meta property="og:url" content="https://erthdot.com/">
 <meta property="og:site_name" content="Erthdot Design">
 <meta property="og:title" content="Erthdot Design — For The Love of Design">
-<meta property="og:description" content="Professional logos, brand kits &amp; social media management from Lusaka, Zambia. Clean, bold, and built to last — starting from K350.">
+<meta property="og:description" content="Professional logos, brand kits &amp; social media management from Lusaka, Zambia. Branding, print and website design. Get a quote in ZMW.">
 <meta property="og:image" content="https://erthdot.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,7 +35,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:url" content="https://erthdot.com/">
 <meta name="twitter:title" content="Erthdot Design — For The Love of Design">
-<meta name="twitter:description" content="Professional logos, brand kits &amp; social media management from Lusaka, Zambia. Clean, bold, and built to last — starting from K350.">
+<meta name="twitter:description" content="Professional logos, brand kits &amp; social media management from Lusaka, Zambia. Branding, print and website design. Get a quote in ZMW.">
 <meta name="twitter:image" content="https://erthdot.com/og-image.jpg">
 <meta name="twitter:image:alt" content="Erthdot Design — Professional Branding Studio, Lusaka Zambia">
 <link rel="icon" type="image/x-icon" href="https://erthdot.com/favicon.ico">
@@ -45,7 +45,7 @@
 <style>
 @font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url('/fonts/bebas-neue-latin-400-normal.woff2') format('woff2');}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <style>
 :root{
   --green:#1a7a4a;--green-light:#22a060;--green-dark:#0e4a2e;
@@ -814,8 +814,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
    "Root Sisters" and "root-sisters" all match). Add a new tool = add one line.
    Keep this block identical in index.html and client-preview.html. */
 var ERTHDOT_TOOLS = {
-  'CAREANNE': '/careanne',
-  'ROOTSISTERS': 'colorways.html'
+  'CAREANNE': '/careanne'
 };
 function erthdotToolFor(raw){
   if(!raw) return null;
@@ -849,8 +848,8 @@ function erthdotToolFor(raw){
 <title>Erthdot Design | Branding and Graphic Design in Zambia</title>
 <link rel="stylesheet" href="./studio-homepage-progress.css">
 <link rel="stylesheet" href="./erthdot-typography.css?v=20261223-3">
-<link rel="stylesheet" href="/public-site-search.css?v=20261223-1">
-<script defer src="/public-site-search.js?v=20261223-1"></script>
+<link rel="stylesheet" href="/public-site-search.css?v=20261223-3">
+<script defer src="/public-site-search.js?v=20261223-3"></script>
 <style>
 @media(max-width:760px){#home .hero-title{font-family:var(--erthdot-body-font);font-size:clamp(30px,10.1vw,66px);font-weight:700;letter-spacing:-.035em;line-height:1.13;animation:none;transform:none;opacity:1;-webkit-text-size-adjust:100%}#home .hero-final-line{display:inline-block;white-space:nowrap;max-width:100%}#home .hero-title .stroke{color:var(--white);-webkit-text-fill-color:var(--white);-webkit-text-stroke:0 transparent;paint-order:normal;letter-spacing:inherit;text-shadow:none}}
 </style>
@@ -862,7 +861,75 @@ body .mobile-menu .package-menu-link{color:var(--green-light);font-weight:700}
 html[data-theme="light"] body .mobile-menu .package-menu-link{color:var(--green-dark)}
 }
 </style>
-</head>
+<style id="sales-resource-cleanup">
+body .sales-nav-quote{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+body .sales-quote-section{padding-block:clamp(28px,5vw,56px);background:var(--off-black)}
+body .sales-quote-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px}
+body .sales-quote-inner .section-title{margin:0 0 10px;font-size:clamp(1.6rem,3.5vw,2.4rem)}
+body .sales-quote-inner p{max-width:60ch;line-height:1.65;color:var(--text-muted);font-size:1rem}
+body .sales-quote-actions{display:flex;flex-wrap:wrap;gap:10px}
+body .sales-quote-actions a{min-height:44px;padding:12px 18px;text-align:center}
+body .legacy-quote-choice{padding:14px;margin-top:16px;background:var(--dark-card);border:1px solid var(--border);border-radius:9px}
+body .legacy-quote-choice strong{color:var(--white)}
+body .legacy-quote-choice p{margin:8px 0 12px}
+body .useful-resources{padding-block:clamp(30px,5vw,64px);background:var(--off-black)}
+body .useful-resources .section-title{margin:0 0 9px}
+body .useful-resources .section-sub{margin-bottom:18px}
+body .resource-link-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+body .resource-link-grid a{display:block;padding:16px 18px;border-radius:10px;background:var(--dark-card);border:1px solid var(--border);color:var(--text);text-decoration:none;line-height:1.4}
+body .resource-link-grid a:hover{border-color:var(--green-light)}
+body .resource-link-grid strong{display:block;font-size:1rem;font-weight:700;color:var(--white);margin-bottom:5px}
+body .resource-link-grid span{display:block;font-size:.875rem;color:var(--text-muted)}
+body .newsletter-compact{margin-top:14px;border:1px solid var(--border);border-radius:9px;background:var(--dark-card);padding:14px 17px}
+body .newsletter-compact summary{cursor:pointer;font-weight:700;font-size:.9375rem;color:var(--white)}
+body .newsletter-compact p{font-size:.875rem;color:var(--text-muted);margin:10px 0}
+body .newsletter-compact .subscribe-form{display:grid;gap:8px;max-width:500px;margin-top:12px}
+body .newsletter-compact .subscribe-form label{font-size:.875rem;font-weight:600;color:var(--text)}
+body .newsletter-compact .subscribe-form .btn-primary{margin-top:8px}
+body #subSuccess{color:var(--green-light);font-size:.875rem;margin-top:9px}
+body .compact-footer{padding:28px clamp(20px,4vw,44px) 56px}
+body .compact-footer .footer-top{grid-template-columns:1.1fr 1fr 1fr;gap:18px 26px;margin-bottom:16px}
+body .compact-footer .footer-brand{display:flex;flex-direction:column;gap:5px}
+body .compact-footer .footer-brand-name{font-size:1.1rem;font-weight:700;letter-spacing:.05em;color:var(--white);text-decoration:none}
+body .compact-footer .footer-brand p{font-size:.875rem;line-height:1.45;max-width:none;margin-bottom:3px}
+body .compact-footer .footer-col h4{font-family:var(--erthdot-body-font);font-size:.875rem;font-weight:700;color:var(--white);letter-spacing:0;text-transform:none;margin:0 0 9px}
+body .compact-footer .footer-brand a:not(.footer-brand-name),body .compact-footer .footer-col a,body .compact-footer .footer-service-details a,body .compact-footer .footer-bottom a{font-size:.875rem;color:var(--text-muted);text-decoration:none;line-height:1.4;margin-bottom:6px;overflow-wrap:anywhere}
+body .compact-footer a:hover{color:var(--white)}
+body .footer-service-details{grid-column:1/-1;border-top:1px solid var(--border);padding-top:10px}
+body .footer-service-details summary{font-size:.875rem;color:var(--text-muted);cursor:pointer}
+body .footer-service-details>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,146px),1fr));gap:6px 12px;margin-top:10px}
+body .footer-bottom{padding-top:12px;font-size:.8125rem;gap:10px}
+body .svc-card{cursor:default}
+body .svc-btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+body .ala-enquire{margin-top:10px;min-height:40px;font-size:.875rem}
+body .svc-card .svc-btn{white-space:normal}
+html:not([data-theme="light"]) body .sales-quote-inner p,html:not([data-theme="light"]) body .resource-link-grid span,html:not([data-theme="light"]) body .compact-footer .footer-col a,html:not([data-theme="light"]) body .compact-footer a:not(.footer-brand-name),html:not([data-theme="light"]) body .compact-footer p,html:not([data-theme="light"]) body .newsletter-compact p,html:not([data-theme="light"]) body .footer-service-details summary{color:#b7bdb9}
+@media(max-width:760px){
+body .sales-quote-inner{grid-template-columns:minmax(0,1fr);gap:16px}
+body .sales-quote-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+body .useful-resources{padding:30px 20px}
+body .resource-link-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+body .resource-link-grid a{padding:12px 14px}
+body .compact-footer{padding:25px 20px 48px}
+body .compact-footer .footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px;margin-bottom:12px}
+body .compact-footer .footer-brand{grid-column:1/-1}
+body .compact-footer .footer-bottom{flex-wrap:wrap}
+}
+</style>
+<link rel="stylesheet" href="/section-share.css?v=1">
+<script defer src="/section-share.js?v=1"></script>
+<style id="public-reliability-polish">
+body .reveal,body .reveal-left,body .reveal-right{opacity:1!important;transform:none!important}
+body .hero{background:radial-gradient(ellipse at 75% 15%,rgba(34,160,96,.12),transparent 58%),var(--black)}
+body .hero-stats{gap:20px 32px;flex-wrap:wrap}
+body .hero-stats .stat-num{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(15px,1.8vw,23px);letter-spacing:0}
+body .hero-stats .stat-label{font-size:13px;letter-spacing:0;text-transform:none}
+body .compact-footer .footer-bottom{gap:12px;flex-wrap:wrap}
+body .mobile-menu a[href="creator-login.html"]{font-size:.875rem;font-weight:500;color:var(--text-muted);margin-top:8px}
+body a:focus-visible,body button:focus-visible{outline:2px solid var(--green-light);outline-offset:3px}
+@media(max-width:480px){body .hero-stats{gap:16px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body .hero-stats .stat-num{font-size:16px}body .hero-stats .stat-label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+</style></head>
 <body class="page-enter">
 
 <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
@@ -887,16 +954,13 @@ function toggleTheme(){
   <ul class="nav-links">
     <li><a href="#gallery">Work</a></li>
     <li><a href="services.html">Services</a></li>
-    <li><a href="#book">Book</a></li>
-    <li><a href="#tracker">Track Project</a></li>
-    <li><a href="#process">How It Works</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#tracker">Client space</a></li>
     <li><a href="erthdot-tools.html" class="nav-tools-link"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Free Tools</a></li>
   </ul>
   <div class="nav-right">
-    <button class="nav-creator-btn" onclick="openClientPreviewPrompt()" style="border-color:rgba(34,160,96,0.3);">View My Project</button>
-    <button class="nav-creator-btn" onclick="goToCreator()">Creator Login</button>
-    <button class="nav-cta" onclick="openQuoteModal()">Get a Quote</button>
-    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+    <a class="nav-cta sales-nav-quote" href="/build-your-package.html">Get a Quote</a>
+    <button class="hamburger" id="hamburger" aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false" onclick="toggleMobileMenu()">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -904,763 +968,85 @@ function toggleTheme(){
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" onclick="toggleMobileMenu()">&#10005;</button>
+  <button class="mobile-menu-close" aria-label="Close navigation" onclick="toggleMobileMenu()">&#10005;</button>
   <a href="#gallery" onclick="toggleMobileMenu()">Work</a>
   <a href="services.html" onclick="toggleMobileMenu()">Services</a>
   <a class="package-menu-link" href="/build-your-package.html">Build My Package</a>
-  <a href="#book" onclick="toggleMobileMenu()">Book</a>
-  <a href="#tracker" onclick="toggleMobileMenu()">Track Project</a>
+  <a href="#resources" onclick="toggleMobileMenu()">Resources &amp; FAQs</a>
+  <a href="#tracker" onclick="toggleMobileMenu()">Client space</a>
   <a href="#process" onclick="toggleMobileMenu()">How It Works</a>
   <a href="erthdot-tools.html" style="color:var(--green-light);display:inline-flex;align-items:center;gap:10px;background:rgba(34,160,96,0.12);border:1px solid rgba(34,160,96,0.45);border-radius:30px;padding:10px 22px;font-size:clamp(16px,4.5vw,20px);">
     <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--green-light);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
     Free Tools
   </a>
-  <a href="#" onclick="toggleMobileMenu(); openQuoteModal();" style="color:var(--green-light);">Get a Quote</a>
-  <a href="client-preview.html">View My Project</a>
   <a href="creator-login.html">Creator Login</a>
 </div>
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <canvas id="heroCanvas"></canvas>
+
   <div class="hero-inner">
     <div class="hero-eyebrow">Erthdot Design Studio — Lusaka, Zambia</div>
     <h1 class="hero-title">FOR THE<br><span class="accent">LOVE</span><br><span class="hero-final-line">OF <span class="stroke">DESIGN.</span></span></h1>
-    <p class="hero-sub">Professional logos, brand kits, company profiles & social media management. Simply designed and emailed. No long meetings.</p>
+    <p class="hero-sub">Branding, print and website design for businesses in Zambia. Choose a service or build your own package.</p>
     <div class="hero-actions">
-      <a href="services.html" class="btn-primary">View Packages</a>
-      <a class="btn-secondary" href="build-your-package.html">Build My Quote &rarr;</a>
+      <a href="services.html" class="btn-primary">View Services</a>
+      <a class="btn-secondary" href="build-your-package.html">Build My Package &rarr;</a>
     </div>
-    <div class="hero-stats"><div><div class="stat-num">150+</div><div class="stat-label">Brands Created</div></div><div><div class="stat-num">48hr</div><div class="stat-label">Avg Turnaround</div></div><div><div class="stat-num">4</div><div class="stat-label">Service Tiers</div></div><div><div class="stat-num">K800</div><div class="stat-label">Starting From</div></div></div>
+    <div class="hero-stats"><div><div class="stat-num">ZMW</div><div class="stat-label">Clear quotes</div></div><div><div class="stat-num">WhatsApp</div><div class="stat-label">Direct enquiries</div></div><div><div class="stat-num">Private</div><div class="stat-label">Project space</div></div><div><div class="stat-num">Free</div><div class="stat-label">Branding resources</div></div></div>
+  </div>
 </section>
 
 <!-- ══════════ PROJECTS GALLERY ══════════ -->
-<section id="gallery" style="overflow:hidden;padding:100px 0 120px;position:relative;">
-  <div class="atmosphere-blend" aria-hidden="true"></div>
-  <div class="section-inner" style="margin-bottom:64px;">
-    <div class="section-label reveal">Selected Work</div>
-    <h2 class="section-title reveal">Projects That <span style="color:var(--green-light);">Speak</span></h2>
-    <p class="section-sub reveal">A glimpse into the brands we have shaped. Drag to explore — every project tells a story.</p>
-  </div>
-
-  <!-- MARQUEE TICKER above gallery -->
-  <div class="gal-ticker-wrap">
-    <div class="gal-ticker">
-      <span>LOGO DESIGN</span><span class="gal-dot">✦</span>
-      <span>BRAND IDENTITY</span><span class="gal-dot">✦</span>
-      <span>COMPANY PROFILES</span><span class="gal-dot">✦</span>
-      <span>SOCIAL MEDIA</span><span class="gal-dot">✦</span>
-      <span>STATIONERY</span><span class="gal-dot">✦</span>
-      <span>LOGO DESIGN</span><span class="gal-dot">✦</span>
-      <span>BRAND IDENTITY</span><span class="gal-dot">✦</span>
-      <span>COMPANY PROFILES</span><span class="gal-dot">✦</span>
-      <span>SOCIAL MEDIA</span><span class="gal-dot">✦</span>
-      <span>STATIONERY</span><span class="gal-dot">✦</span>
-    </div>
-  </div>
-
-  <!-- DRAGGABLE MAGNETIC TRACK -->
-  <div class="gal-viewport" id="galViewport">
-    <div class="gal-track" id="galTrack">
-
-      <!-- Gallery items injected by JS below -->
-
-    </div><!-- /gal-track -->
-
-    <!-- Custom drag cursor -->
-    <div class="gal-cursor" id="galCursor"><span>DRAG</span></div>
-    <!-- Idle hint -->
-    <div class="gal-hint" id="galHint"><span>drag to explore</span><span class="gal-hint-arrow">→</span></div>
-  </div><!-- /gal-viewport -->
-
-  <!-- Progress bar -->
-  <div class="gal-progress-wrap">
-    <div class="gal-progress-track">
-      <div class="gal-progress-fill" id="galProgress"></div>
-    </div>
-    <span class="gal-progress-label" id="galLabel">01 / 08</span>
-  </div>
+<section id="gallery">
+ <div class="section-inner">
+  <h2 class="section-title">Selected work</h2>
+  <p class="section-sub">Explore our portfolio. Tap an artwork to see it in full.</p>
+  <div class="portfolio-controls"><button type="button" id="portfolioPrev" aria-label="Scroll to previous artwork">←</button><button type="button" id="portfolioNext" aria-label="Scroll to next artwork">→</button></div>
+  <div class="portfolio-track" id="portfolioTrack"><button type="button" class="portfolio-card" aria-label="View portfolio artwork 1"><img src="projects/er-1.avif" alt="Erthdot portfolio artwork 1" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 2"><img src="projects/er-2.avif" alt="Erthdot portfolio artwork 2" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 3"><img src="projects/er-3.avif" alt="Erthdot portfolio artwork 3" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 4"><img src="projects/er-4.avif" alt="Erthdot portfolio artwork 4" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 5"><img src="projects/er-5.avif" alt="Erthdot portfolio artwork 5" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 6"><img src="projects/er-6.avif" alt="Erthdot portfolio artwork 6" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 7"><img src="projects/er-7.avif" alt="Erthdot portfolio artwork 7" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 8"><img src="projects/er-8.avif" alt="Erthdot portfolio artwork 8" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 9"><img src="projects/er-9.avif" alt="Erthdot portfolio artwork 9" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 11"><img src="projects/er-11.avif" alt="Erthdot portfolio artwork 11" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 12"><img src="projects/er-12.avif" alt="Erthdot portfolio artwork 12" loading="lazy" decoding="async"></button>
+<button type="button" class="portfolio-card" aria-label="View portfolio artwork 13"><img src="projects/er-13.avif" alt="Erthdot portfolio artwork 13" loading="lazy" decoding="async"></button></div>
+ </div>
+ <dialog id="portfolioDialog" aria-label="Portfolio artwork">
+  <button type="button" id="portfolioClose" aria-label="Close artwork">×</button>
+  <img id="portfolioImage" alt="">
+  <div class="portfolio-controls"><button type="button" id="portfolioDialogPrev" aria-label="Previous artwork">←</button><span id="portfolioPosition" role="status"></span><button type="button" id="portfolioDialogNext" aria-label="Next artwork">→</button></div>
+ </dialog>
 </section>
-
 <style>
-/* ── GALLERY — "Earth" section: sky/ocean photo, independent of dark/light theme toggle ── */
-#gallery{
-  background-image:url('projects/gallery-atmosphere.jp.jpg')/*cms:atmosphere*/;
-  background-size:cover;
-  background-position:top center;
-  background-repeat:no-repeat;
-}
-/* Readability tint over the photo — darker near the top (title/ticker), easing off toward the ocean */
-#gallery::before{
-  content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(to bottom,
-    rgba(4,10,14,.62) 0%,
-    rgba(6,16,20,.4) 28%,
-    rgba(4,18,22,.28) 55%,
-    rgba(3,14,20,.4) 100%);
-}
-/* The "outer space → atmosphere" edge — an uneven, cloud-shaped bleed instead of a hard line,
-   so the hero's black feels like it's genuinely breaking apart into sky as you scroll. */
-.atmosphere-blend{
-  position:absolute;top:-2px;left:0;right:0;height:clamp(160px,22vw,320px);
-  z-index:-1;pointer-events:none;
-  background:
-    radial-gradient(ellipse 240px 100px at 6% 45%,  var(--black) 58%, transparent 62%),
-    radial-gradient(ellipse 320px 130px at 24% 65%, var(--black) 55%, transparent 60%),
-    radial-gradient(ellipse 200px 90px  at 40% 30%, var(--black) 60%, transparent 64%),
-    radial-gradient(ellipse 300px 120px at 58% 60%, var(--black) 56%, transparent 61%),
-    radial-gradient(ellipse 260px 110px at 76% 35%, var(--black) 58%, transparent 63%),
-    radial-gradient(ellipse 320px 140px at 94% 55%, var(--black) 55%, transparent 60%),
-    linear-gradient(to bottom, var(--black) 0%, var(--black) 18%, transparent 92%);
-}
-#gallery .section-label{color:var(--green-light);}
-#gallery .section-title{color:var(--white);text-shadow:0 2px 18px rgba(0,0,0,.5);}
-#gallery .section-title span{color:var(--green-light) !important;}
-#gallery .section-sub{color:rgba(255,255,255,.75);}
-#gallery .gal-ticker-wrap{border-color:rgba(255,255,255,.18);}
-#gallery .gal-ticker{color:rgba(255,255,255,.7);}
-#gallery .gal-dot{color:var(--green-light);}
-#gallery .gal-hint{color:rgba(255,255,255,.85);}
-#gallery .gal-progress-track{background:rgba(255,255,255,.18);}
-#gallery .gal-progress-label{color:rgba(255,255,255,.75);}
-
-/* ── GALLERY ─────────────────────────────────────── */
-.gal-ticker-wrap{
-  overflow:hidden;white-space:nowrap;
-  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  padding:14px 0;margin-bottom:60px;
-}
-.gal-ticker{
-  display:inline-flex;gap:28px;align-items:center;
-  font-family:'Montserrat',sans-serif;font-size:12px;
-  letter-spacing:3px;color:var(--text-muted);
-  animation:galTick 22s linear infinite;
-}
-.gal-ticker:hover{animation-play-state:paused;}
-.gal-dot{color:var(--green-light);font-size:8px;}
-@keyframes galTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-.gal-viewport{
-  position:relative;
-  overflow:hidden;
-  cursor:none;
-  padding:60px 0 80px;
-}
-.gal-track{
-  display:flex;
-  gap:clamp(16px,2vw,28px);
-  padding:0 clamp(20px,5vw,80px);
-  width:max-content;
-  will-change:transform;
-}
-
-.gal-item{
-  flex-shrink:0;
-  width:clamp(260px,28vw,400px);
-  aspect-ratio:4/3;
-  position:relative;
-  transform-style:preserve-3d;
-  will-change:transform,opacity;
-  /* no transition here — JS drives everything each frame */
-}
-.gal-img-wrap{
-  width:100%;height:100%;
-  overflow:hidden;
-  border-radius:8px;
-  position:relative;
-  border:1px solid var(--border);
-  /* inner glow ring — invisible by default */
-  box-shadow:0 0 0 0 rgba(34,160,96,0), 0 20px 60px rgba(0,0,0,0);
-  transition:box-shadow .5s ease;
-}
-/* Active / spotlight card ring */
-.gal-item.gal-active .gal-img-wrap{
-  box-shadow:0 0 0 1.5px rgba(34,160,96,0.5), 0 30px 80px rgba(0,0,0,0.6);
-}
-.gal-img-wrap img{
-  width:100%;height:100%;
-  object-fit:cover;
-  display:block;
-  transform:scale(1.1);
-  will-change:transform;
-  pointer-events:none;
-}
-
-/* Overlay */
-.gal-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(9,9,9,.95) 0%,rgba(9,9,9,.2) 45%,rgba(9,9,9,0) 70%);
-  opacity:0;
-  transition:opacity .45s ease;
-  display:flex;align-items:flex-end;
-  border-radius:8px;
-}
-.gal-item.gal-active .gal-overlay,
-.gal-item:hover .gal-overlay{opacity:1;}
-.gal-overlay-inner{
-  display:flex;justify-content:space-between;align-items:flex-end;
-  width:100%;padding:22px 24px;
-}
-.gal-tag{
-  font-family:'Montserrat',sans-serif;font-size:12px;
-  letter-spacing:2px;text-transform:uppercase;
-  color:var(--green-light);
-  transform:translateY(10px);opacity:0;
-  transition:transform .45s cubic-bezier(.16,1,.3,1), opacity .45s ease;
-}
-.gal-item.gal-active .gal-tag,
-.gal-item:hover .gal-tag{transform:translateY(0);opacity:1;}
-.gal-num{
-  font-family:'Bebas Neue',sans-serif;font-size:52px;
-  color:var(--w07);line-height:1;
-  transform:translateY(10px);
-  transition:transform .45s .05s cubic-bezier(.16,1,.3,1), color .45s ease;
-}
-.gal-item.gal-active .gal-num,
-.gal-item:hover .gal-num{
-  transform:translateY(0);
-  color:var(--w22);
-}
-
-/* Drag-skew shimmer — pseudo overlay that appears when dragging fast */
-.gal-img-wrap::after{
-  content:'';
-  position:absolute;inset:0;
-  background:var(--w04);
-  opacity:0;
-  transform:translateX(-100%);
-  border-radius:8px;
-  pointer-events:none;
-  transition:opacity .2s ease;
-}
-.gal-item.gal-dragging .gal-img-wrap::after{
-  opacity:1;
-  animation:shimmerSlide .6s ease forwards;
-}
-@keyframes shimmerSlide{
-  from{transform:translateX(-100%)}
-  to{transform:translateX(200%)}
-}
-
-/* ── Lightbox ── */
-#galLightbox{
-  position:fixed;inset:0;z-index:9999;
-  background:rgba(0,0,0,0);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;
-  transition:opacity .35s ease, background .35s ease;
-}
-#galLightbox.open{
-  opacity:1;pointer-events:all;
-  background:rgba(0,0,0,0.92);
-}
-#galLightbox img{
-  max-width:92vw;max-height:88vh;
-  width:auto;height:auto;
-  object-fit:contain;
-  border-radius:6px;
-  border:1px solid var(--w08);
-  box-shadow:0 40px 120px rgba(0,0,0,0.8);
-  transform:scale(0.88);
-  transition:transform .4s cubic-bezier(.16,1,.3,1);
-  cursor:zoom-out;
-}
-#galLightbox.open img{transform:scale(1);}
-#galLbClose{
-  position:fixed;top:24px;right:28px;
-  background:none;border:none;
-  color:var(--w55);
-  font-size:32px;line-height:1;
-  cursor:pointer;z-index:10000;
-  transition:color .2s ease, transform .2s ease;
-  padding:4px 10px;
-}
-#galLbClose:hover{color:#fff;transform:scale(1.2);}
-#galLbTag{
-  position:fixed;bottom:32px;left:50%;transform:translateX(-50%);
-  font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:2px;
-  text-transform:uppercase;color:var(--green-light);
-  opacity:0;transition:opacity .4s ease .2s;
-  white-space:nowrap;
-}
-#galLightbox.open #galLbTag{opacity:1;}
-#galLbNav{
-  position:fixed;top:50%;transform:translateY(-50%);
-  display:flex;justify-content:space-between;
-  width:100%;padding:0 16px;pointer-events:none;
-}
-.gal-lb-arr{
-  pointer-events:all;
-  background:var(--w06);
-  border:1px solid var(--w12);
-  color:var(--w60);
-  width:44px;height:44px;border-radius:50%;
-  font-size:20px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .2s, color .2s;
-}
-.gal-lb-arr:hover{background:rgba(34,160,96,0.2);color:#fff;}
-
-/* Custom cursor */
-.gal-cursor{
-  position:absolute;
-  top:0;left:0;
-  width:76px;height:76px;
-  border-radius:50%;
-  background:var(--green);
-  color:var(--white);
-  font-family:'Montserrat',sans-serif;
-  font-size:10px;letter-spacing:2px;
-  display:flex;align-items:center;justify-content:center;
-  pointer-events:none;
-  opacity:0;
-  transform:translate(-50%,-50%) scale(0);
-  transition:opacity .3s ease, transform .35s cubic-bezier(.16,1,.3,1), background .2s ease;
-  z-index:10;
-}
-.gal-cursor.active{opacity:1;transform:translate(-50%,-50%) scale(1);}
-.gal-cursor.grabbing{transform:translate(-50%,-50%) scale(.8);background:var(--green-light);}
-
-/* Idle hint pulse — shows when no interaction for 3s */
-.gal-hint{
-  position:absolute;bottom:18px;left:50%;transform:translateX(-50%);
-  font-family:'Montserrat',sans-serif;font-size:12px;letter-spacing:2px;
-  color:var(--text-muted);text-transform:uppercase;
-  display:flex;align-items:center;gap:10px;
-  opacity:0;transition:opacity .6s ease;pointer-events:none;z-index:5;
-}
-.gal-hint.show{opacity:1;}
-.gal-hint-arrow{animation:hintBounce 1.4s ease infinite;}
-@keyframes hintBounce{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
-
-/* Progress */
-.gal-progress-wrap{
-  display:flex;align-items:center;gap:20px;
-  padding:0 clamp(20px,5vw,80px);
-  margin-top:24px;
-}
-.gal-progress-track{
-  flex:1;height:1px;background:var(--border);
-  position:relative;overflow:hidden;border-radius:1px;
-}
-.gal-progress-fill{
-  height:100%;background:var(--green-light);
-  width:0%;border-radius:1px;
-}
-.gal-progress-label{
-  font-family:'Montserrat',sans-serif;font-size:12px;
-  letter-spacing:2px;color:var(--text-muted);
-  min-width:52px;text-align:right;
-}
-.gal-viewport::-webkit-scrollbar{display:none;}
+#gallery{position:relative;isolation:isolate;padding:clamp(48px,8vw,100px) 0;background-image:url('projects/gallery-atmosphere.jp.jpg')/*cms:atmosphere*/;background-size:cover;background-position:center}
+#gallery::before{content:'';position:absolute;inset:0;background:rgba(6,14,16,.76);z-index:-1}
+#gallery .section-title,#gallery .section-sub{color:#f7faf8}
+.portfolio-track{display:flex;gap:16px;max-width:100%;overflow-x:auto;scroll-snap-type:x proximity;padding:3px 3px 14px;scrollbar-width:thin}
+.portfolio-card{flex:0 0 clamp(235px,34vw,410px);aspect-ratio:4/3;scroll-snap-align:start;border-radius:14px;border:1px solid #ffffff24;background:#151b1a;padding:0;overflow:hidden;cursor:zoom-in}
+.portfolio-card img{display:block;width:100%;height:100%;object-fit:contain}
+.portfolio-controls{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin:0 0 12px}
+.portfolio-controls button,#portfolioClose{width:44px;height:44px;border:1px solid #fff5;border-radius:50%;background:#182822;color:white;font-size:22px;cursor:pointer}
+#portfolioDialog{max-width:min(94vw,980px);width:100%;max-height:94dvh;overflow:auto;margin:auto;border:1px solid #ffffff35;border-radius:16px;background:#121a18;color:white;padding:16px}
+#portfolioDialog::backdrop{background:#000b}
+#portfolioImage{display:block;width:100%;max-height:73dvh;object-fit:contain;margin:12px auto}
+#portfolioClose{display:block;margin-left:auto}
+#portfolioDialog .portfolio-controls{justify-content:center;margin:0}
 </style>
-
 <script>
-(function(){
-  const track    = document.getElementById('galTrack');
-  const viewport = document.getElementById('galViewport');
-  const cursor   = document.getElementById('galCursor');
-  const progress = document.getElementById('galProgress');
-  const label    = document.getElementById('galLabel');
-  const hint     = document.getElementById('galHint');
-  if (!track) return;
-
-  /* ── Auto-load ALL images from projects/ folder ──
-     Tries every common image extension. Probes up to index 60.
-     Stops after 6 consecutive misses so it doesn't hang forever.
-     To add new images just drop them in projects/ — no code change needed. */
-  const tags = ['Brand Identity','Logo Design','Company Profile','Social Media',
-                'Brand Identity','Stationery','Logo Design','Brand Kit',
-                'Brand Identity','Logo Design','Company Profile','Social Media'];
-  let folders = ['projects','project'];
-  const exts = ['avif','webp','jpg','jpeg','png','gif','JPG','JPEG','PNG','WEBP','AVIF','GIF'];
-
-  // Checks every folder/extension combination for one image number in parallel
-  // and returns the first that loads (in priority order), or null.
-  async function findImage(index) {
-    const cands = [];
-    for (const f of folders) for (const e of exts) cands.push(`${f}/er-${index}.${e}`);
-    const results = await Promise.all(cands.map(probeImage));
-    const i = results.indexOf(true);
-    if (i < 0) return null;
-    folders = [cands[i].split('/')[0]]; // lock onto the folder that works
-    return cands[i];
-  }
-
-  async function probeImage(src) {
-    return new Promise(resolve => {
-      const img = new Image();
-      img.onload  = () => resolve(true);
-      img.onerror = () => resolve(false);
-      img.src = src;
-    });
-  }
-
-  async function buildGallery() {
-    let index = 0, misses = 0, loaded = 0;
-    while (misses < 10 && index <= 100) {
-      let found = false;
-      {
-        const src = await findImage(index);
-        if (src) {
-          const tag = tags[(loaded) % tags.length];
-          const num = String(loaded + 1).padStart(2, '0');
-          const el  = document.createElement('div');
-          el.className = 'gal-item';
-          el.dataset.index = loaded;
-          el.innerHTML = `
-            <div class="gal-img-wrap">
-              <img src="${src}" alt="Erthdot Project ${index}" draggable="false">
-              <div class="gal-overlay">
-                <div class="gal-overlay-inner">
-                  <span class="gal-tag">${tag}</span>
-                  <span class="gal-num">${num}</span>
-                </div>
-              </div>
-            </div>`;
-          track.querySelector('.gal-item') === null
-            ? track.insertBefore(el, track.firstChild)
-            : track.appendChild(el);
-          loaded++;
-          misses = 0;
-          found = true;
-        }
-      }
-      if (!found) misses++;
-      index++;
-    }
-    // Update progress label total
-    if (label) label.textContent = `01 / ${String(loaded).padStart(2,'0')}`;
-    initGallery();
-  }
-
-  buildGallery();
-
-  function initGallery() {
-  const items    = Array.from(track.querySelectorAll('.gal-item'));
-  const TOTAL    = items.length;
-
-  /* ── State ── */
-  let isDragging = false;
-  let startX = 0, velX = 0, lastX = 0;
-  let currentX = 0, targetX = 0;
-  let mouseX = -9999, mouseY = -9999;
-  let touchActive = false;
-  let lastInteraction = Date.now();
-  let hintVisible = false;
-  let hasEverDragged = false;
-
-  /* ── Auto-drift ── */
-  const DRIFT_SPEED = 0.4; // px per frame
-  let drifting = true;
-
-  const MAX_SCROLL = () => Math.max(0, track.scrollWidth - viewport.clientWidth + 160);
-  const clamp = (v,lo,hi) => Math.max(lo,Math.min(hi,v));
-  const lerp  = (a,b,t)   => a + (b - a) * t;
-
-  /* ── Main rAF loop ── */
-  function tick(){
-    const now = Date.now();
-
-    /* Auto-drift when idle */
-    if (!isDragging && drifting) {
-      targetX -= DRIFT_SPEED;
-      if (-targetX >= MAX_SCROLL()) {
-        // loop back to start
-        targetX = 0; currentX = 0;
-      }
-    }
-
-    /* Friction on release */
-    if (!isDragging && !drifting) {
-      velX *= 0.88;
-      targetX += velX;
-      if (Math.abs(velX) < 0.15) drifting = true; // resume drift
-    }
-
-    targetX = clamp(targetX, -MAX_SCROLL(), 0);
-    currentX = lerp(currentX, targetX, isDragging ? 1 : 0.09);
-    track.style.transform = `translateX(${currentX.toFixed(2)}px)`;
-
-    /* Progress bar */
-    const pct = clamp(-currentX / MAX_SCROLL(), 0, 1);
-    progress.style.width = (pct * 100).toFixed(1) + '%';
-    const idx = Math.round(pct * (TOTAL - 1));
-    label.textContent = String(idx+1).padStart(2,'0') + ' / ' + String(TOTAL).padStart(2,'0');
-
-    /* Idle hint */
-    const idle = now - lastInteraction > 3000 && !hasEverDragged;
-    if (idle !== hintVisible) {
-      hintVisible = idle;
-      hint && hint.classList.toggle('show', idle);
-    }
-
-    applyCardPersonality();
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-
-  /* ── Per-card personality: spotlight + tilt + skew ── */
-  function applyCardPersonality(){
-    const vRect = viewport.getBoundingClientRect();
-    const vCX   = viewport.clientWidth / 2;
-
-    items.forEach(item => {
-      const r   = item.getBoundingClientRect();
-      const cxV = (r.left - vRect.left) + r.width / 2; // card centre relative to viewport
-
-      /* ── 1. Spotlight: distance from viewport centre ── */
-      const distFromCentre = cxV - vCX;
-      const normDist = clamp(Math.abs(distFromCentre) / (vCX * 1.1), 0, 1);
-      const isActive = normDist < 0.38;
-
-      item.classList.toggle('gal-active', isActive);
-
-      /* Scale: centre card bigger, neighbours shrink */
-      const scaleSpotlight = lerp(1.05, 0.90, normDist);
-
-      /* ── 2. Magnetic tilt from cursor/finger ── */
-      const cx  = cxV;
-      const cy  = (r.top - vRect.top) + r.height / 2;
-      const dx  = mouseX - cx;
-      const dy  = mouseY - cy;
-      const dist = Math.sqrt(dx*dx + dy*dy);
-      const isTouch = window.matchMedia('(hover:none)').matches;
-      const MAG = isTouch ? r.width * 0.72 : 360;
-      let rotY = 0, rotX = 0, scaleMag = 0, tz = 0;
-      if (dist < MAG) {
-        const p = 1 - dist / MAG;
-        rotY  =  (dx / r.width)  * 20 * p;
-        rotX  = -(dy / r.height) * 13 * p;
-        scaleMag = 0.04 * p;
-        tz    = 24 * p;
-      }
-
-      /* ── 3. Velocity skew ── */
-      const skew = clamp(-velX * 0.045, -12, 12);
-
-      /* ── 4. Depth dim for far cards ── */
-      const opacity = lerp(1, 0.45, normDist * 0.9);
-
-      /* Compose final transform */
-      const scale = scaleSpotlight + scaleMag;
-      item.style.transform =
-        `perspective(1000px) rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) skewX(${skew.toFixed(2)}deg) scale(${scale.toFixed(3)}) translateZ(${tz.toFixed(1)}px)`;
-      item.style.opacity  = opacity.toFixed(3);
-      item.style.zIndex   = isActive ? 5 : Math.round((1 - normDist) * 3);
-
-      /* Inner image parallax against tilt */
-      const imgShiftX = -rotY * 0.55 + skew * 0.3;
-      const imgShiftY =  rotX * 0.55;
-      const imgScale  = 1.1 - (normDist * 0.05);
-      item.querySelector('img').style.transform =
-        `scale(${imgScale.toFixed(3)}) translate(${imgShiftX.toFixed(2)}px, ${imgShiftY.toFixed(2)}px)`;
-
-      /* Touch overlay */
-      if (isTouch && dist < MAG) {
-        const p = 1 - dist / MAG;
-        item.querySelector('.gal-overlay').style.opacity = p.toFixed(2);
-        item.querySelector('.gal-tag').style.transform   = 'translateY(0)';
-        item.querySelector('.gal-tag').style.opacity     = '1';
-        item.querySelector('.gal-num').style.transform   = 'translateY(0)';
-        item.querySelector('.gal-num').style.color       = 'var(--w22)';
-      } else if (isTouch) {
-        item.querySelector('.gal-overlay').style.opacity = '';
-        item.querySelector('.gal-tag').style.transform   = '';
-        item.querySelector('.gal-tag').style.opacity     = '';
-        item.querySelector('.gal-num').style.transform   = '';
-        item.querySelector('.gal-num').style.color       = '';
-      }
-    });
-  }
-
-  /* ── Input: Mouse/Stylus ── */
-  const isTouch = () => window.matchMedia('(hover:none)').matches;
-
-  viewport.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'touch') return;
-    isDragging = true; drifting = false; hasEverDragged = true;
-    startX = e.clientX - targetX; lastX = e.clientX; velX = 0;
-    viewport.setPointerCapture(e.pointerId);
-    cursor.classList.add('grabbing');
-    cursor.querySelector('span').textContent = '✦';
-    lastInteraction = Date.now();
-    items.forEach(i => i.classList.add('gal-dragging'));
-  });
-
-  viewport.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
-    const rect = viewport.getBoundingClientRect();
-    cursor.style.left = (e.clientX - rect.left) + 'px';
-    cursor.style.top  = (e.clientY - rect.top)  + 'px';
-    mouseX = e.clientX - rect.left;
-    mouseY = e.clientY - rect.top;
-    lastInteraction = Date.now();
-    if (!isDragging) return;
-    velX = (e.clientX - lastX) * 1.5;
-    lastX = e.clientX;
-    targetX = e.clientX - startX;
-  });
-
-  viewport.addEventListener('pointerup', e => {
-    if (e.pointerType === 'touch') return;
-    isDragging = false;
-    cursor.classList.remove('grabbing');
-    cursor.querySelector('span').textContent = 'DRAG';
-    items.forEach(i => i.classList.remove('gal-dragging'));
-    // Resume drift after momentum settles
-    setTimeout(() => { if (!isDragging) drifting = true; }, 2200);
-  });
-
-  viewport.addEventListener('pointerenter', e => {
-    if (e.pointerType !== 'touch') { cursor.classList.add('active'); drifting = false; }
-  });
-  viewport.addEventListener('pointerleave', e => {
-    if (e.pointerType !== 'touch') {
-      cursor.classList.remove('active');
-      isDragging = false;
-      mouseX = -9999; mouseY = -9999;
-      items.forEach(i => i.classList.remove('gal-dragging'));
-      drifting = true;
-    }
-  });
-
-  /* ── Input: Touch ── */
-  viewport.addEventListener('touchstart', e => {
-    const t = e.touches[0];
-    startX = t.clientX - targetX; lastX = t.clientX; velX = 0;
-    isDragging = true; touchActive = true; drifting = false; hasEverDragged = true;
-    const rect = viewport.getBoundingClientRect();
-    mouseX = t.clientX - rect.left; mouseY = t.clientY - rect.top;
-    lastInteraction = Date.now();
-  }, {passive:true});
-
-  viewport.addEventListener('touchmove', e => {
-    if (!isDragging) return;
-    const t = e.touches[0];
-    velX = (t.clientX - lastX) * 1.6; lastX = t.clientX;
-    targetX = t.clientX - startX;
-    const rect = viewport.getBoundingClientRect();
-    mouseX = t.clientX - rect.left; mouseY = t.clientY - rect.top;
-    lastInteraction = Date.now();
-  }, {passive:true});
-
-  viewport.addEventListener('touchend', () => {
-    isDragging = false; touchActive = false;
-    mouseX = -9999; mouseY = -9999;
-    setTimeout(() => { if (!isDragging) drifting = true; }, 2000);
-  });
-
-  /* ── Entrance stagger ── */
-  const galIO = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        items.forEach((item, i) => {
-          item.style.opacity = '0';
-          item.style.transition = 'opacity .7s ease';
-          setTimeout(() => { item.style.opacity = ''; item.style.transition = ''; }, i * 90 + 100);
-        });
-        galIO.disconnect();
-      }
-    });
-  }, {threshold: 0.12});
-
-  items.forEach(item => { item.style.opacity = '0'; });
-  galIO.observe(document.getElementById('gallery'));
-
-  /* ── Lightbox: click to zoom ── */
-  let lbIndex = 0;
-  const lbSrcs = items.map(item => ({
-    src: item.querySelector('img').src,
-    tag: item.querySelector('.gal-tag') ? item.querySelector('.gal-tag').textContent : ''
-  }));
-
-  const lb     = document.getElementById('galLightbox');
-  const lbImg  = document.getElementById('galLbImg');
-  const lbTag  = document.getElementById('galLbTag');
-  let dragMoved = false;
-
-  function openLightbox(index) {
-    lbIndex = ((index % lbSrcs.length) + lbSrcs.length) % lbSrcs.length;
-    lbImg.src = lbSrcs[lbIndex].src;
-    lbTag.textContent = lbSrcs[lbIndex].tag;
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox() {
-    lb.classList.remove('open');
-    document.body.style.overflow = '';
-  }
-  function lbNav(dir) {
-    lbIndex = ((lbIndex + dir) % lbSrcs.length + lbSrcs.length) % lbSrcs.length;
-    lbImg.style.opacity = '0';
-    lbImg.style.transform = 'scale(0.92)';
-    setTimeout(() => {
-      lbImg.src = lbSrcs[lbIndex].src;
-      lbTag.textContent = lbSrcs[lbIndex].tag;
-      lbImg.style.opacity = '';
-      lbImg.style.transform = '';
-    }, 160);
-  }
-
-  // Track if pointer moved (drag vs click)
-  viewport.addEventListener('pointerdown', () => { dragMoved = false; }, {capture:true});
-  viewport.addEventListener('pointermove', () => { dragMoved = true; }, {capture:true});
-
-  // Click on item
-  items.forEach((item, i) => {
-    item.style.cursor = 'pointer';
-    item.addEventListener('pointerup', e => {
-      if (dragMoved) return;
-      if (e.pointerType === 'touch') return; // handled by touch tap below
-      openLightbox(i);
-    });
-  });
-
-  // Touch tap detection (short tap = no significant move)
-  let touchStartX = 0, touchStartY = 0;
-  viewport.addEventListener('touchstart', e => {
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, {passive:true});
-  items.forEach((item, i) => {
-    item.addEventListener('touchend', e => {
-      const dx = Math.abs(e.changedTouches[0].clientX - touchStartX);
-      const dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
-      if (dx < 8 && dy < 8) openLightbox(i);
-    });
-  });
-
-  // Close on backdrop or image click
-  lb.addEventListener('click', e => {
-    if (e.target === lb || e.target === lbImg) closeLightbox();
-  });
-  document.getElementById('galLbClose').addEventListener('click', closeLightbox);
-  document.getElementById('galLbPrev').addEventListener('click', () => lbNav(-1));
-  document.getElementById('galLbNext').addEventListener('click', () => lbNav(1));
-
-  // Keyboard nav
-  document.addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape')      closeLightbox();
-    if (e.key === 'ArrowRight')  lbNav(1);
-    if (e.key === 'ArrowLeft')   lbNav(-1);
-  });
-  } // end initGallery
-})();
+(()=>{const track=document.getElementById('portfolioTrack'),cards=[...track.querySelectorAll('button')],dialog=document.getElementById('portfolioDialog'),image=document.getElementById('portfolioImage');let current=0,opener;
+ const behavior=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+ function scroll(direction){track.scrollBy({left:direction*(cards[0].offsetWidth+16),behavior:behavior()});}
+ function show(n){current=(n+cards.length)%cards.length;const img=cards[current].querySelector('img');image.src=img.src;image.alt=img.alt;document.getElementById('portfolioPosition').textContent=(current+1)+' / '+cards.length;}
+ cards.forEach((card,i)=>card.addEventListener('click',()=>{opener=card;show(i);if(typeof dialog.showModal==='function')dialog.showModal();else window.open(image.src,'_blank','noopener');}));
+ document.getElementById('portfolioPrev').onclick=()=>scroll(-1);document.getElementById('portfolioNext').onclick=()=>scroll(1);
+ document.getElementById('portfolioDialogPrev').onclick=()=>show(current-1);document.getElementById('portfolioDialogNext').onclick=()=>show(current+1);
+ document.getElementById('portfolioClose').onclick=()=>dialog.close();dialog.addEventListener('close',()=>opener?.focus());dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1);});})();
 </script>
-
-<!-- Lightbox overlay -->
-<div id="galLightbox">
-  <button id="galLbClose" aria-label="Close">&times;</button>
-  <div id="galLbNav">
-    <button class="gal-lb-arr" id="galLbPrev" aria-label="Previous">&#8592;</button>
-    <button class="gal-lb-arr" id="galLbNext" aria-label="Next">&#8594;</button>
-  </div>
-  <img id="galLbImg" src="" alt="Project preview" style="transition:opacity .16s ease, transform .4s cubic-bezier(.16,1,.3,1);">
-  <div id="galLbTag"></div>
-</div>
-
 <!-- SERVICES -->
 <section id="services" style="background:var(--off-black);">
   <div class="section-inner">
@@ -1720,67 +1106,20 @@ function toggleTheme(){
   </div>
 </section>
 
-<!-- BOOKING -->
-<section id="book">
-  <div class="section-inner">
-    <div class="section-label reveal">Book A Slot</div>
-    <h2 class="section-title reveal">Reserve Your Spot</h2>
-    <p class="section-sub reveal">50% deposit secures your booking. Pick a date, choose your service, and we&rsquo;ll get started immediately.</p>
-    <div class="booking-grid">
-      <div class="booking-cal reveal-left">
-        <div class="cal-header">
-          <span class="cal-month" id="calMonthLabel">April 2026</span>
-          <div class="cal-nav">
-            <button onclick="prevMonth()">&#8249;</button>
-            <button onclick="nextMonth()">&#8250;</button>
-          </div>
-        </div>
-        <div class="cal-days-header">
-          <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
-        </div>
-        <div class="cal-days" id="calDays"></div>
-        <div class="booking-legend">
-          <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Available</div>
-          <div class="legend-item"><div class="legend-dot" style="background:#2a2a2a"></div>Booked</div>
-          <div class="legend-item"><div class="legend-dot" style="border:1px solid var(--green);background:none;"></div>Today</div>
-        </div>
+<!-- Direct enquiries; keep #book for existing public links. -->
+<section id="book" class="sales-quote-section">
+  <div class="section-inner sales-quote-inner">
+    <div>
+      <h2 class="section-title">Ready to get started?</h2>
+      <p>Choose a service or message us directly. We'll confirm your requirements and final quotation before the 50% deposit to begin work.</p>
+      <div id="legacy-quote-choice" class="legacy-quote-choice" hidden>
+        <strong id="legacy-quote-title"></strong><p id="legacy-quote-scope"></p>
+        <a id="legacy-quote-whatsapp" class="btn-primary" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
       </div>
-      <div class="booking-form reveal-right">
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:22px;">Your Details</h3>
-        <div id="selectedDateDisplay" class="date-selected"></div>
-        <div class="form-group">
-          <label class="form-label">Full Name</label>
-          <input type="text" class="form-input" placeholder="e.g. Chanda Mwale" id="bookingName">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Phone / WhatsApp</label>
-          <input type="tel" class="form-input" placeholder="+260 9XX XXX XXX" id="bookingPhone">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Service</label>
-          <select class="form-select" id="bookingService">
-            <option value="">&#8212; Select a Service &#8212;</option>
-            <option>Logo: Identity Lite &mdash; K1,500</option>
-            <option>Logo: Startup Foundation &mdash; K4,000</option>
-            <option>Logo: Corporate Growth Suite &mdash; K9,500</option>
-            <option>Logo: Elite Executive &mdash; K17,500</option>
-            <option>Brand Kit: Foundation Kit &mdash; K950</option>
-            <option>Brand Kit: Company Profile &mdash; K1,500</option>
-            <option>Brand Kit: Professional Kit &mdash; K1,900</option>
-            <option>Brand Kit: Identity Kit &mdash; K2,300</option>
-            <option>Brand Kit: Full Suite Kit &mdash; K3,500</option>
-            <option>Social: Starter Sprint &mdash; K5,000</option>
-            <option>Social: Growth Momentum &mdash; K9,400</option>
-            <option>Social: Market Authority &mdash; K17,000</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Brief / Notes (optional)</label>
-          <textarea class="form-textarea" placeholder="Tell us about your brand, industry, style preferences..." id="bookingBrief"></textarea>
-        </div>
-        <button class="btn-primary" style="width:100%;" onclick="submitBooking()">Prepare WhatsApp Request &rarr;</button>
-        <p style="font-size:13px;color:var(--text-muted);margin-top:12px;text-align:center;">Requests are confirmed after Erthdot replies on WhatsApp.</p>
-      </div>
+    </div>
+    <div class="sales-quote-actions">
+      <a class="btn-primary" href="/build-your-package.html">Build my package</a>
+      <a class="btn-secondary" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I&#39;d%20like%20help%20with%20a%20design%20project.%20Please%20let%20me%20know%20the%20next%20steps%20for%20a%20quote." target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1800,18 +1139,13 @@ function toggleTheme(){
         <p style="font-size:13px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;">Access Your Project</p>
         <div class="tracker-lookup">
           <h3 style="font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:8px;">Find Your Project</h3>
-          <p style="font-size:14px;color:var(--text-muted);margin-bottom:26px;">Enter the code from your booking confirmation, or the phone number you used to book.</p>
+          <p style="font-size:14px;color:var(--text-muted);margin-bottom:26px;">Enter your project code or paste the private link from your confirmation.</p>
           <div class="form-group">
-            <label class="form-label">Project Code</label>
-            <input type="text" class="form-input" placeholder="e.g. ERT-2604-007" id="projectCodeInput" onkeydown="if(event.key==='Enter') lookupProject()">
+            <label class="form-label" for="projectCodeInput">Project code or link</label>
+            <input type="text" class="form-input" placeholder="e.g. ERT-2604-007" id="projectCodeInput" autocomplete="off" onkeydown="if(event.key==='Enter') lookupProject()">
           </div>
           <button class="btn-primary" style="width:100%;margin-bottom:14px;" onclick="lookupProject()">View My Project &rarr;</button>
-          <div style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:14px;">&mdash; or &mdash;</div>
-          <div class="form-group">
-            <label class="form-label">Phone Number Used to Book</label>
-            <input type="tel" class="form-input" placeholder="+260 9XX XXX XXX" id="trackPhone">
-          </div>
-          <button class="btn-secondary" style="width:100%;margin-bottom:24px;" onclick="sendOTP()">Send My Link via WhatsApp</button>
+          <a class="btn-secondary" style="width:100%;margin-bottom:20px;display:flex;justify-content:center;text-align:center" href="https://wa.me/260971009632?text=Hi%20Erthdot%2C%20please%20help%20me%20find%20my%20private%20project%20link." target="_blank" rel="noopener noreferrer">Request my link on WhatsApp</a>
           <div class="pwa-note">
             <div class="pwa-note-title">Add Project to Your Phone</div>
             <p>Your tracker link works as an app. On mobile, open the link then tap <strong style="color:var(--white);">Share &rarr; Add to Home Screen</strong>. No app store needed. Open the shortcut any time to view your project.</p>
@@ -1828,593 +1162,62 @@ function toggleTheme(){
     <div class="section-label reveal">How It Works</div>
     <h2 class="section-title reveal">Simple. Fast. Professional.</h2>
     <div class="process-steps reveal">
-      <div class="process-step"><div class="step-num">01</div><div class="step-title">Pick &amp; Quote</div><div class="step-desc">Choose your package and get an instant quote breakdown.</div></div>
-      <div class="process-step"><div class="step-num">02</div><div class="step-title">Book &amp; Deposit</div><div class="step-desc">Select a slot. 50% deposit secures your spot immediately.</div></div>
+      <div class="process-step"><div class="step-num">01</div><div class="step-title">Choose &amp; enquire</div><div class="step-desc">Pick your services and request a quotation on WhatsApp.</div></div>
+      <div class="process-step"><div class="step-num">02</div><div class="step-title">Confirm &amp; deposit</div><div class="step-desc">Confirm scope and price. A 50% deposit starts the work.</div></div>
       <div class="process-step"><div class="step-num">03</div><div class="step-title">Track Live</div><div class="step-desc">Get your personal project link. Monitor real-time progress.</div></div>
       <div class="process-step"><div class="step-num">04</div><div class="step-title">Review &amp; Revise</div><div class="step-desc">Revisions included. Approve each stage before we proceed.</div></div>
-      <div class="process-step"><div class="step-num">05</div><div class="step-title">Delivered</div><div class="step-desc">Final files emailed. Balance paid. Tracker link archived.</div></div>
+      <div class="process-step"><div class="step-num">05</div><div class="step-title">Delivered</div><div class="step-desc">Pay the remaining balance and receive your final files.</div></div>
     </div>
   </div>
 </section>
 
 
-<!-- ══════════ PROMO STRIP ══════════ -->
-<section id="promo" style="background:var(--promo-bg);border-top:1px solid var(--promo-border);border-bottom:1px solid var(--promo-border);padding:clamp(60px,8vw,110px) clamp(20px,5vw,72px);">
-<style>
-:root{
-  --cyan:#0ea5b0;
-  --cyan-light:#22d3de;
-  --cyan-dark:#065f68;
-  --cyan-muted:rgba(14,165,176,0.12);
-  --promo-bg:#040d0e;
-  --promo-border:rgba(14,165,176,0.18);
-}
-
-/* ── Promo section ── */
-.promo-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:2px;
-  background:var(--promo-border);
-  border-radius:10px;
-  overflow:hidden;
-  margin-bottom:2px;
-}
-.promo-card{
-  background:var(--promo-bg);
-  padding:clamp(28px,3vw,44px);
-  position:relative;
-  overflow:hidden;
-  transition:background .25s;
-}
-.promo-card:hover{background:#071213;}
-.promo-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--cyan-light);
-  transform:scaleX(0);transform-origin:left;
-  transition:transform .4s ease;
-}
-.promo-card:hover::before{transform:scaleX(1);}
-.promo-eyebrow{
-  font-family:'Montserrat',sans-serif;font-size:12px;
-  letter-spacing:3px;text-transform:uppercase;
-  color:var(--cyan);margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
-.promo-eyebrow::before{content:'';width:28px;height:1px;background:var(--cyan);}
-.promo-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(26px,3vw,38px);
-  color:var(--white);letter-spacing:1px;
-  margin-bottom:12px;line-height:1.05;
-}
-.promo-title span{color:var(--cyan-light);}
-.promo-body{
-  font-size:14px;color:var(--text-muted);line-height:1.75;
-  margin-bottom:22px;
-}
-
-/* Tools card — full-width bottom row */
-.promo-card.tools-card{
-  grid-column:1 / -1;
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:40px;
-  align-items:center;
-}
-.promo-tools-list{
-  display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;
-}
-.promo-tool-pill{
-  display:flex;align-items:center;gap:8px;
-  padding:10px 18px;
-  background:rgba(14,165,176,0.16);
-  border:1px solid rgba(14,165,176,0.4);
-  border-radius:30px;
-  font-family:'Montserrat',sans-serif;
-  font-size:13px;font-weight:600;letter-spacing:0.5px;
-  color:var(--cyan-light);
-  transition:background .2s,border-color .2s;
-}
-@media(max-width:640px){
-  .promo-tools-list{gap:12px;}
-  .promo-tool-pill{padding:12px 18px;font-size:13.5px;width:100%;}
-}
-.promo-tool-pill:hover{background:rgba(14,165,176,0.2);border-color:var(--cyan);}
-.promo-tool-pill svg{width:13px;height:13px;stroke:var(--cyan-light);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
-.promo-cta-block{text-align:center;}
-.promo-free-badge{
-  display:inline-block;
-  padding:6px 18px;
-  background:var(--cyan-muted);
-  border:1px solid var(--cyan);
-  border-radius:30px;
-  font-family:'Montserrat',sans-serif;
-  font-size:10px;letter-spacing:2px;
-  color:var(--cyan-light);
-  margin-bottom:14px;
-  animation:pulseCyan 2.4s ease infinite;
-}
-@keyframes pulseCyan{
-  0%,100%{box-shadow:0 0 0 0 rgba(14,165,176,0.3)}
-  50%{box-shadow:0 0 0 8px rgba(14,165,176,0)}
-}
-
-/* ── Subscribe form ── */
-.promo-subscribe{
-  background:var(--promo-bg);
-  border:1px solid var(--promo-border);
-  border-radius:10px;
-  padding:clamp(28px,3vw,44px);
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:clamp(24px,3vw,48px);
-  align-items:center;
-  margin-top:2px;
-}
-.subscribe-text .promo-eyebrow{margin-bottom:10px;}
-.subscribe-text .promo-title{margin-bottom:8px;font-size:clamp(22px,2.5vw,32px);}
-.subscribe-text p{font-size:14px;color:var(--text-muted);line-height:1.7;}
-.subscribe-form{display:flex;flex-direction:column;gap:12px;}
-.subscribe-input-row{display:flex;gap:10px;}
-.subscribe-input{
-  flex:1;min-width:0;
-  background:rgba(14,165,176,0.05);
-  border:1px solid rgba(14,165,176,0.2);
-  border-radius:5px;
-  padding:13px 16px;
-  color:var(--white);
-  font-family:'Montserrat',sans-serif;font-size:14px;
-  transition:border-color .2s,background .2s;
-  outline:none;
-}
-.subscribe-input:focus{
-  border-color:var(--cyan);
-  background:rgba(14,165,176,0.08);
-}
-.subscribe-input::placeholder{color:var(--text-muted);}
-.btn-cyan{
-  background:var(--cyan);color:var(--black);
-  border:none;border-radius:5px;
-  padding:13px 26px;
-  font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;
-  cursor:pointer;white-space:nowrap;
-  transition:background .2s,transform .15s;
-  letter-spacing:.3px;
-}
-.btn-cyan:hover{background:var(--cyan-light);transform:translateY(-1px);}
-.subscribe-note{
-  font-family:'Montserrat',sans-serif;font-size:12px;
-  letter-spacing:1px;color:var(--text-muted);
-}
-.subscribe-perks{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;
-}
-.subscribe-perk{
-  display:flex;align-items:center;gap:6px;
-  font-size:12px;color:var(--text-muted);
-}
-.subscribe-perk::before{content:'✦';color:var(--cyan);font-size:9px;}
-
-/* Responsive */
-@media(max-width:900px){
-  .promo-grid{grid-template-columns:1fr;}
-  .promo-card.tools-card{grid-template-columns:1fr;gap:24px;}
-  .promo-cta-block{text-align:left;}
-  .promo-subscribe{grid-template-columns:1fr;}
-  .subscribe-input-row{flex-direction:column;}
-}
-</style>
-
-  <div class="section-inner">
-
-    <!-- Section header -->
-    <div class="promo-eyebrow reveal" style="margin-bottom:10px;">What's New at Erthdot</div>
-    <h2 class="section-title reveal" style="color:var(--white);">More Than <span style="color:var(--cyan-light);">Design</span></h2>
-    <p class="section-sub reveal" style="max-width:600px;">Tools and resources to help you plan your brand.</p>
-
-    <div class="promo-grid reveal">
-
-      <!-- FREE TOOLS CARD (full width) -->
-      <div class="promo-card tools-card">
-        <div>
-          <div class="promo-eyebrow">Always Free</div>
-          <div class="promo-title">Erthdot Design <span>Tools</span></div>
-          <p class="promo-body">Not sure how to brief your designer? Our free toolkit helps you build a complete brand brief, generate colour palettes, and understand colour psychology — before you spend a single Kwacha. Available any time, no sign-up needed.</p>
-          <div class="promo-tools-list">
-            <div class="promo-tool-pill">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-              Logo Brief Builder
-            </div>
-            <div class="promo-tool-pill">
-              <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              Company Profile Builder
-            </div>
-            <div class="promo-tool-pill">
-              <svg viewBox="0 0 24 24"><circle cx="13" cy="6" r="4"/><circle cx="6" cy="14" r="4"/><circle cx="18" cy="14" r="4"/></svg>
-              Colour Palette Generator
-            </div>
-            <div class="promo-tool-pill">
-              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              Colour Psychology Guide
-            </div>
-          </div>
-        </div>
-        <div class="promo-cta-block">
-          
-          <a href="erthdot-tools.html" class="btn-cyan" style="display:inline-block;text-decoration:none;">Open Tools &rarr;</a>
-          <p style="font-size:14px;color:var(--text-muted);margin-top:12px;font-family:'Montserrat',sans-serif;letter-spacing:1px;">No account needed</p>
-        </div>
-      </div>
-
-    </div><!-- /promo-grid -->
-
-    <!-- SUBSCRIBE STRIP -->
-    <div class="promo-subscribe reveal">
-      <div class="subscribe-text">
-        <div class="promo-eyebrow">Stay in the Loop</div>
-        <div class="promo-title">Join the <span style="color:var(--cyan-light);">Promo Wishlist</span></div>
-        <p>Get early access, launch discounts and free design tips.</p>
-        <div class="subscribe-perks" style="margin-top:16px;">
-          <span class="subscribe-perk">Early access pricing</span>
-          <span class="subscribe-perk">Launch-day discounts</span>
-          <span class="subscribe-perk">Free design resources</span>
-          <span class="subscribe-perk">Zero spam</span>
-        </div>
-      </div>
-      <div>
-        <div class="subscribe-form">
-          <div class="subscribe-input-row">
-            <input type="text" class="subscribe-input" placeholder="Your name" id="subName">
-            <input type="email" class="subscribe-input" placeholder="Email address" id="subEmail">
-          </div>
-          <input type="tel" class="subscribe-input" placeholder="WhatsApp number (optional) e.g. +260 9XX XXX XXX" id="subPhone">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <button class="btn-cyan" onclick="handleSubscribe()" style="flex:1;min-width:160px;">Subscribe &rarr;</button>
-            <span class="subscribe-note">Unsubscribe anytime.</span>
-          </div>
-          <div id="subSuccess" style="display:none;padding:12px 16px;background:rgba(14,165,176,0.08);border:1px solid rgba(14,165,176,0.3);border-radius:5px;font-size:13px;color:var(--cyan-light);">
-            ✦ &nbsp;You're on the list! We'll be in touch soon.
-          </div>
-        </div>
-      </div>
+<!-- Useful resources (the promo ID remains for older links). -->
+<section id="resources" class="useful-resources">
+  <div class="section-inner" id="promo">
+    <h2 class="section-title">Useful resources</h2>
+    <p class="section-sub">Free guides and tools to help you prepare a stronger brand.</p>
+    <div class="resource-link-grid">
+      <a href="/branding-in-zambia.html#guide"><strong>Branding in Zambia</strong><span>A practical guide before you start.</span></a>
+      <a href="/erthdot-startup-branding-checklist.pdf" download><strong>Startup checklist</strong><span>Free PDF download.</span></a>
+      <a href="/erthdot-branding-checklist-zambia.pdf" download><strong>Branding brief checklist</strong><span>Free PDF download.</span></a>
+      <a href="/branding-in-zambia.html#questions"><strong>Questions &amp; answers</strong><span>Common branding and design questions.</span></a>
+      <a href="/erthdot-tools.html"><strong>Free design tools</strong><span>Logo briefs, profile briefs and colour palettes.</span></a>
+      <a href="/recommended-tools.html"><strong>Recommended tools</strong><span>Helpful business and creative resources.</span></a>
     </div>
-
+    <div class="newsletter-compact"><a href="/branding-in-zambia.html#newsletter-form">Get branding tips by email →</a><p>Optional newsletter. Unsubscribe any time.</p></div>
   </div>
 </section>
-
-<script>
-async function handleSubscribe(){
-  const name  = document.getElementById('subName').value.trim();
-  const email = document.getElementById('subEmail').value.trim();
-  const phone = document.getElementById('subPhone').value.trim();
-  const btn   = document.querySelector('[onclick="handleSubscribe()"]');
-
-  if (!email || !email.includes('@')) {
-    document.getElementById('subEmail').style.borderColor = '#e05';
-    setTimeout(() => document.getElementById('subEmail').style.borderColor = '', 1800);
-    return;
-  }
-
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
-
-  try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        access_key: 'c0d1bf4f-3729-4bbb-8aca-0d78b2a1d083',
-        subject: 'New Promo Wishlist Signup — Erthdot',
-        name:     name  || '(not provided)',
-        email:    email,
-        whatsapp: phone || '(not provided)',
-        source:   'Promo Wishlist — erthdot.com'
-      })
-    });
-
-    if (res.ok) {
-      document.getElementById('subName').value  = '';
-      document.getElementById('subEmail').value = '';
-      document.getElementById('subPhone').value = '';
-      document.getElementById('subSuccess').style.display = 'block';
-      setTimeout(() => document.getElementById('subSuccess').style.display = 'none', 6000);
-    } else {
-      showToast('Something went wrong. Please try again.');
-    }
-  } catch(e) {
-    showToast('Network error. Please try again.');
-  }
-
-  btn.disabled = false;
-  btn.innerHTML = 'Subscribe &rarr;';
-}
-</script>
 
 <!-- FOOTER -->
-<footer>
+<footer class="compact-footer">
   <div class="footer-inner">
-    <div class="footer-top reveal">
-      <div class="footer-brand">
-        <span>ERTHDOT</span>
-        <p>For the love of design. Professional branding, logos, and social media management based in Lusaka, Zambia.</p>
-        <div style="margin-top:14px;"><span class="tag">Lusaka, Zambia</span><span class="tag">Est. 2022</span></div>
-      </div>
-      <div class="footer-col">
-        <h4>Services</h4>
-        <a href="/logo-design.html">Logo Design</a>
-        <a href="/company-branding.html">Company Branding</a>
-        <a href="/company-profile-design.html">Company Profile Design</a>
-        <a href="/corporate-stationery.html">Corporate Stationery Design</a>
-        <a href="/social-media-management.html">Social Media Management</a>
-        <a href="/website-development.html">Website Development</a>
-        <a href="services.html#logos">Logo Design</a>
-        <a href="branding-in-zambia.html">Free branding checklists</a>
-        <a href="services.html#brandkits">Company Brand Kits</a>
-        <a href="services.html#social">Social Media Mgmt</a>
-        <a href="services.html#websites">Web Building</a>
-        <a href="services.html#brandkits">Stationery</a>
-      </div>
-      <div class="footer-col">
-        <h4>Client Portal</h4>
-        <a href="#book">Book a Slot</a>
-        <a href="#tracker">Track My Project</a>
-        <a href="#" onclick="openQuoteModal();return false;">Get a Quote</a>
-        <a href="#process">How It Works</a>
-      </div>
-      <div class="footer-col">
-        <h4>Contact</h4>
-        <a href="tel:+260971009632">+260 971 009 632</a>
-        <a href="mailto:caleb@erthdot.com">caleb@erthdot.com</a>
-        <a href="https://wa.me/260971009632" target="_blank">WhatsApp Us</a>
-      </div>
+    <div class="footer-top">
+      <div class="footer-brand"><a href="/" class="footer-brand-name">ERTHDOT</a><p>Design studio · Lusaka, Zambia</p><a href="https://wa.me/260971009632" target="_blank" rel="noopener noreferrer">+260 971 009 632</a><a href="mailto:caleb@erthdot.com">caleb@erthdot.com</a><a href="https://www.linkedin.com/in/Erthdot" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+      <div class="footer-col"><h4>Explore</h4><a href="/services.html">Services</a><a href="/build-your-package.html">Build my package</a><a href="/#gallery">Portfolio</a><a href="/erthdot-tools.html">Free tools</a></div>
+      <div class="footer-col"><h4>Client &amp; help</h4><a href="/#tracker">Track my project</a><a href="/branding-in-zambia.html#guide">Branding guide</a><a href="/branding-in-zambia.html#questions">Questions &amp; answers</a><a href="/erthdot-startup-branding-checklist.pdf" download>Startup checklist</a></div>
+      <details class="footer-service-details"><summary>More service information</summary><div><a href="/logo-design.html">Logo design</a><a href="/company-branding.html">Company branding</a><a href="/company-profile-design.html">Company profiles</a><a href="/corporate-stationery.html">Corporate stationery</a><a href="/social-media-management.html">Social media</a><a href="/website-development.html">Website development</a></div></details>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; 2026 Erthdot Design. All rights reserved.</span>
-      <span>50% deposit to secure &middot; +260971009632</span>
-    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Erthdot Design. All rights reserved.</span><a href="/#process">How it works</a><a href="/creator-login.html">Creator login</a></div>
   </div>
 </footer>
-
-<!-- QUOTE MODAL -->
-<div class="modal-overlay" id="quoteModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('quoteModal')">&times;</button>
-    <div class="modal-title">Build Your Quote</div>
-    <div class="modal-sub">Select a category and package to see the breakdown.</div>
-    <div class="form-group">
-      <label class="form-label">Service Category</label>
-      <select class="form-select" id="quoteCat" onchange="updateQuotePackages()">
-        <option value="">&#8212; Select Category &#8212;</option>
-        <option value="logo">Logo Design</option>
-        <option value="brandkit">Company Brand Kits</option>
-        <option value="social">Social Media Management</option>
-        <option value="website">Web Building</option>
-        <option value="ala">A La Carte Stationery</option>
-      </select>
-    </div>
-    <div id="quotePkgSection" style="display:none;">
-      <label class="form-label">Choose Package</label>
-      <div class="pkg-options" id="quotePkgs"></div>
-    </div>
-    <div class="quote-total" id="quoteTotal" style="display:none;">
-      <div style="font-size:14px;color:var(--text-muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Total Investment</div>
-      <div class="quote-amt" id="quoteTotalAmt">K0</div>
-      <div class="quote-sub">50% deposit to book = <span id="quoteDeposit">K0</span></div>
-    </div>
-    <button class="btn-primary" style="width:100%;margin-bottom:12px;" onclick="proceedToBook()">Proceed to Book &rarr;</button>
-    <div style="text-align:center;"><a href="https://wa.me/260971009632" target="_blank" style="font-size:13px;color:var(--green-light);">Ask on WhatsApp instead</a></div>
-  </div>
-</div>
-
 
 <div class="toast" id="toast"><span id="toastMsg"></span></div>
 
 <script>
-// ─── THREE.JS HERO ────────────────────────────────────────
-(function(){
-  const canvas = document.getElementById('heroCanvas');
-  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-  renderer.setSize(canvas.parentElement.offsetWidth, canvas.parentElement.offsetHeight);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(60, canvas.parentElement.offsetWidth/canvas.parentElement.offsetHeight, .1, 100);
-  camera.position.z = 30;
-
-  // Particle field
-  const count = 1800;
-  const positions = new Float32Array(count*3);
-  const colors = new Float32Array(count*3);
-  for(let i=0;i<count;i++){
-    positions[i*3]   = (Math.random()-.5)*80;
-    positions[i*3+1] = (Math.random()-.5)*60;
-    positions[i*3+2] = (Math.random()-.5)*40;
-    const mix = Math.random();
-    colors[i*3]   = mix*.13 + (1-mix)*.09;
-    colors[i*3+1] = mix*.48 + (1-mix)*.63;
-    colors[i*3+2] = mix*.29 + (1-mix)*.38;
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.BufferAttribute(positions,3));
-  geo.setAttribute('color', new THREE.BufferAttribute(colors,3));
-  // Point sprites render as hard-edged squares by default, and the renderer's
-  // antialias flag doesn't apply to them. Drawing a soft radial falloff into a
-  // small canvas and using it as the sprite map gives round, feathered points.
-  function makeParticleSprite(){
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const g = c.getContext('2d');
-    const grd = g.createRadialGradient(32,32,0,32,32,32);
-    grd.addColorStop(0,   'rgba(255,255,255,1)');
-    grd.addColorStop(0.35,'rgba(255,255,255,0.85)');
-    grd.addColorStop(0.7, 'rgba(255,255,255,0.25)');
-    grd.addColorStop(1,   'rgba(255,255,255,0)');
-    g.fillStyle = grd;
-    g.fillRect(0,0,64,64);
-    const tex = new THREE.CanvasTexture(c);
-    tex.minFilter = THREE.LinearMipMapLinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.generateMipmaps = true;
-    return tex;
-  }
-  const mat = new THREE.PointsMaterial({
-    size:.38, vertexColors:true, transparent:true, opacity:.65,
-    map: makeParticleSprite(),
-    depthWrite:false,
-    blending: THREE.AdditiveBlending
-  });
-  const particles = new THREE.Points(geo, mat);
-  scene.add(particles);
-
-  // Wireframe torus (slow rotation)
-  const torusGeo = new THREE.TorusGeometry(8,2.5,14,60);
-  const torusMat = new THREE.MeshBasicMaterial({color:0x1a7a4a, wireframe:true, transparent:true, opacity:.08});
-  const torus = new THREE.Mesh(torusGeo, torusMat);
-  torus.rotation.x = .5;
-  scene.add(torus);
-
-  // Second torus offset
-  const torus2Geo = new THREE.TorusGeometry(14,1,10,80);
-  const torus2Mat = new THREE.MeshBasicMaterial({color:0x22a060, wireframe:true, transparent:true, opacity:.04});
-  const torus2 = new THREE.Mesh(torus2Geo, torus2Mat);
-  torus2.rotation.y = .3;
-  scene.add(torus2);
-
-  let mouse = {x:0,y:0};
-  document.addEventListener('mousemove',e=>{
-    mouse.x = (e.clientX/window.innerWidth-.5)*2;
-    mouse.y = -(e.clientY/window.innerHeight-.5)*2;
-  });
-  // Touch support — mirrors mousemove for mobile
-  function handleTouch(e){
-    if(!e.touches.length) return;
-    const t = e.touches[0];
-    mouse.x = (t.clientX/window.innerWidth-.5)*2;
-    mouse.y = -(t.clientY/window.innerHeight-.5)*2;
-  }
-  document.addEventListener('touchmove', handleTouch, {passive:true});
-  document.addEventListener('touchstart', handleTouch, {passive:true});
-
-  // Gyroscope support for mobile devices
-  window.addEventListener("deviceorientation", function(event) {
-    if (event.gamma !== null && event.beta !== null) {
-      // Gamma is left-to-right tilt in degrees (-90 to 90)
-      let tiltX = event.gamma / 45;
-      // Beta is front-to-back tilt in degrees (-180 to 180). Center around 45 degrees (natural holding angle)
-      let tiltY = -(event.beta - 45) / 45;
-      
-      // Clamp values between -1 and 1
-      mouse.x = Math.max(-1, Math.min(1, tiltX));
-      mouse.y = Math.max(-1, Math.min(1, tiltY));
-    }
-  }, true);
-
-  let frame=0;
-  function animate(){
-    requestAnimationFrame(animate);
-    frame+=.005;
-    particles.rotation.y = frame*.08;
-    particles.rotation.x = frame*.03;
-    torus.rotation.y += .003;
-    torus.rotation.z += .001;
-    torus2.rotation.x += .002;
-    torus2.rotation.z -= .0015;
-    camera.position.x += (mouse.x*2 - camera.position.x)*.04;
-    camera.position.y += (mouse.y*2 - camera.position.y)*.04;
-    camera.lookAt(scene.position);
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  window.addEventListener('resize',()=>{
-    const w = canvas.parentElement.offsetWidth;
-    const h = canvas.parentElement.offsetHeight;
-    renderer.setSize(w,h);
-    camera.aspect = w/h;
-    camera.updateProjectionMatrix();
-  });
-})();
-
-// ─── NAV SCROLL (hide on scroll-down, show on scroll-up) ───────────────────
-(function(){
-  const nav = document.getElementById('mainNav');
-  let lastY = 0, ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      nav.classList.toggle('scrolled', y > 40);
-      // Only hide/show on mobile (hamburger visible)
-      if (window.innerWidth <= 768) {
-        const menu = document.getElementById('mobileMenu');
-        const menuOpen = menu.classList.contains('open');
-        if (!menuOpen) {
-          // Scrolling down past 80px → hide; scrolling up → show
-          if (y > lastY && y > 80) {
-            nav.classList.add('nav-hidden');
-          } else {
-            nav.classList.remove('nav-hidden');
-          }
-        }
-      } else {
-        nav.classList.remove('nav-hidden');
-      }
-      lastY = y;
-      ticking = false;
-    });
-  });
-})();
-
-// ─── MOBILE MENU ───────────────────────────────────────
+// Keep navigation visible as customers scroll.
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>40),{passive:true});
+// Mobile menu: keyboard and touch friendly, with one destination per action.
 function toggleMobileMenu(){
-  const menu = document.getElementById('mobileMenu');
-  const burger = document.getElementById('hamburger');
-  const nav = document.getElementById('mainNav');
-  const isOpen = menu.classList.contains('open');
-  menu.classList.toggle('open');
-  burger.classList.toggle('open');
-  // Always show nav when menu is open
-  if (!isOpen) {
-    nav.classList.remove('nav-hidden');
-    document.body.style.overflow = 'hidden';
-  } else {
-    document.body.style.overflow = '';
-  }
+ const menu=document.getElementById('mobileMenu'),burger=document.getElementById('hamburger'),open=!menu.classList.contains('open');
+ menu.classList.toggle('open',open);burger.classList.toggle('open',open);
+ burger.setAttribute('aria-expanded',String(open));document.body.style.overflow=open?'hidden':'';
+ if(open)menu.querySelector('.mobile-menu-close').focus();else burger.focus();
 }
-
-// ─── MOBILE MENU LINKS — close menu then scroll ────────────────────────────
-document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(link => {
-  link.addEventListener('click', function(e) {
-    const target = this.getAttribute('href');
-    if (!target || target === '#') return;
-    e.preventDefault();
-    // Close menu first
-    const menu = document.getElementById('mobileMenu');
-    const burger = document.getElementById('hamburger');
-    menu.classList.remove('open');
-    burger.classList.remove('open');
-    document.body.style.overflow = '';
-    // After transition ends, scroll to section
-    setTimeout(() => {
-      const el = document.querySelector(target);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 320);
-  });
-});
-
-// ─── CREATOR REDIRECT ──────────────────────────────────
-function goToCreator(){
-  window.location.href='creator-login.html';
-}
-function openClientPreviewPrompt(){
-  document.getElementById('clientPreviewModal').classList.add('open');
-  document.getElementById('clientPreviewInput').value='';
-  setTimeout(()=>document.getElementById('clientPreviewInput').focus(),100);
-}
-function goToClientPreview(){
- const value=document.getElementById('clientPreviewInput').value.trim();
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('mobileMenu').classList.contains('open'))toggleMobileMenu();});
+document.querySelectorAll('.mobile-menu a[href^="#"]').forEach(link=>{link.removeAttribute('onclick');link.addEventListener('click',()=>{if(document.getElementById('mobileMenu').classList.contains('open'))toggleMobileMenu();});});
+function lookupProject(){
+ const value=document.getElementById('projectCodeInput').value.trim();
  if(!value){showToast('Enter your private preview link or project code.');return;}
  const tool=erthdotToolFor(value);if(tool){location.href=tool;return;}
  if(/^[A-Za-z0-9_-]{1,100}$/.test(value)){location.href='client-preview.html?id='+encodeURIComponent(value.toUpperCase());return;}
@@ -2424,19 +1227,19 @@ function goToClientPreview(){
 
 // ─── REVEAL ON SCROLL ──────────────────────────────────
 const reveals = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
-const io = new IntersectionObserver(entries=>{
+if('IntersectionObserver' in window){const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
   });
 },{threshold:.12});
-reveals.forEach(r=>io.observe(r));
+reveals.forEach(r=>io.observe(r));}
 
 // ─── NAV SCROLL-SPY ────────────────────────────────────
 // Highlights the nav link for whichever section is currently in view, so
 // it's always clear where you are on the page.
 (function(){
   const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
-  if (!navAnchors.length) return;
+  if (!navAnchors.length || !('IntersectionObserver' in window)) return;
   const sections = navAnchors
     .map(a => document.getElementById(a.getAttribute('href').slice(1)))
     .filter(Boolean);
@@ -2458,44 +1261,6 @@ function cardGlow(e,el){
   el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
   el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
 }
-
-// ─── CALENDAR ──────────────────────────────────────────
-let currentDate=new Date(), selectedDate=null;
-currentDate.setDate(1); // always start on 1st of current month
-const bookedDays=[3,7,10,11,14,17,21,24,28];
-const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
-
-function renderCalendar(){
-  document.getElementById('calMonthLabel').textContent=monthNames[currentDate.getMonth()]+' '+currentDate.getFullYear();
-  const firstDay=new Date(currentDate.getFullYear(),currentDate.getMonth(),1).getDay();
-  const daysInMonth=new Date(currentDate.getFullYear(),currentDate.getMonth()+1,0).getDate();
-  const today=new Date();
-  const cal=document.getElementById('calDays');
-  cal.innerHTML='';
-  for(let i=0;i<firstDay;i++){const e=document.createElement('div');e.className='cal-day empty';cal.appendChild(e);}
-  for(let d=1;d<=daysInMonth;d++){
-    const div=document.createElement('div');
-    const isToday=d===today.getDate()&&currentDate.getMonth()===today.getMonth()&&currentDate.getFullYear()===today.getFullYear();
-    const isBooked=bookedDays.includes(d);
-    const isSelected=selectedDate===d;
-    div.className='cal-day '+(isBooked?'booked':'available')+(isToday?' today':'')+(isSelected?' selected':'');
-    const dot=document.createElement('div');dot.className='slot-dot';
-    dot.style.background=isBooked?'#333':'var(--green-light)';
-    div.textContent=d;div.appendChild(dot);
-    if(!isBooked)div.onclick=()=>selectDay(d,div);
-    cal.appendChild(div);
-  }
-}
-function selectDay(d,el){
-  document.querySelectorAll('.cal-day').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected');selectedDate=d;
-  const display=document.getElementById('selectedDateDisplay');
-  display.textContent='Selected: '+monthNames[currentDate.getMonth()]+' '+d+', '+currentDate.getFullYear();
-  display.style.display='block';
-}
-function prevMonth(){currentDate.setMonth(currentDate.getMonth()-1);renderCalendar();}
-function nextMonth(){currentDate.setMonth(currentDate.getMonth()+1);renderCalendar();}
-renderCalendar();
 
 // ─── TABS ──────────────────────────────────────────────
 function switchTab(name,btn){
@@ -2519,112 +1284,21 @@ document.addEventListener('DOMContentLoaded',function(){
   }
 });
 
-// ─── QUOTE MODAL ───────────────────────────────────────
-const packages={
-  logo:[{name:'Identity Lite',price:'K1,500',num:1500},{name:'Startup Foundation',price:'K4,000',num:4000},{name:'Corporate Growth Suite',price:'K9,500',num:9500},{name:'Elite Executive',price:'K17,500+',num:17500}],
-  brandkit:[{name:'Foundation Kit',price:'K950',num:950},{name:'Company Profile',price:'K1,500',num:1500},{name:'Professional Kit',price:'K1,900',num:1900},{name:'Identity Kit',price:'K2,300',num:2300},{name:'Full Suite Kit',price:'K3,500',num:3500}],
-  social:[{name:'Starter Sprint — 1 month',price:'K5,000',num:5000},{name:'Growth Momentum — 2 months',price:'K9,400',num:9400},{name:'Market Authority — 4 months',price:'K17,000',num:17000}],
-  website:[{name:'Website Basic',price:'K7,500',num:7500}],
-  ala:[{name:'Stationery Quick-Pack',price:'K350',num:350},{name:'Business Card Design',price:'K150',num:150},{name:'Letterhead / Invoice / Quote',price:'Enquire',num:0}]
-};
-function openQuoteModal(){
-  document.body.style.overflow='hidden';
-  document.getElementById('quoteModal').classList.add('open');
-}
-function closeModal(id){
-  document.getElementById(id).classList.remove('open');
-  document.body.style.overflow='';
-}
-function updateQuotePackages(){
-  const cat=document.getElementById('quoteCat').value;
-  if(!cat)return;
-  const c=document.getElementById('quotePkgs');c.innerHTML='';
-  document.getElementById('quotePkgSection').style.display='block';
-  document.getElementById('quoteTotal').style.display='none';
-  packages[cat].forEach(p=>{
-    const div=document.createElement('div');div.className='pkg-option';
-    div.innerHTML='<input type="radio" name="qpkg" style="accent-color:var(--green)"><span class="pkg-name">'+p.name+'</span><span class="pkg-price">'+p.price+'</span>';
-    div.onclick=()=>{document.querySelectorAll('.pkg-option').forEach(o=>o.classList.remove('selected'));div.classList.add('selected');div.querySelector('input').checked=true;setQuotePrice(p.num,p.price);};
-    c.appendChild(div);
-  });
-}
-function setQuotePrice(num,price){
-  document.getElementById('quoteTotal').style.display='block';
-  document.getElementById('quoteTotalAmt').textContent=price;
-  document.getElementById('quoteDeposit').textContent=num>0?'K'+(num/2).toLocaleString():'TBD';
-}
-function proceedToBook(){
-  closeModal('quoteModal');
-  document.getElementById('book').scrollIntoView({behavior:'smooth'});
-  showToast('Package selected — pick a date to continue.');
-  // Animate "Reserve Your Spot" heading
-  setTimeout(()=>{
-    const title = document.querySelector('#book .section-title');
-    if(title){
-      title.classList.remove('reserve-title-animate');
-      void title.offsetWidth; // reflow to restart
-      title.classList.add('reserve-title-animate');
-      setTimeout(()=>title.classList.remove('reserve-title-animate'), 2400);
-    }
-    // Pulse the calendar to signal date input is awaited
-    const cal = document.querySelector('.booking-cal');
-    if(cal){
-      cal.classList.remove('cal-await');
-      void cal.offsetWidth;
-      cal.classList.add('cal-await');
-      setTimeout(()=>cal.classList.remove('cal-await'), 2600);
-    }
-  }, 700);
-}
-function selectPackage(cat,name,price,num){
-  openQuoteModal();
-  document.getElementById('quoteCat').value=cat;updateQuotePackages();
-  setTimeout(()=>{document.querySelectorAll('.pkg-option').forEach(el=>{if(el.querySelector('.pkg-name').textContent===name)el.click();});},80);
-}
-
-// ─── DEEP LINK FROM SERVICES/SHOP PAGE ─────────────────
-// services.html "Select & Book" buttons send ?svc=cat&name=..&price=..&num=..#book
+// Public quote links from earlier service pages: validate known package, ignore supplied prices.
+function closeModal(id){const modal=document.getElementById(id);if(modal)modal.classList.remove('open');document.body.style.overflow='';}
 (function(){
-  const params = new URLSearchParams(window.location.search);
-  const svc = params.get('svc');
-  if(!svc) return;
-  const name = params.get('name')||'';
-  const price = params.get('price')||'';
-  const num = parseInt(params.get('num'))||0;
-  window.addEventListener('DOMContentLoaded', ()=>{
-    setTimeout(()=>selectPackage(svc,name,price,num), 400);
-  });
+ const params=new URLSearchParams(location.search), cat=params.get('svc'), requested=params.get('name');
+ if(!cat||!requested)return;
+ const packages=[{"cat":"logo","title":"Identity Lite","price":"K1,500","scope":"2 primary logo concepts; High-res PNG/JPG + basic color palette; 2 revisions included; Perfect for individuals and side projects.","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AIdentity%20Lite%20(Logo%20Design)%0AListed%20price%3A%20K1%2C500%0AIncludes%3A%202%20primary%20logo%20concepts%3B%20High-res%20PNG%2FJPG%20%2B%20basic%20color%20palette%3B%202%20revisions%20included%3B%20Perfect%20for%20individuals%20and%20side%20projects.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-identity-lite"},{"cat":"logo","title":"Startup Foundation","price":"K4,000","scope":"3 logo concepts + variations; Vector files (AI/SVG/PDF); Company profile + social starter pack; 4 revisions included","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AStartup%20Foundation%20(Logo%20Design)%0AListed%20price%3A%20K4%2C000%0AIncludes%3A%203%20logo%20concepts%20%2B%20variations%3B%20Vector%20files%20(AI%2FSVG%2FPDF)%3B%20Company%20profile%20%2B%20social%20starter%20pack%3B%204%20revisions%20included%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-startup-foundation"},{"cat":"logo","title":"Corporate Growth Suite","price":"K9,500","scope":"Multiple premium concepts; Full stationery: letterhead, email signature, biz card; Social brand kit + mini style guide; 6 revisions included","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0ACorporate%20Growth%20Suite%20(Logo%20Design)%0AListed%20price%3A%20K9%2C500%0AIncludes%3A%20Multiple%20premium%20concepts%3B%20Full%20stationery%3A%20letterhead%2C%20email%20signature%2C%20biz%20card%3B%20Social%20brand%20kit%20%2B%20mini%20style%20guide%3B%206%20revisions%20included%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-corporate-growth-suite"},{"cat":"logo","title":"Elite Executive","price":"K17,500+","scope":"Everything pack — all logo variants; Full corporate stationery; Brand bible (15+ pages); 30 days social media management + basic website","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AElite%20Executive%20(Logo%20Design)%0AListed%20price%3A%20K17%2C500%2B%0AIncludes%3A%20Everything%20pack%20%E2%80%94%20all%20logo%20variants%3B%20Full%20corporate%20stationery%3B%20Brand%20bible%20(15%2B%20pages)%3B%2030%20days%20social%20media%20management%20%2B%20basic%20website%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-logos-elite-executive"},{"cat":"brandkit","title":"Foundation Kit","price":"K950","scope":"Essential logo (1 concept) + business card design (front & back). The essential starter.","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AFoundation%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K950%0AIncludes%3A%20Essential%20logo%20(1%20concept)%20%2B%20business%20card%20design%20(front%20%26%20back).%20The%20essential%20starter.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-foundation-kit"},{"cat":"brandkit","title":"Company Profile","price":"K1,500","scope":"Professional company profile design (up to 4 pages), print & digital ready. Great for tenders, pitches and partner decks.","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0ACompany%20Profile%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K1%2C500%0AIncludes%3A%20Professional%20company%20profile%20design%20(up%20to%204%20pages)%2C%20print%20%26%20digital%20ready.%20Great%20for%20tenders%2C%20pitches%20and%20partner%20decks.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-company-profile"},{"cat":"brandkit","title":"Professional Kit","price":"K1,900","scope":"Company profile design (up to 4 pages) + letterhead design (digital-ready).","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AProfessional%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K1%2C900%0AIncludes%3A%20Company%20profile%20design%20(up%20to%204%20pages)%20%2B%20letterhead%20design%20(digital-ready).%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-professional-kit"},{"cat":"brandkit","title":"Identity Kit","price":"K2,300","scope":"Professional logo design + company profile design (up to 4 pages).","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AIdentity%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K2%2C300%0AIncludes%3A%20Professional%20logo%20design%20%2B%20company%20profile%20design%20(up%20to%204%20pages).%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-identity-kit"},{"cat":"brandkit","title":"Full Suite Kit","price":"K3,500","scope":"Professional logo + company profile (4 pages) + complete stationery documentation set (letterhead, biz card, invoice, quotation, receipt, envelope & more) — a larger set than the à la carte Quick-Pack.","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AFull%20Suite%20Kit%20(Company%20Brand%20Kits)%0AListed%20price%3A%20K3%2C500%0AIncludes%3A%20Professional%20logo%20%2B%20company%20profile%20(4%20pages)%20%2B%20complete%20stationery%20documentation%20set%20(letterhead%2C%20biz%20card%2C%20invoice%2C%20quotation%2C%20receipt%2C%20envelope%20%26%20more)%20%E2%80%94%20a%20larger%20set%20than%20the%20%C3%A0%20la%20carte%20Quick-Pack.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-full-suite-kit"},{"cat":"social","title":"Starter Sprint","price":"K5,000","scope":"1 month · 12 posts + 2 reels; Up to 2 platforms; Audit, content calendar & scheduling; Monthly analytics","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AStarter%20Sprint%20(Social%20Media%20Management)%0AListed%20price%3A%20K5%2C000%0AIncludes%3A%201%20month%20%C2%B7%2012%20posts%20%2B%202%20reels%3B%20Up%20to%202%20platforms%3B%20Audit%2C%20content%20calendar%20%26%20scheduling%3B%20Monthly%20analytics%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-social-starter-sprint"},{"cat":"social","title":"Growth Momentum","price":"K9,400","scope":"2 months · 16 posts + 4 reels + 10 stories; Up to 3 platforms; Action plan & brand theme; Community engagement","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AGrowth%20Momentum%20(Social%20Media%20Management)%0AListed%20price%3A%20K9%2C400%0AIncludes%3A%202%20months%20%C2%B7%2016%20posts%20%2B%204%20reels%20%2B%2010%20stories%3B%20Up%20to%203%20platforms%3B%20Action%20plan%20%26%20brand%20theme%3B%20Community%20engagement%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-social-growth-momentum"},{"cat":"social","title":"Market Authority","price":"K17,000","scope":"4 months · 22 posts + 8 reels + 15 stories; Up to 4 platforms; Full multi-channel strategy; Priority design & revisions","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AMarket%20Authority%20(Social%20Media%20Management)%0AListed%20price%3A%20K17%2C000%0AIncludes%3A%204%20months%20%C2%B7%2022%20posts%20%2B%208%20reels%20%2B%2015%20stories%3B%20Up%20to%204%20platforms%3B%20Full%20multi-channel%20strategy%3B%20Priority%20design%20%26%20revisions%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-social-market-authority"},{"cat":"website","title":"Website Basic","price":"K7,500","scope":"Domain name registration — 1st year included; 1 year of hosting included; Core pages built & live (home, about, services, contact); Mobile-friendly, ready to share; The foundation — everything you need to be live online.","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AWebsite%20Basic%20(Web%20Building)%0AListed%20price%3A%20K7%2C500%0AIncludes%3A%20Domain%20name%20registration%20%E2%80%94%201st%20year%20included%3B%201%20year%20of%20hosting%20included%3B%20Core%20pages%20built%20%26%20live%20(home%2C%20about%2C%20services%2C%20contact)%3B%20Mobile-friendly%2C%20ready%20to%20share%3B%20The%20foundation%20%E2%80%94%20everything%20you%20need%20to%20be%20live%20online.%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-websites-website-basic"},{"cat":"ala","title":"Stationery Quick-Pack","price":"K350","scope":"Biz Card + Letterhead + Receipt + Invoice + Quotation + 1 Extra","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0AStationery%20Quick-Pack%20(Stationery%20%C3%80%20La%20Carte)%0AListed%20price%3A%20K350%0AIncludes%3A%20Biz%20Card%20%2B%20Letterhead%20%2B%20Receipt%20%2B%20Invoice%20%2B%20Quotation%20%2B%201%20Extra%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-stationery-quick-pack"},{"cat":"ala","title":"Business Card Design","price":"K150","scope":"Front & back, print-ready files","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0ABusiness%20Card%20Design%20(Stationery%20%C3%80%20La%20Carte)%0AListed%20price%3A%20K150%0AIncludes%3A%20Front%20%26%20back%2C%20print-ready%20files%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-business-card-design"},{"cat":"ala","title":"Letterhead / Invoice / Quote","price":"Enquire","scope":"Per item, price varies","url":"https://wa.me/260971009632?text=Hi%20Erthdot%2C%20I'd%20like%20to%20enquire%20about%20this%20service%3A%0A%0ALetterhead%20%2F%20Invoice%20%2F%20Quote%20(Stationery%20%C3%80%20La%20Carte)%0APrice%3A%20Please%20quote%0AIncludes%3A%20Per%20item%2C%20price%20varies%0A%0APlease%20confirm%20the%20scope%2C%20final%20price%20and%20how%20to%20get%20started.%0Ahttps%3A%2F%2Ferthdot.com%2Fservices.html%23package-brandkits-letterhead-invoice-quote"}];
+ const p=packages.find(x=>x.cat===cat&&(x.title===requested||requested.startsWith(x.title+' — ')));
+ if(!p)return;
+ document.getElementById('legacy-quote-title').textContent=p.title+' · '+p.price;
+ document.getElementById('legacy-quote-scope').textContent=p.scope;
+ document.getElementById('legacy-quote-whatsapp').href=p.url;
+ document.getElementById('legacy-quote-choice').hidden=false;
 })();
-
-// ─── BOOKING ───────────────────────────────────────────
-function submitBooking(){
-  const name=document.getElementById('bookingName').value.trim(),phone=document.getElementById('bookingPhone').value.trim(),service=document.getElementById('bookingService').value,brief=document.getElementById('bookingBrief').value.trim();
-  if(!name||!phone||!service){showToast('Please fill in name, phone and service.');return;}
-  if(!selectedDate){showToast('Please select a date from the calendar.');return;}
-  const dateStr=monthNames[currentDate.getMonth()]+' '+selectedDate+', '+currentDate.getFullYear();
-  const msg=encodeURIComponent('Hi Erthdot! I would like to request a booking:\nService: '+service+'\nName: '+name+'\nDate: '+dateStr+'\nPhone: '+phone+(brief?'\nBrief: '+brief:''));
-  window.open('https://wa.me/260971009632?text='+msg,'_blank','noopener');
-  showToast('Request prepared. Send it in WhatsApp for confirmation.');
-}
-
+ 
 // Public stage cards are separate from private client previews. No private database queries on the homepage.
-function lookupProject(){
- const c=document.getElementById('projectCodeInput').value.trim();
- if(!c){showToast('Please enter your project code.');return;}
- const tool=erthdotToolFor(c);if(tool){window.location.href=tool;return;}
- if(!/^[A-Za-z0-9_-]{1,100}$/.test(c)){showToast('Check your project code.');return;}
- location.href='client-preview.html?id='+encodeURIComponent(c.toUpperCase());
-}
-
-function sendOTP(){
-  const p=document.getElementById('trackPhone').value.trim();
-  if(!p){showToast('Please enter your phone number.');return;}
-  const clean = p.replace(/\s/g,'');
-  const msg = encodeURIComponent(`Hi, I'd like my Erthdot project tracker link. My number used to book: ${clean}`);
-  window.open(`https://wa.me/260971009632?text=${msg}`, '_blank');
-  showToast('Opening WhatsApp — send the message and we\'ll reply with your link.');
-}
-
 function installPWA(){showToast('Open your private project link on mobile, then Share > Add to Home Screen.');}
 function showToast(msg){
   const t=document.getElementById('toast');
@@ -2638,78 +1312,7 @@ document.querySelectorAll('.modal-overlay').forEach(m=>{
   });
 });
 
-// ─── FORMAT-AGNOSTIC IMAGE FALLBACK (whole site) ─────────────────────────────
-// Any <img> pointing into projects/ (or project/) that fails to load is retried
-// with every other common format — and the sibling folder name — until one works.
-// Uses a capture-phase listener, so it also covers images added later by scripts.
-(function(){
-  const EXTS = ['avif','webp','jpg','jpeg','png','gif','svg','JPG','JPEG','PNG','WEBP','AVIF','GIF'];
-  const RE   = /^(?:\.\/)?(projects?)\/(.*)\.([A-Za-z0-9]+)(\?.*)?$/;
-
-  function candidates(folder, name) {
-    const other = folder === 'projects' ? 'project' : 'projects';
-    const list = [];
-    [folder, other].forEach(f => EXTS.forEach(e => list.push(f + '/' + name + '.' + e)));
-    return list;
-  }
-
-  document.addEventListener('error', function(ev){
-    const img = ev.target;
-    if (!img || img.tagName !== 'IMG') return;
-    const m = (img.getAttribute('src') || '').match(RE);
-    if (!m) return;
-    const tried = new Set((img.dataset.tried || '').split('|').filter(Boolean));
-    tried.add(m[1] + '/' + m[2] + '.' + m[3]);
-    const next = candidates(m[1], m[2]).find(p => !tried.has(p));
-    if (!next) {
-      img.style.opacity = '0.15';
-      img.alt = (img.alt || '') + ' (not found)';
-      return;
-    }
-    tried.add(next);
-    img.dataset.tried = Array.from(tried).join('|');
-    img.src = next + (m[4] || '');
-  }, true);
-
-  // Gallery section background photo: if the CSS file name doesn't exist, try other formats.
-  (function(){
-    const g = document.getElementById('gallery');
-    if (!g) return;
-    const cs = getComputedStyle(g).backgroundImage;
-    const mm = cs && cs.match(/url\(["']?(.*?)["']?\)/);
-    if (!mm) return;
-    const probe = src => new Promise(r => { const i = new Image(); i.onload = () => r(true); i.onerror = () => r(false); i.src = src; });
-    probe(mm[1]).then(async ok => {
-      if (ok) return;
-      const bases = ['projects/gallery-atmosphere', 'project/gallery-atmosphere'];
-      for (const b of bases) for (const e of EXTS) {
-        const src = b + '.' + e;
-        if (await probe(src)) { g.style.backgroundImage = "url('" + src + "')"; return; }
-      }
-    });
-  })();
-})();
 </script>
-
-<!-- CLIENT PREVIEW MODAL -->
-<div class="modal-overlay" id="clientPreviewModal">
-  <div class="modal" style="max-width:420px; text-align:center;">
-    <button class="modal-close" onclick="closeModal('clientPreviewModal')">&times;</button>
-    <div style="font-size:28px; margin-bottom:10px;">◉</div>
-    <div class="modal-title">View Your Project</div>
-    <div class="modal-sub" style="margin-bottom:22px;">Enter the preview link or ID sent to you by your designer.</div>
-    <input type="text" id="clientPreviewInput"
-      style="width:100%; background:var(--input-bg); border:1px solid var(--input-border); color:var(--text); padding:12px 16px; border-radius:6px; font-family:'Montserrat',sans-serif; font-size:14px; letter-spacing:1px; outline:none; margin-bottom:14px;"
-      placeholder="Paste your link or ID here..."
-      onkeydown="if(event.key==='Enter') goToClientPreview()">
-    <button onclick="goToClientPreview()"
-      style="width:100%; padding:13px; background:var(--green); color:#fff; border:none; border-radius:6px; font-family:'Montserrat',sans-serif; font-weight:600; font-size:14px; cursor:pointer; transition:background .2s;"
-      onmouseover="this.style.background='var(--green-light)'" onmouseout="this.style.background='var(--green)'">
-      Open Preview →
-    </button>
-    <div style="font-family:'Montserrat',sans-serif; font-size:14px; letter-spacing:2px; color:var(--text-muted); text-transform:uppercase; margin-top:16px;">Your link looks like: erthdot.com/client-preview.html?id=PV-XXXXX</div>
-  </div>
-</div>
 
 <script src="./studio-homepage-progress.js"></script>
 <script type="module">

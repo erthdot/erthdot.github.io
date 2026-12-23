@@ -18,19 +18,21 @@
     ['Documents and stationery','Packages','/build-your-package.html#category-2','Select documents and stationery designs','invoice receipts business card presentation letterhead email signatures'],
     ['Posters and advertising','Packages','/build-your-package.html#category-3','Choose posters, flyers and social media designs','poster flyer banner advertisement ad campaign'],
     ['Portfolio','Explore','/#gallery','Browse selected design work','work gallery projects samples examples client designs'],
-    ['Book a slot','Explore','/#book','Request a design booking','book booking appointment reserve contact whatsapp start project'],
+    ['Request a quote','Explore','/#book','Choose services or start a WhatsApp enquiry','book booking appointment reserve contact whatsapp start project quote'],
     ['Track your project','Explore','/#tracker','Find your project or view public progress','tracker tracking client portal client space private preview progress update'],
     ['How it works','Explore','/#process','Learn our design and delivery process','process steps payment deposit timeline turnaround'],
     ['Free design tools','Tools','/erthdot-tools.html','Explore free client tools','free calculator questionnaire brief generator'],
     ['Logo brief questionnaire','Tools','/erthdot-tools.html#panel-logo','Prepare a brief for your designer','logo discovery questionnaire brand name creative brief'],
     ['Company profile builder','Tools','/erthdot-tools.html#panel-profile','Prepare your company profile content','company profile tool mission vision builder'],
     ['Colour palette generator','Tools','/erthdot-tools.html#panel-color','Create and save colour palettes','color palette colour hex codes brand color generator'],
+    ['Useful resources','Guides','/#resources','Find free tools, guides and startup checklists','help information useful branding resources'],
     ['Branding in Zambia','Guides','/branding-in-zambia.html#guide','Read the free branding starter guide','startup business blog article brand advice'],
     ['Free branding checklists','Guides','/branding-in-zambia.html#downloads','Download the branding brief and startup checklist PDFs','startup checklist pdf download free branding brief'],
     ['Frequently asked questions','Guides','/branding-in-zambia.html#questions','Answers to common branding questions','faq q&a questions help support'],
     ['Newsletter','Guides','/branding-in-zambia.html#newsletter-form','Sign up for branding tips','subscribe email news updates'],
     ['Recommended tools','Guides','/recommended-tools.html','Explore recommended tools and disclosed referrals','referral recommendations resources affiliate'],
-    ['Contact Erthdot','Explore','/fallback-contact.html','Reach Erthdot directly','contact email telephone phone whatsapp call help']
+    ['Contact Erthdot','Explore','/fallback-contact.html','Reach Erthdot directly','contact email telephone phone whatsapp call help'],
+    ['Instant Logo','Packages','/build-your-package.html?item=instant-logo','Choose the individual logo option and see its current rate','instant logo single logo affordable design']
   ];
   const nav = document.querySelector('#mainNav .nav-right') ||
     document.querySelector('.mast-inner, .top-inner, header > nav, body > nav > div');
@@ -42,13 +44,25 @@
   button.innerHTML='<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>';
   const burger=nav.querySelector('.hamburger');
   nav.insertBefore(button,burger||null);
+  // Compact, consistent public navigation on standalone resource and service pages.
+  if(!burger){
+    nav.classList.add('ed-secondary-nav');
+    const menu=document.createElement('details');menu.className='ed-secondary-menu';
+    const summary=document.createElement('summary');summary.title='Website menu';summary.setAttribute('aria-label','Website menu');summary.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>';
+    const links=document.createElement('div');links.className='ed-secondary-links';
+    [['Home','/'],['Services','/services.html'],['Build my package','/build-your-package.html'],['Portfolio','/#gallery'],['Useful resources','/#resources'],['Free tools','/erthdot-tools.html'],['Client space','/#tracker']].forEach(([name,url])=>{const a=document.createElement('a');a.href=url;a.textContent=name;links.append(a);});
+    menu.append(summary,links);nav.append(menu);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus();}});
+    document.addEventListener('click',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+  }
+
   const dialog=document.createElement('dialog');
   dialog.id='ed-site-search';dialog.setAttribute('aria-labelledby','ed-search-title');
   dialog.innerHTML='<div class="ed-search-heading"><h2 id="ed-search-title">Search Erthdot</h2><button type="button" class="ed-search-close" aria-label="Close search">×</button></div><label for="ed-search-query">What are you looking for?</label><input type="search" id="ed-search-query" placeholder="Try logo, printing, or colour…" autocomplete="off" maxlength="120"><p class="ed-search-status" role="status" aria-live="polite"></p><div class="ed-search-results"></div>';
   document.body.append(dialog);
   const input=dialog.querySelector('input'), status=dialog.querySelector('.ed-search-status'), results=dialog.querySelector('.ed-search-results');
   const normalize=value=>value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-  const popular=[0,10,11,17,22,24];
+  const popular=[0,10,11,17,22,25];
   function match(query){
     const q=normalize(query), terms=q.split(' ').filter(Boolean);
     if(!terms.length)return popular.map(i=>entries[i]);
@@ -105,3 +119,4 @@
   window.addEventListener('hashchange',activateTarget);
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',activateTarget,{once:true});else activateTarget();
 })();
+
