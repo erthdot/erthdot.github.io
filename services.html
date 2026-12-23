@@ -904,13 +904,13 @@ body .shop-banner{min-height:270px;margin-bottom:20px;border-radius:12px}
 body .shop-banner-copy{padding:30px 34px}
 body .shop-banner-badge{font-size:.8125rem;letter-spacing:.02em;margin-bottom:8px}
 body .shop-banner h2{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.15;margin:0 0 10px}
-body .shop-banner p{max-width:42ch;line-height:1.5}
+body .shop-banner p{max-width:42ch;line-height:1.5;color:var(--panel-fg);opacity:.88}
 body .services-grid{background:transparent;gap:14px;border-radius:0;overflow:visible}
 body .svc-card{display:flex;flex-direction:column;min-width:0;position:relative;overflow:visible;background:var(--dark-card);border:1px solid var(--border);border-radius:12px;padding:24px;gap:0}
 body .svc-card::before,body .svc-card::after,body .svc-list li::before{content:none}
 body .svc-card:hover{background:var(--dark-card);border-color:var(--accent,var(--green-light));transform:none}
 body .svc-card .svc-name{font-family:var(--erthdot-body-font);font-size:1.16rem;font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:0 0 14px;overflow-wrap:break-word}
-body .svc-card .bestseller{position:static;align-self:flex-start;margin:0 0 10px;padding:3px 8px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:5px;font-size:.8125rem;letter-spacing:0;font-weight:600;text-transform:none}
+body .svc-card .bestseller{position:static;align-self:flex-start;margin:-7px 0 10px;padding:3px 8px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:5px;font-size:.8125rem;letter-spacing:0;font-weight:600;text-transform:none}
 body .svc-desc{font-size:.9375rem;line-height:1.6;margin:0 0 20px;color:var(--text-muted)}
 body .svc-list{list-style:disc;display:block;margin:0 0 7px;padding-inline-start:1.03rem}
 body .svc-list li{font-size:.9375rem;line-height:1.5;padding:0;margin:0 0 7px}
@@ -926,6 +926,8 @@ body .ala-card{min-width:0;padding:15px;border-radius:8px;background:transparent
 body .ala-name{font-weight:700;color:var(--white);line-height:1.35}
 body .ala-desc{line-height:1.5}
 body .ala-price{color:var(--white);font-weight:700}
+html:not([data-theme="light"]) body .svc-desc,html:not([data-theme="light"]) body .svc-list li,html:not([data-theme="light"]) body .svc-tagline,html:not([data-theme="light"]) body .svc-price small,html:not([data-theme="light"]) body .ala-desc,html:not([data-theme="light"]) body .shop-note,html:not([data-theme="light"]) body .shop-crumb{color:#b7bdb9}
+html:not([data-theme="light"]) body .svc-list li::marker{color:#a3ada6}
 @media(max-width:900px){body .shop-section{padding-block:40px}body .services-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}}
 @media(max-width:600px){
 body .shop-header{padding:94px 20px 28px}
@@ -1040,8 +1042,8 @@ function toggleTheme(){
         <div class="svc-action-row"><div class="svc-price">K1,500</div><button class="svc-btn" type="button" aria-label="Select and book Identity Lite">Select &amp; Book</button></div>
       </div>
       <div class="svc-card" onclick="goToBook('logo','Startup Foundation','K4,000',4000)">
-        <div class="bestseller">Best Seller</div>
         <h3 class="svc-name">Startup Foundation</h3>
+        <div class="bestseller">Best Seller</div>
         <div class="svc-desc"><ul class="svc-list"><li>3 logo concepts + variations</li><li>Vector files (AI/SVG/PDF)</li><li>Company profile + social starter pack</li><li>4 revisions included</li></ul></div>
         <div class="svc-action-row"><div class="svc-price">K4,000</div><button class="svc-btn" type="button" aria-label="Select and book Startup Foundation">Select &amp; Book</button></div>
       </div>
@@ -1088,8 +1090,8 @@ function toggleTheme(){
         <div class="svc-action-row"><div class="svc-price">K1,900 </div><button class="svc-btn" type="button" aria-label="Select and book Professional Kit">Select &amp; Book</button></div>
       </div>
       <div class="svc-card" onclick="goToBook('brandkit','Identity Kit','K2,300',2300)">
-        <div class="bestseller">Popular</div>
         <h3 class="svc-name">Identity Kit</h3>
+        <div class="bestseller">Popular</div>
         <div class="svc-desc">Professional logo design + company profile design (up to 4 pages).</div>
         <div class="svc-action-row"><div class="svc-price">K2,300 </div><button class="svc-btn" type="button" aria-label="Select and book Identity Kit">Select &amp; Book</button></div>
       </div>
