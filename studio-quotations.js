@@ -15,7 +15,7 @@
     'Erthdot | Quotation '+quoteNo(id),'Client: '+q.client,'Service: '+q.service,
     ...(q.validUntil ? ['Valid until: '+q.validUntil] : []),'',
     ...q.items.map(l=>l.description+' × '+l.quantity+' @ '+money(l.unitCents)+' = '+money(l.quantity*l.unitCents)),
-    '', 'Quoted total: '+money(total(q.items)), ...(q.notes?['','Notes: '+q.notes]:[])
+    '', 'Quoted total: '+money(total(q.items)), ...(q.notes?['','Notes: '+q.notes]:[]),'','Payment terms: 50% deposit required before work commences ('+money(Math.ceil(total(q.items)/2))+').','Airtel Money: +260 971 009 632'
   ].join('\n');
   function validate(q) {
     return (q.client.length>=1 && q.client.length<=120 && q.service.length>=1 && q.service.length<=120 &&
@@ -112,6 +112,7 @@
         if((before.exists()?before.data().revision:0)!==expected || (before.exists()!==Boolean(current)))throw Error('quote-conflict');
         const now=new Date().toISOString();
         const value={...q,schema:1,currency:'ZMW',revision:expected+1,createdAt:before.exists()?before.data().createdAt:now,updatedAt:now};
+        if(before.exists()&&before.data().billing)value.billing=before.data().billing;
         txn.set(ref,value); return value;
       });
       current={id:ref.id,revision:record.revision};saved=record;dirty=false;

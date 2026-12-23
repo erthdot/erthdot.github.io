@@ -1,10 +1,25 @@
 {
-  "name":"Erthdot Client Preview",
-  "short_name":"Erthdot",
-  "start_url":"/client-preview.html",
-  "scope":"/",
-  "display":"standalone",
-  "background_color":"#090909",
-  "theme_color":"#090909",
-  "icons":[{"src":"/apple-touch-icon.png","sizes":"180x180","type":"image/png"}]
+  "id": "/client-preview.html",
+  "name": "Erthdot Client Space",
+  "short_name": "Erthdot Client",
+  "start_url": "/client-preview.html",
+  "scope": "/client-preview.html",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#1a7a4a",
+  "description": "Private Erthdot projects, previews, discussion and shared checklists. Online sign-in required.",
+  "icons": [
+    {
+      "src": "/creator-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/creator-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

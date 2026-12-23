@@ -338,6 +338,7 @@
     <li><a href="#bookings" onclick="event.preventDefault();showPage('bookings')" id="nav-bookings"><span class="nav-icon">📅</span> Bookings <span class="nav-badge" id="badge-bookings" hidden>0</span></a></li>
     <li><a href="#pricing" onclick="event.preventDefault();showPage('pricing')" id="nav-pricing">Price List</a></li><li><a href="#home-progress" onclick="event.preventDefault();showPage('home-progress')" id="nav-home-progress">Homepage Progress</a></li>
 <li><a href="#quotations" onclick="event.preventDefault();showPage('quotations')" id="nav-quotations">Quotations</a></li>
+<li><a href="#billing" onclick="event.preventDefault();showPage('billing')" id="nav-billing"><span class="nav-icon">▤</span> Invoices &amp; Receipts</a></li>
   </ul>
 
   <div class="sidebar-section-label">Tools</div>
@@ -459,6 +460,14 @@
         </div>
       </div>
     </div>
+
+    <section class="page" id="page-billing" aria-label="Invoices and receipts"><div class="panel"><div class="panel-header"><div class="panel-title">Invoices &amp; Receipts</div><button id="billRefresh" class="btn-sm btn-outline" type="button">Refresh</button></div><div class="panel-body" id="billWorkspace" style="padding:18px 24px;display:grid;gap:16px;max-width:850px;">
+    <p style="color:var(--text-muted)">Create a branded invoice draft from a saved quotation, then record payments actually received and download payment acknowledgements. Records are private and live across your devices. <strong>This is not a tax invoice or fiscal receipt issuing system.</strong> Use <a href="https://www.zra.org.zm/smart-invoice-registration-guide/" target="_blank" rel="noopener noreferrer">ZRA Smart Invoice</a> for official fiscal documents.</p>
+    <label class="form-label">Select saved quotation<select id="billQuote" class="form-select"><option value="">— Select a saved quotation —</option></select></label><p id="billStatus" role="status" aria-live="polite"></p>
+    <div id="billDetails" hidden><div id="billSummary" style="display:grid;gap:8px;padding:14px;background:var(--off-black);border-radius:8px"></div>
+    <h3 style="margin:18px 0 10px">Invoice draft</h3><div class="quote-grid"><label>Due date<input id="billDue" type="date" class="form-input"></label><label>Official Smart Invoice reference (if already issued)<input id="billSmartRef" class="form-input" maxlength="100"></label></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><button id="billDraftButton" type="button" class="btn-sm btn-green">Save or refresh invoice draft</button><button id="billInvoicePdf" type="button" class="btn-sm btn-outline" hidden>Download branded invoice draft</button></div>
+    <h3 style="margin:20px 0 10px">Record actual payment received</h3><form id="billPaymentForm" hidden style="display:grid;gap:12px"><div class="quote-grid"><label>Amount received (ZMW)<input id="billAmount" class="form-input" inputmode="decimal" required maxlength="11"></label><label>Date received<input id="billPaidDate" type="date" class="form-input" required></label><label>Payment method<select id="billMethod" class="form-select"><option>Mobile money</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select></label><label>Payment reference or cash record<input id="billPaymentRef" class="form-input" maxlength="120" required></label><label>Official fiscal receipt reference (optional)<input id="billOfficialReceipt" class="form-input" maxlength="100"></label></div><label style="display:flex;gap:8px;align-items:center"><input id="billConfirmed" type="checkbox" required> I confirm this payment was actually received.</label><button type="submit" class="btn-sm btn-green">Record received payment</button></form>
+    <h3 style="margin:20px 0 10px">Receipts / payment acknowledgements</h3><div id="billPayments" style="display:grid;gap:12px"></div></div></div></div></section>
 
     <!-- ═══ BOOKINGS PAGE ═══ -->
 
@@ -740,17 +749,17 @@
 
 <dialog id="clientInviteDialog" aria-labelledby="clientInviteTitle" style="max-width:min(440px,90vw);background:var(--dark-card,#151e22);color:var(--text,#fff);border:1px solid var(--border,#556);border-radius:12px;padding:24px">
   <h2 id="clientInviteTitle">Invite client</h2>
-  <p id="clientInviteHelp">Enter the email your client will sign in with. The private link expires in 7 days. The preview stays private until they accept it.</p>
+  <p id="clientInviteHelp">Send a welcome invitation through WhatsApp or email. The client’s verified email protects their private workspace; the 7-day link is for first-time access only.</p>
   <form id="clientInviteForm">
-    <label for="clientInviteEmail">Client email</label>
+    <label for="clientInviteEmail">Client sign-in email (required for secure access)</label>
     <input type="email" id="clientInviteEmail" maxlength="254" required autocomplete="off" style="width:100%;margin:8px 0 12px;padding:10px">
-    <button type="submit" class="btn-sm btn-green">Create invite link</button>
+    <label for="clientInvitePhone">WhatsApp number (optional)</label><input type="tel" id="clientInvitePhone" placeholder="+260 97X XXX XXX" maxlength="25" autocomplete="off" style="width:100%;margin:8px 0 12px;padding:10px"><button type="submit" class="btn-sm btn-green">Create welcome invitation</button>
   </form>
   <div id="clientInviteShare" hidden>
     <label for="clientInviteUrl">Private invite link</label>
     <input id="clientInviteUrl" readonly style="width:100%;margin:8px 0 12px;padding:10px" onclick="this.select()">
     <button type="button" id="clientInviteCopy" class="btn-sm btn-green">Copy invite link</button>
-    <a id="clientInviteWhatsApp" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:10px 0">Open WhatsApp draft</a>
+    <label for="clientInviteMessage">Welcome message</label><textarea id="clientInviteMessage" readonly rows="7" style="width:100%;margin:8px 0;padding:10px"></textarea><button type="button" id="clientInviteCopyMessage" class="btn-sm btn-outline">Copy message</button> <a id="clientInviteWhatsApp" class="btn-sm btn-green" href="#" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin:10px 0">Send via WhatsApp</a> <a id="clientInviteMail" class="btn-sm btn-outline" href="#">Email draft</a><p style="font-size:12px">Review the intended recipient and send the message yourself.</p>
   </div>
   <p id="clientInviteStatus" role="status"></p>
   <button type="button" id="clientInviteRevoke" class="btn-sm">Revoke pending invite</button>
@@ -815,7 +824,7 @@ async function refreshProjects(showFeedback=false){
 }
 
 // ─── PAGES ───────────────────────────────────────────────
-const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', quotations:'Quotations', pricing:'Price List', 'home-progress':'Homepage Progress', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
+const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', quotations:'Quotations', billing:'Invoices & Receipts', pricing:'Price List', 'home-progress':'Homepage Progress', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
 
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -835,6 +844,7 @@ function showPage(name) {
   if (name === 'pricing' && studioUser) window.studioPricing?.open(_db(),window.__firestoreAPI);
   if (name === 'home-progress' && studioUser) window.homepageProgress?.open(_db(),window.__firestoreAPI);
   if (name === 'quotations' && studioUser) window.quoteDesk?.open(_db(),window.__firestoreAPI);
+  if (name === 'billing' && studioUser) window.studioBilling?.open(_db(),window.__firestoreAPI);
 }
 
 function populateAccountPage() {
@@ -861,7 +871,7 @@ function renderOverviewTable(){
 }
 function renderAllProjectsTable(){
  const rows=projects.filter(p=>projectFilter?p.status===projectFilter:p.status!=='archived');
- document.getElementById('allProjectsBody').innerHTML=rows.map(p=>`<tr><td><div class="proj-name">${esc(p.client)}</div></td><td><div class="proj-code">${esc(p.id)}</div></td><td>${esc(p.pkg)}</td><td><div class="mini-bar" style="width:80px"><div class="mini-fill" style="width:${p.pct}%"></div></div>${p.pct}%</td><td>${statusPill(p.status)}</td><td>${esc(p.started)}</td><td><div class="action-btns">${p.status==='archived'?`<button class="action-btn" onclick="restoreProject('${p.id}')">Restore</button>`:`<button class="action-btn" onclick="openEditorForProject('${p.id}')">Edit</button><button class="action-btn" onclick="openSharePreview('${p.id}')">Client access</button><button class="action-btn danger" onclick="archiveProject('${p.id}')">Archive</button>`}</div></td></tr>`).join('')||'<tr><td colspan="7" style="padding:16px">'+(projectReadState==='ready'&&projects.length?'No projects in this view.':projectEmptyText())+'</td></tr>';
+ document.getElementById('allProjectsBody').innerHTML=rows.map(p=>`<tr><td><div class="proj-name">${esc(p.client)}</div></td><td><div class="proj-code">${esc(p.id)}</div></td><td>${esc(p.pkg)}</td><td><div class="mini-bar" style="width:80px"><div class="mini-fill" style="width:${p.pct}%"></div></div>${p.pct}%</td><td>${statusPill(p.status)}</td><td>${esc(p.started)}</td><td><div class="action-btns">${p.status==='archived'?`<button class="action-btn" onclick="restoreProject('${p.id}')">Restore</button>`:`<button class="action-btn" onclick="openEditorForProject('${p.id}')">Edit</button><button class="action-btn" onclick="openSharePreview('${p.id}')">Client access</button><button class="action-btn" onclick="openCollaboration('${p.id}')">Workspace</button><button class="action-btn" onclick="publishProjectCard('${p.id}')">Publish to homepage</button><button class="action-btn danger" onclick="archiveProject('${p.id}')">Archive</button>`}</div></td></tr>`).join('')||'<tr><td colspan="7" style="padding:16px">'+(projectReadState==='ready'&&projects.length?'No projects in this view.':projectEmptyText())+'</td></tr>';
 }
 function renderLinksTable(){const rows=projects.filter(p=>p.status!=='archived'&&p.published&&p.clientUid);
  document.getElementById('linksTableBody').innerHTML=rows.map(p=>`<tr><td>${esc(p.id)}</td><td>${esc(p.client)}</td><td>Private assigned tracker</td><td>Live</td><td><button class="action-btn" onclick="openSharePreview('${p.id}')">Share</button></td></tr>`).join('')||'<tr><td colspan="5">'+(projectReadState==='ready'?'No assigned, published trackers yet. Invite a client from Projects.':projectEmptyText())+'</td></tr>';
@@ -1095,7 +1105,7 @@ async function renderPreviews() {
           <div class="pv-card-title">${esc(p.projectTitle || 'Untitled')}</div>
           <div class="pv-card-client">${esc(p.clientName)}</div>
         </div>
-        <div class="pv-pub-badge ${isLive ? 'live' : 'draft'}">${isLive ? '● Live' : '○ Draft'}</div>
+        <div class="pv-pub-badge ${isLive ? 'live' : 'draft'}">${isLive ? '● Client active' : '○ Private draft'}</div>
       </div>
       <div class="pv-card-body">
         <div class="pv-card-meta">
@@ -1110,9 +1120,11 @@ async function renderPreviews() {
       <div class="pv-items-count">${itemCount} item${itemCount !== 1 ? 's' : ''} · ID: ${p.id}</div>
       <div class="pv-card-actions">
         <button class="btn-pv btn-pv-edit"      onclick="openEditPreview('${p.id}')">✎ Edit</button>
+        <button class="btn-pv btn-pv-publish" onclick="publishProjectCard('${p.id}')">Publish to homepage</button>
+        <button class="btn-pv btn-pv-share" onclick="openCollaboration('${p.id}')">Workspace</button>
         ${!p.clientUid ? `<button class="btn-pv btn-pv-publish" onclick="openClientInvite('${p.id}')">Invite client</button>` : isLive
-          ? `<button class="btn-pv btn-pv-unpublish" onclick="togglePublish('${p.id}',false)">⊘ Unpublish</button>`
-          : `<button class="btn-pv btn-pv-publish"   onclick="togglePublish('${p.id}',true)">◉ Publish</button>`}
+          ? `<button class="btn-pv btn-pv-unpublish" onclick="togglePublish('${p.id}',false)">Pause client access</button>`
+          : `<button class="btn-pv btn-pv-publish"   onclick="togglePublish('${p.id}',true)">Enable client access</button>`}
         ${p.clientUid && !isLive ? `<button class="btn-pv btn-pv-unpublish" onclick="removeClientAccess('${p.id}')">Remove client access</button>` : ''}
         <button class="btn-pv btn-pv-share"     onclick="openSharePreview('${p.id}')">↗ Share</button>
         <button class="btn-pv btn-pv-delete"    onclick="deletePreview('${p.id}')">✕</button>
@@ -1163,6 +1175,14 @@ async function createPreview() {
   showToast('◉', `Preview room created for ${clientName}`);
   openEditPreview(id);
 }
+
+
+async function publishProjectCard(id){
+ if(!studioUser||!studioClientInvites.validId(id))return;
+ showPage('home-progress');
+ await window.homepageProgress.startFromProject(_db(),window.__firestoreAPI,id);
+}
+function openCollaboration(id){if(studioUser&&studioClientInvites.validId(id))location.href='client-preview.html?id='+encodeURIComponent(id);}
 
 // ── Publish toggle ────────────────────────────────────────
 async function togglePublish(id, pub) {
@@ -1354,12 +1374,21 @@ async function openClientInvite(id) {
   const revoke=document.getElementById('clientInviteRevoke');
   if(dialog.open)return;
   inviteTarget=id;
-  email.value=''; form.hidden=true; share.hidden=true; revoke.hidden=true;
+  email.value=''; document.getElementById('clientInvitePhone').value=''; form.hidden=true; share.hidden=true; revoke.hidden=true;
   status.textContent='Checking invite…'; dialog.showModal();
   function showLink(key) {
     const link=studioClientInvites.link(location.origin,id,key);
     document.getElementById('clientInviteUrl').value=link;
-    document.getElementById('clientInviteWhatsApp').href='https://wa.me/?text='+encodeURIComponent('Your private Erthdot project preview is ready. Open this link and sign in using the email you gave Erthdot:\n'+link);
+    const phone=document.getElementById('clientInvitePhone');
+    const message=studioClientInvites.welcome(link);
+    document.getElementById('clientInviteMessage').value=message;
+    const updateShare=()=>{
+      const number=studioClientInvites.whatsAppNumber(phone.value);
+      document.getElementById('clientInviteWhatsApp').href='https://wa.me/'+number+'?text='+encodeURIComponent(message);
+      document.getElementById('clientInviteMail').href='mailto:'+encodeURIComponent(email.value.trim())+'?subject='+encodeURIComponent('Welcome to your Erthdot Client Space')+'&body='+encodeURIComponent(message);
+    };
+    phone.oninput=updateShare; updateShare();
+    document.getElementById('clientInviteCopyMessage').onclick=async()=>{try{await navigator.clipboard.writeText(message);status.textContent='Welcome message copied.';}catch{document.getElementById('clientInviteMessage').select();}};
     share.hidden=false; revoke.hidden=false;
   }
   document.getElementById('clientInviteCopy').onclick=async()=>{
@@ -1381,7 +1410,7 @@ async function openClientInvite(id) {
       await studioClientInvites.issue(db,api,id,address,key);
       if(!dialog.open||inviteTarget!==id)return;
       showLink(key);
-      status.textContent='Invite ready for '+address+'. Copy it or open a WhatsApp draft. Nothing has been sent.';
+      status.textContent='Welcome invitation ready for '+address+'. Choose WhatsApp or email. Nothing has been sent.';
     } catch {if(dialog.open&&inviteTarget===id)status.textContent='Could not create the invite. Check your connection and refresh the preview if it has already been accepted.';}
     finally {button.disabled=false;revoke.disabled=false;}
   };
@@ -1409,7 +1438,7 @@ async function openClientInvite(id) {
     if(data){email.value=data.email;revoke.hidden=false;}
     if(data&&studioClientInvites.validToken(data.token)&&Date.now()<data.createdAt?.toMillis()+7*864e5){
       showLink(data.token);
-      status.textContent='Waiting for your client to accept.';
+      status.textContent='Waiting for your client to accept. Send or resend the invitation using WhatsApp or email.';
     }else{status.textContent=data?'The previous invite expired. Create a new link.':'';}
   }catch{if(dialog.open&&inviteTarget===id)status.textContent='Could not check for an existing invite. Close and try again.';}
 }
@@ -1555,5 +1584,6 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 <script defer src="studio-client-invites.js"></script><script defer src="studio-tracker-milestones.js"></script><script defer src="studio-booking-handoff.js"></script><script defer src="studio-homepage-progress.js"></script>
 <script defer src="studio-quotations.js"></script><script defer src="package-builder.js?v=3"></script><script defer src="studio-pricing.js"></script>
 <script defer src="creator-install.js"></script>
+<script defer src="studio-billing-pdf.js"></script><script defer src="studio-billing.js"></script>
 </body>
 </html>
