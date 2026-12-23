@@ -88,19 +88,21 @@ body *{transition:background-color .35s ease, color .35s ease, border-color .35s
 
 /* ═══ THEME TOGGLE BUTTON — fixed, always visible while scrolling ═══ */
 #themeToggle{
-  position:fixed;bottom:26px;left:26px;z-index:9998;
-  width:52px;height:52px;border-radius:50%;border:1px solid var(--border);
-  background:var(--dark-card);box-shadow:0 4px 18px rgba(0,0,0,.35);
+  position:fixed;bottom:20px;left:20px;z-index:9998;
+  width:44px;height:44px;border-radius:50%;border:0;
+  background:transparent;box-shadow:none;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
-  overflow:hidden;
+  padding:0;
 }
-#themeToggle:hover{border-color:var(--green);transform:translateY(-2px);}
-#themeToggle svg{width:22px;height:22px;position:absolute;transition:transform .5s cubic-bezier(.68,-0.4,.27,1.4), opacity .35s ease;}
+#themeToggle::before{content:'';position:absolute;inset:6px;border-radius:50%;border:1px solid var(--border);background:var(--dark-card);box-shadow:0 2px 7px rgba(0,0,0,.14);transition:border-color .2s,box-shadow .2s;}
+#themeToggle:hover::before{border-color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.18);}
+#themeToggle svg{width:16px;height:16px;position:absolute;transition:transform .25s ease,opacity .2s ease;}
 #themeToggle .icon-sun{color:var(--gold);opacity:0;transform:rotate(-90deg) scale(.4);}
 #themeToggle .icon-moon{color:var(--green-light);opacity:1;transform:rotate(0) scale(1);}
 html[data-theme="light"] #themeToggle .icon-sun{opacity:1;transform:rotate(0) scale(1);}
 html[data-theme="light"] #themeToggle .icon-moon{opacity:0;transform:rotate(90deg) scale(.4);}
-@media (max-width:640px){#themeToggle{width:46px;height:46px;bottom:18px;left:18px;}#themeToggle svg{width:19px;height:19px;}}
+@media (max-width:640px){#themeToggle{bottom:10px;left:10px;}}
+@media(prefers-reduced-motion:reduce){#themeToggle svg,#themeToggle::before{transition:none}}
 
 /* ═══ PACKAGE BADGE — solid fill, not just text color, so it reads
    instantly against dark AND light theme alike ═══ */
