@@ -73,21 +73,22 @@
   function newDraft(p={}){if(!db||busy)return; load(p,null);}
   async function list(){
     if(!db||!api)return;
-    const generation=++listGeneration;
+    const generation=++listGeneration;window.studioActivity?.setQuotes([],'loading');
     $('qListStatus').textContent='Loading saved quotations…';listing.replaceChildren();
     try {
       const {collection,query,orderBy,limit,getDocsFromServer}=api;
       const snap=await getDocsFromServer(query(collection(db,'quotations'),orderBy('updatedAt','desc'),limit(100)));
       if(generation!==listGeneration)return;
-      let count=0;
+      const activityQuotes=[];let count=0;
       for(const item of snap.docs){
         const q=item.data(); if(q.schema!==1 || !Number.isSafeInteger(q.revision) || !Array.isArray(q.items))continue;
-        count++;
+        activityQuotes.push({status:q.status,updatedAt:q.updatedAt});count++;
         const row=element('li'), txt=element('span',quoteNo(item.id)+' · '+q.client+' · '+q.service+' · '+money(total(q.items))+' · '+(q.status==='ready'?'Ready to share':'Draft'));
         const open=element('button','Open');open.type='button';open.className='btn-sm btn-outline';open.setAttribute('aria-label','Open '+quoteNo(item.id));open.onclick=()=>{if(canReplace())load(q,item.id);};row.append(txt,open);listing.append(row);
       }
       $('qListStatus').textContent=count?(count===100?'Showing 100 most recently updated quotations.':'Saved quotations: '+count):'No quotations yet. Start with New quotation.';
-    } catch {if(generation===listGeneration)$('qListStatus').textContent='Could not load quotations. Try Refresh.';}
+      window.studioActivity?.setQuotes(activityQuotes,'ready');
+    } catch {if(generation===listGeneration){$('qListStatus').textContent='Could not load quotations. Try Refresh.';window.studioActivity?.setQuotes([],'error');}}
   }
   editor.addEventListener('input',changed);
   $('qNew').onclick=()=>{if(canReplace())newDraft();};
@@ -115,6 +116,7 @@
         if(before.exists()&&before.data().billing)value.billing=before.data().billing;
         txn.set(ref,value); return value;
       });
+      void window.studioActivityLog?.record(expected===0?'quote_created':'quote_updated');
       current={id:ref.id,revision:record.revision};saved=record;dirty=false;
       $('qEditorTitle').textContent='Edit '+quoteNo(ref.id);
       note(record.status==='ready'?'Quotation saved. Preview or download the PDF. Nothing has been sent.':'Draft saved. Preview or download a PDF marked Draft.');
@@ -125,3 +127,4 @@
   });
   window.quoteDesk={open(database,helpers){if(!database||!helpers)return;db=database;api=helpers;void list();},newDraft,canReplace};
 })();
+

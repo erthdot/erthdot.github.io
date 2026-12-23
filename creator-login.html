@@ -182,6 +182,7 @@
   .attempts-left span { color: var(--red); }
 </style>
 <link rel="stylesheet" href="./erthdot-portal-typography.css?v=20261223-2">
+<link rel="stylesheet" href="./creator-portal-ui.css?v=20261224-1">
 </head>
 <body>
 
@@ -203,7 +204,7 @@
     <!-- HEADING -->
     <div class="creator-badge">Creator Portal</div>
     <h1 class="login-title">Welcome Back</h1>
-    <p class="login-subtitle">Sign in to manage projects, update client trackers, and handle bookings.</p>
+    <p class="login-subtitle">Manage projects, client previews, quotations and billing.</p>
 
     <!-- ERROR -->
     <div class="error-box" id="errorBox" hidden>
@@ -211,23 +212,21 @@
       <span id="errorMsg">Sign-in was not completed.</span>
     </div>
 
-    <p><strong>Approved creator access only</strong></p>
-    <button type="button" id="installCreatorApp" style="display:block;width:100%;margin:0 0 12px;padding:10px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);cursor:pointer">Install Creator app</button><p id="creatorInstallHelp" role="status" style="margin:0 0 12px;color:var(--text-muted);font-size:12px" hidden></p>
     <button class="login-btn" id="googleBtn" type="button" onclick="attemptGoogle()">Continue with Google</button>
     <p id="authNotice" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
     <div class="login-divider"></div>
-    <p>Or sign in with email and password</p>
+    <p class="portal-login-method">Or sign in with email and password</p>
     <!-- FORM -->
     <div class="form-group">
       <label class="form-label" for="username">Email</label>
-      <input type="email" class="form-input" id="username" placeholder="Your Firebase email address" autocomplete="username" onkeydown="handleKey(event)">
+      <input type="email" class="form-input" id="username" placeholder="Your creator email address" autocomplete="username" onkeydown="handleKey(event)">
     </div>
 
     <div class="form-group">
       <label class="form-label" for="password">Password</label>
       <div class="password-wrap">
         <input type="password" class="form-input" id="password" placeholder="••••••••" autocomplete="current-password" onkeydown="handleKey(event)">
-        <button class="toggle-pw" onclick="togglePassword()" id="togglePwBtn" type="button" title="Show/hide password">👁</button>
+        <button class="toggle-pw" onclick="togglePassword()" id="togglePwBtn" type="button" title="Show password" aria-label="Show password" aria-pressed="false">Show</button>
       </div>
     </div>
 
@@ -238,7 +237,9 @@
 
     <div class="login-divider"></div>
 
-    <a href="index.html" class="back-link">← Back to public website</a>
+    <a href="/" class="back-link">← Back to public website</a>
+
+    <button type="button" id="installCreatorApp" style="display:block;width:100%;margin:0 0 12px;padding:10px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);cursor:pointer">Install Creator app</button><p id="creatorInstallHelp" role="status" style="margin:0 0 12px;color:var(--text-muted);font-size:12px" hidden></p>
 
     <div class="security-note">
       <span class="security-note-icon">🔐</span>
@@ -252,6 +253,8 @@
   window.togglePassword = function () {
     const field=document.getElementById('password');
     field.type=field.type==='password'?'text':'password';
+    const shown=field.type==='text',button=document.getElementById('togglePwBtn');
+    button.textContent=shown?'Hide':'Show';button.title=shown?'Hide password':'Show password';button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(shown));
   };
   window.handleKey = function (event) { if(event.key==='Enter') window.attemptLogin(); };
   window.attemptLogin = window.attemptGoogle = function () {
