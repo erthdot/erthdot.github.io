@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function verified() { return request.auth != null && request.auth.token.email_verified == true && request.auth.token.email is string; }
+    function admin() { return verified() && exists(/databases/$(database)/documents/studioAccess/owner) && request.auth.token.email.lower() in get(/databases/$(database)/documents/studioAccess/owner).data.emails; }
+    function assigned() { return verified() && resource.data.published == true && resource.data.clientUid == request.auth.uid; }
+    function unassigned() { return resource.data.published == false && (!('clientUid' in resource.data) || resource.data.clientUid == ''); }
+    function inviteValid(i) { return verified() && i.email == request.auth.token.email.lower() && i.createdAt is timestamp && i.createdAt <= request.time && request.time < i.createdAt + duration.value(7,'d') && !('acceptedBy' in i); }
+    function claimPreview(id) {
+      let invite = get(/databases/$(database)/documents/previewInvites/$(id)).data;
+      let afterInvite = getAfter(/databases/$(database)/documents/previewInvites/$(id)).data;
+      return unassigned() && inviteValid(invite) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['published','clientUid']) && request.resource.data.published == true && request.resource.data.clientUid == request.auth.uid && afterInvite.acceptedBy == request.auth.uid && afterInvite.proof == invite.token;
+    }
+    function claimInvitation(id) {
+      let oldPreview = get(/databases/$(database)/documents/previews/$(id)).data;
+      let afterPreview = getAfter(/databases/$(database)/documents/previews/$(id)).data;
+      return inviteValid(resource.data) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acceptedBy','proof']) && request.resource.data.acceptedBy == request.auth.uid && request.resource.data.proof == resource.data.token && oldPreview.published == false && (!('clientUid' in oldPreview) || oldPreview.clientUid == '') && afterPreview.published == true && afterPreview.clientUid == request.auth.uid;
+    }
+    match /studioAccess/owner { allow get: if admin(); allow list, create, update, delete: if false; }
+    match /previews/{id} {
+      allow get: if admin() || assigned(); allow list: if admin();
+      allow create: if admin() && request.resource.data.published == false;
+      allow update: if (admin() && (request.resource.data.published == false || (request.resource.data.published == true && request.resource.data.clientUid is string && request.resource.data.clientUid.size() > 0 && request.resource.data.clientUid.size() <= 128))) || claimPreview(id);
+      allow delete: if admin();
+    }
+    match /previewInvites/{id} {
+      allow get, list, delete: if admin();
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['email','token','createdAt']) && request.resource.data.keys().hasAll(['email','token','createdAt']) && request.resource.data.email is string && request.resource.data.email.size() > 3 && request.resource.data.email.size() <= 254 && request.resource.data.token is string && request.resource.data.token.matches('^[a-f0-9]{64}$') && request.resource.data.createdAt == request.time;
+      allow update: if claimInvitation(id);
+    }
+    match /bookings/{bookingId} {
+      allow read, delete: if admin();
+      allow create: if admin() && request.resource.data.keys().hasOnly(['name','phone','service','date','source','status','submittedAt']) && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100 && request.resource.data.phone is string && request.resource.data.phone.size() > 0 && request.resource.data.phone.size() <= 35 && request.resource.data['service'] is string && request.resource.data['service'].size() > 0 && request.resource.data['service'].size() <= 120 && request.resource.data.date is string && request.resource.data.date.size() > 0 && request.resource.data.date.size() <= 80 && request.resource.data.submittedAt is string && request.resource.data.submittedAt.size() <= 40 && request.resource.data.source == 'whatsapp' && request.resource.data.status == 'Pending';
+      allow update: if admin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) && request.resource.data.status in ['Pending','Confirmed'];
+    }
+    match /homepageProgress/{id} {
+      allow get: if true; allow list: if admin() || (request.query.limit != null && request.query.limit<=12);
+      allow create, update: if admin() && request.resource.data.keys().hasOnly(['title','status','progress','updatedAt']) && request.resource.data.keys().hasAll(['title','status','progress','updatedAt']) && request.resource.data.title is string && request.resource.data.title.size()>0 && request.resource.data.title.size()<=80 && request.resource.data.status in ['active','review','complete'] && request.resource.data.progress is int && request.resource.data.progress>=0 && request.resource.data.progress<=100 && ((request.resource.data.status=='complete')==(request.resource.data.progress==100)) && request.resource.data.updatedAt==request.time;
+      allow delete: if admin();
+    }
+    match /servicePricing/{id} {
+      allow get: if true; allow list: if request.query.limit!=null && request.query.limit<=32;
+      allow create, update: if admin() && id.matches('^[a-z0-9-]{1,48}$') && request.resource.data.keys().hasOnly(['priceMinor']) && request.resource.data.keys().hasAll(['priceMinor']) && (request.resource.data.priceMinor==null || (request.resource.data.priceMinor is int && request.resource.data.priceMinor>=0 && request.resource.data.priceMinor<=100000000));
+      allow delete: if false;
+    }
+    match /quotations/{id} { allow read, write: if admin(); }
+    match /{other=**} { allow read, write: if false; }
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Build Your Package | Erthdot</title>
+<link rel="stylesheet" href="./package-builder.css?v=3">
+<script defer src="./package-builder.js?v=3"></script>
+</head>
+<body>
+<header class="top"><div class="frame top-inner"><a href="./homepage-preview.html">ERTHDOT</a><span>STAGING PREVIEW</span></div></header>
+<main class="frame">
+  <div class="intro">
+    <p class="eyebrow">DESIGN &amp; PRINT</p><h1>Build your package</h1>
+    <p>Choose a category, then tick the services you need. Prices are shown beside each service and your subtotal updates as you go.</p>
+  </div>
+  <p class="note" id="pricing-status" role="status">Checking current prices...</p><nav id="category-links" class="category-links" aria-label="Service categories"></nav>
+  <div class="layout">
+    <section aria-label="Choose services"><div id="catalog"></div>
+      <details class="group brief"><summary>Anything we should know? <span>Optional</span></summary>
+        <label for="notes">Project details, print finish, size, or deadline</label>
+        <textarea id="notes" rows="3" maxlength="350" placeholder="e.g. A5 flyers, double-sided, matte finish"></textarea>
+      </details>
+    </section>
+    <aside class="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading" tabindex="-1">Your package</h2>
+      <p id="empty">Tick an item to start.</p>
+      <ul id="chosen"></ul>
+      <div class="total"><span>Priced subtotal</span><output id="subtotal" role="status">No items yet</output></div>
+      <p id="quote-note" class="note"></p>
+      <button id="prepare" class="primary" type="button" disabled>Preview WhatsApp request</button>
+      <p class="fine">This is a quote request, not a checkout. You review the message before sending it in WhatsApp.</p>
+      <div id="share" hidden>
+        <label for="request">Quote request</label><textarea id="request" rows="9" readonly></textarea>
+        <a id="send-whatsapp" class="primary wh-link" target="_blank" rel="noopener noreferrer">Send to Erthdot on WhatsApp</a><button id="copy" type="button">Copy message</button><p id="feedback" role="status"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+<div id="mobile-package" class="mobile-package" hidden>
+  <div><small id="mobile-count"></small><strong id="mobile-total"></strong></div>
+  <a href="#summary-heading">View package</a>
+</div>
+</body>
+</html>

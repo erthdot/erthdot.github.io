@@ -8,6 +8,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a7a4a">
+<link rel="manifest" href="/creator-app.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Erthdot — Creator Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -152,6 +154,10 @@
   .error-box.show { display: flex; align-items: center; gap: 10px; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
 
+  #authNotice:empty { display:none; }
+  #authNotice { margin: 12px 0 0; padding: 12px 14px; border-radius: 8px; background: #253445; color: white; font-size: 14px; line-height: 1.5; }
+  #authNotice[data-state="error"] { background: #402226; border: 1px solid #ce868a; }
+
   /* DIVIDER */
   .login-divider { height: 1px; background: var(--border); margin: 28px 0; }
 
@@ -199,19 +205,25 @@
     <p class="login-subtitle">Sign in to manage projects, update client trackers, and handle bookings.</p>
 
     <!-- ERROR -->
-    <div class="error-box" id="errorBox">
+    <div class="error-box" id="errorBox" hidden>
       <span>🔒</span>
-      <span id="errorMsg">Incorrect username or password.</span>
+      <span id="errorMsg">Sign-in was not completed.</span>
     </div>
 
+    <p><strong>Approved creator access only</strong></p>
+    <button type="button" id="installCreatorApp" style="display:block;width:100%;margin:0 0 12px;padding:10px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);cursor:pointer">Install Creator app</button><p id="creatorInstallHelp" role="status" style="margin:0 0 12px;color:var(--text-muted);font-size:12px" hidden></p>
+    <button class="login-btn" id="googleBtn" type="button" onclick="attemptGoogle()">Continue with Google</button>
+    <p id="authNotice" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+    <div class="login-divider"></div>
+    <p>Or sign in with email and password</p>
     <!-- FORM -->
     <div class="form-group">
-      <label class="form-label">Username</label>
-      <input type="text" class="form-input" id="username" placeholder="e.g. erthdot_admin" autocomplete="username" onkeydown="handleKey(event)">
+      <label class="form-label" for="username">Email</label>
+      <input type="email" class="form-input" id="username" placeholder="Your Firebase email address" autocomplete="username" onkeydown="handleKey(event)">
     </div>
 
     <div class="form-group">
-      <label class="form-label">Password</label>
+      <label class="form-label" for="password">Password</label>
       <div class="password-wrap">
         <input type="password" class="form-input" id="password" placeholder="••••••••" autocomplete="current-password" onkeydown="handleKey(event)">
         <button class="toggle-pw" onclick="togglePassword()" id="togglePwBtn" type="button" title="Show/hide password">👁</button>
@@ -229,115 +241,71 @@
 
     <div class="security-note">
       <span class="security-note-icon">🔐</span>
-      <span>This portal is for Erthdot team members only. Unauthorised access attempts are logged. If you've forgotten your credentials, contact the admin.</span>
+      <span>Signing in does not grant Creator Dashboard access. Creator signup is not open.</span>
     </div>
 
   </div>
 </div>
 
 <script>
-  // Demo credentials — in production replace with real auth
-                const CREATORS = [
-    { username: 'erthdot_admin', password: 'Design2026!', name: 'Admin', role: 'admin' },
-    { username: 'creator1', password: 'Erthdot123', name: 'Designer', role: 'creator' },
-    { username: 'caleb', password: '243426', name: 'caleb', role: 'creator' }
-  ];
-
-  let attempts = 0;
-  const MAX_ATTEMPTS = 5;
-  let lockedUntil = null;
-
-  // ── Auto-login: check for remembered session ──
-  (function checkRememberedSession(){
-    const raw = localStorage.getItem('erthdot_creator_session');
-    if (!raw) return;
-    try {
-      const sess = JSON.parse(raw);
-      // Sessions last 30 days
-      if (sess && sess.loginTime && (Date.now() - sess.loginTime) < 30 * 24 * 60 * 60 * 1000) {
-        // Store in sessionStorage too then redirect
-        sessionStorage.setItem('erthdot_creator', JSON.stringify(sess));
-        window.location.href = 'creator-dashboard.html';
-      } else {
-        localStorage.removeItem('erthdot_creator_session');
-      }
-    } catch(e) { localStorage.removeItem('erthdot_creator_session'); }
-  })();
-
-  function handleKey(e) {
-    if (e.key === 'Enter') attemptLogin();
-  }
-
-  function togglePassword() {
-    const pw = document.getElementById('password');
-    const btn = document.getElementById('togglePwBtn');
-    if (pw.type === 'password') { pw.type = 'text'; btn.textContent = '🙈'; }
-    else { pw.type = 'password'; btn.textContent = '👁'; }
-  }
-
-  function attemptLogin() {
-    // Check lockout
-    if (lockedUntil && Date.now() < lockedUntil) {
-      const secs = Math.ceil((lockedUntil - Date.now()) / 1000);
-      showError(`Too many attempts. Try again in ${secs} seconds.`);
-      return;
-    }
-
-    const btn = document.getElementById('loginBtn');
-    btn.classList.add('loading');
-    btn.textContent = 'Signing in...';
-
-    const username = document.getElementById('username').value.trim();
-    const password = document.getElementById('password').value;
-
-    setTimeout(() => {
-      btn.classList.remove('loading');
-      btn.textContent = 'Sign In to Dashboard';
-
-      const match = CREATORS.find(c => c.username === username && c.password === password);
-
-      if (match) {
-        // Build session object
-        const sess = { name: match.name, role: match.role, username: match.username, loginTime: Date.now() };
-        // Store in both sessionStorage (current tab) and localStorage (remember across devices/restarts)
-        sessionStorage.setItem('erthdot_creator', JSON.stringify(sess));
-        localStorage.setItem('erthdot_creator_session', JSON.stringify(sess));
-        attempts = 0;
-        btn.textContent = '✓ Redirecting...';
-        btn.style.background = '#0e4a2e';
-        setTimeout(() => { window.location.href = 'creator-dashboard.html'; }, 700);
-      } else {
-        attempts++;
-        document.getElementById('username').value = '';
-        document.getElementById('password').value = '';
-
-        if (attempts >= MAX_ATTEMPTS) {
-          lockedUntil = Date.now() + 60000; // 60s lockout
-          showError('Too many failed attempts. Locked for 60 seconds.');
-          document.getElementById('attemptsDisplay').style.display = 'none';
-        } else {
-          const remaining = MAX_ATTEMPTS - attempts;
-          showError('Incorrect username or password.');
-          const disp = document.getElementById('attemptsDisplay');
-          disp.style.display = 'block';
-          document.getElementById('attemptsText').textContent = remaining;
-        }
-      }
-    }, 800);
-  }
-
-  function showError(msg) {
-    const box = document.getElementById('errorBox');
-    document.getElementById('errorMsg').textContent = msg;
-    box.classList.remove('show');
-    void box.offsetWidth; // reflow to re-trigger animation
-    box.classList.add('show');
-  }
-
-  // Auto-focus only if not auto-redirecting
-  if (!localStorage.getItem('erthdot_creator_session')) {
-    document.getElementById('username').focus();
-  }
+  window.togglePassword = function () {
+    const field=document.getElementById('password');
+    field.type=field.type==='password'?'text':'password';
+  };
+  window.handleKey = function (event) { if(event.key==='Enter') window.attemptLogin(); };
+  window.attemptLogin = window.attemptGoogle = function () {
+    document.getElementById('authNotice').textContent='Sign-in has not loaded. Refresh or try again later.';
+  };
+  try {
+    sessionStorage.removeItem('erthdot_creator');
+    localStorage.removeItem('erthdot_creator_session');
+  } catch {}
 </script>
+<script type="module">
+  import { signIn, signInGoogle, signOut, isAdmin } from './studio-auth.js';
+  const buttons = ['loginBtn','googleBtn'].map(id => document.getElementById(id));
+  const notice = document.getElementById('authNotice');
+  function feedback(message,state) {
+    notice.textContent=message;
+    notice.setAttribute("data-state",state);
+    if(state==="error") notice.focus();
+  }
+  const reason=new URLSearchParams(location.search).get("reason");
+  if(reason==="creator-access") feedback("This account does not have creator access. Try a different Google account.","error");
+  if(reason==="sign-in-required") feedback("Sign in with your approved creator account to open the dashboard.","info");
+  const password = document.getElementById('password');
+  let busy = false;
+  async function run(start){
+    if(busy) return;
+    busy = true;
+    buttons.forEach(button => button.disabled = true);
+    feedback('Signing in...', 'info');
+    let user;
+    try{
+      user = await start();
+      if(!await isAdmin(user)){
+        feedback('This account does not have creator access. Try a different Google account.', 'error');
+        await signOut().catch(() => {});
+        return;
+      }
+      location.replace('creator-dashboard.html');
+    } catch(error) {
+      if(user) await signOut().catch(() => {});
+      const message = error.code === 'auth/popup-blocked'
+        ? 'Your browser blocked the Google sign-in window. Allow pop-ups for this site or use email and password.'
+        : error.code === 'auth/popup-closed-by-user'
+          ? 'Google sign-in was closed before it finished. Select Continue with Google to try again.'
+          : 'Sign-in could not be completed. Check your details or connection and try again.';
+      feedback(message, 'error');
+    } finally {
+      busy = false;
+      buttons.forEach(button => button.disabled = false);
+      password.value = '';
+    }
+  }
+  window.attemptLogin = () => run(() => signIn(document.getElementById('username').value.trim(), password.value));
+  window.attemptGoogle = () => run(signInGoogle);
+</script>
+<script defer src="creator-install.js"></script>
 </body>
 </html>
