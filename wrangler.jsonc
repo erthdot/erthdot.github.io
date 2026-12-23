@@ -10,7 +10,8 @@
     "directory": ".",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/api/careanne"
+      "/api/careanne",
+      "/api/private-previews/*"
     ]
   },
   "compatibility_flags": [
@@ -30,6 +31,11 @@
       "new_sqlite_classes": [
         "ProjectBoard"
       ]
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "PRIVATE_PREVIEWS"
     }
   ]
 }

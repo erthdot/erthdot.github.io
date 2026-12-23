@@ -1,3 +1,4 @@
+import { mountPrivatePreviewPanel } from './private-preview-panel.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
 let installPrompt=null;
@@ -15,6 +16,12 @@ export function openWorkspace(db,api,code,user,owner){
  box.hidden=false;taskList.replaceChildren();comments.replaceChildren();$('taskCreate').hidden=!owner;$('taskBulk').hidden=!owner; $('reviewUpload').hidden=!owner;$('reviewMedia').replaceChildren();
  const role=owner?'Erthdot':'Client',tasks=api.collection(db,'previews',code,'tasks'),discussion=api.collection(db,'previews',code,'comments'),media=api.collection(db,'previews',code,'reviewMedia');
  let alive=true,taskReady=false,commentReady=false,taskCount=0;
+ // Endpoint is a fixed, separately provisioned Worker, never supplied by a client or project.
+ const privateOrigin='https://erthdotwebsite.caleb-mutale.workers.dev';
+ const privateFiles=$('largerPrivatePreviews');
+ let closePrivateFiles=()=>{};
+ try{closePrivateFiles=mountPrivatePreviewPanel({container:privateFiles,origin:privateOrigin,code,user,owner,onFeedback:name=>{const input=$('workspaceComment');input.value='Review: '+name+'\n';input.focus();}})}catch{privateFiles.textContent='Larger private previews are temporarily unavailable.';}
+
  const tell=t=>{if(alive)feed.textContent=t;};
  const err=()=>{if(alive){taskList.replaceChildren();comments.replaceChildren();tell('Workspace unavailable. Check your connection or ask Erthdot.');}};
  const stops=[];
@@ -55,7 +62,7 @@ export function openWorkspace(db,api,code,user,owner){
  $('taskCreate').onsubmit=async e=>{e.preventDefault();if(!owner||!alive)return;if(taskCount>=100){tell('Checklist limit reached.');return;}const input=$('taskTitle'),title=input.value.trim();if(!title)return;const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await api.addDoc(tasks,{title,done:false,createdAt:api.serverTimestamp(),updatedAt:api.serverTimestamp(),updatedBy:role});input.value='';tell('Task added.');}catch{tell('Task not saved. Try again.');}finally{btn.disabled=false;}};
  $('taskImport').onsubmit=async e=>{e.preventDefault();if(!owner||!alive)return;const input=$('taskImportText'),lines=input.value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length||lines.some(x=>x.length>180)||lines.length+taskCount>100){tell('Use one task per line, max 180 characters and 100 tasks per project.');return;}const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{const batch=api.writeBatch(db);for(const title of lines){batch.set(api.doc(tasks),{title,done:false,createdAt:api.serverTimestamp(),updatedAt:api.serverTimestamp(),updatedBy:role});}await batch.commit();input.value='';tell(lines.length+' checklist tasks added.');}catch{tell('Checklist was not imported. Try again.');}finally{btn.disabled=false;}};
  $('workspaceCommentForm').onsubmit=async e=>{e.preventDefault();if(!alive)return;const input=$('workspaceComment'),text=input.value.trim();if(!text)return;const btn=e.currentTarget.querySelector('button');btn.disabled=true;try{await api.addDoc(discussion,{text,authorUid:user.uid,role,createdAt:api.serverTimestamp()});input.value='';tell('Comment sent.');}catch{tell('Comment not sent. Check your connection.');}finally{btn.disabled=false;}};
- return ()=>{alive=false;for(const stop of stops)stop();taskList.replaceChildren();comments.replaceChildren();mediaBox.replaceChildren();box.hidden=true;};
+ return ()=>{alive=false;closePrivateFiles();for(const stop of stops)stop();taskList.replaceChildren();comments.replaceChildren();mediaBox.replaceChildren();box.hidden=true;};
 }
 
 async function createImagePreview(file){if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>20*1024*1024)throw Error('Choose a JPEG, PNG or WebP under 20 MB.');const image=await createImageBitmap(file);try{let scale=Math.min(1,1400/Math.max(image.width,image.height));for(let attempt=0;attempt<5;attempt++){const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.floor(image.width*scale));canvas.height=Math.max(1,Math.floor(image.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(-Math.PI/7);ctx.font='600 '+Math.max(13,Math.round(canvas.width/27))+'px sans-serif';ctx.textAlign='center';ctx.lineWidth=2;ctx.strokeStyle='#111';ctx.fillStyle='#fff';ctx.globalAlpha=.78;ctx.strokeText('ERTHDOT · PRIVATE REVIEW',0,0);ctx.fillText('ERTHDOT · PRIVATE REVIEW',0,0);ctx.restore();const data=canvas.toDataURL('image/jpeg',.78);if(data.length<=500000)return data;scale*=.75;}throw Error('Could not reduce this image to preview size.');}finally{image.close();}}
