@@ -94,6 +94,74 @@ service cloud.firestore {
       allow delete: if false;
     }
     match /quotations/{id} { allow read, write: if admin(); }
+    // Standalone invoices and confirmed payment acknowledgements. No other collections change.
+    function standaloneText(s,lo,hi) { return s is string && s.size()>=lo && s.size()<=hi; }
+    function standaloneDate(d) { return d is string && d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+    function validStandaloneLine(i) {
+      return i is map && i.keys().hasOnly(['description','quantity','unitCents'])
+        && i.keys().hasAll(['description','quantity','unitCents'])
+        && standaloneText(i.description,1,150)
+        && i.quantity is int && i.quantity>0 && i.quantity<=999
+        && i.unitCents is int && i.unitCents>=0 && i.unitCents<=100000000;
+    }
+    function validStandaloneItems(lines,t) {
+      return lines is list && lines.size()>=1 && lines.size()<=10
+        && t is int && t>0 && t<=100000000
+        && (lines.size()<=0 || validStandaloneLine(lines[0])) && (lines.size()<=1 || validStandaloneLine(lines[1])) && (lines.size()<=2 || validStandaloneLine(lines[2])) && (lines.size()<=3 || validStandaloneLine(lines[3])) && (lines.size()<=4 || validStandaloneLine(lines[4])) && (lines.size()<=5 || validStandaloneLine(lines[5])) && (lines.size()<=6 || validStandaloneLine(lines[6])) && (lines.size()<=7 || validStandaloneLine(lines[7])) && (lines.size()<=8 || validStandaloneLine(lines[8])) && (lines.size()<=9 || validStandaloneLine(lines[9]))
+        && t == (lines.size()>0 ? lines[0].quantity * lines[0].unitCents : 0) + (lines.size()>1 ? lines[1].quantity * lines[1].unitCents : 0) + (lines.size()>2 ? lines[2].quantity * lines[2].unitCents : 0) + (lines.size()>3 ? lines[3].quantity * lines[3].unitCents : 0) + (lines.size()>4 ? lines[4].quantity * lines[4].unitCents : 0) + (lines.size()>5 ? lines[5].quantity * lines[5].unitCents : 0) + (lines.size()>6 ? lines[6].quantity * lines[6].unitCents : 0) + (lines.size()>7 ? lines[7].quantity * lines[7].unitCents : 0) + (lines.size()>8 ? lines[8].quantity * lines[8].unitCents : 0) + (lines.size()>9 ? lines[9].quantity * lines[9].unitCents : 0);
+    }
+    function standaloneCommon(d) {
+      return d.schema==1 && d.revision is int && d.revision>=1 && d.revision<=1000000
+        && standaloneText(d.client,1,120) && standaloneText(d['service'],1,160)
+        && standaloneText(d.notes,0,1500) && standaloneText(d.officialRef,0,100)
+        && standaloneDate(d.documentDate) && d.createdAt is timestamp && d.updatedAt==request.time;
+    }
+    function standaloneInvoice(d,id) {
+      let keys=['schema','kind','client','service','documentDate','notes','officialRef','createdAt','updatedAt','revision','dueDate','items','totalMinor'];
+      return d.keys().hasOnly(keys) && d.keys().hasAll(keys)
+        && d.kind=='invoice' && id.matches('^INV-[a-f0-9-]{36}$') && standaloneCommon(d)
+        && standaloneDate(d.dueDate) && validStandaloneItems(d.items,d.totalMinor);
+    }
+    function standaloneReceipt(d,id) {
+      let keys=['schema','kind','client','service','documentDate','notes','officialRef','createdAt','updatedAt','revision','amountMinor','method','reference','actualReceived'];
+      return d.keys().hasOnly(keys) && d.keys().hasAll(keys)
+        && d.kind=='receipt' && id.matches('^RCPT-[a-f0-9]{64}$') && standaloneCommon(d)
+        && d.amountMinor is int && d.amountMinor>0 && d.amountMinor<=100000000
+        && d.method in ['Mobile money','Bank transfer','Cash','Mukuru','Other'] && standaloneText(d.reference,1,120)
+        && d.actualReceived==true;
+    }
+    match /billingDocuments/{id} {
+      allow get: if admin();
+      allow list: if admin() && request.query.limit != null && request.query.limit<=100;
+      allow create: if admin() && request.resource.data.revision==1
+        && request.resource.data.createdAt==request.time
+        && (standaloneInvoice(request.resource.data,id) || standaloneReceipt(request.resource.data,id));
+      allow update: if admin() && resource.data.kind=='invoice'
+        && request.resource.data.createdAt==resource.data.createdAt
+        && request.resource.data.revision==resource.data.revision+1
+        && standaloneInvoice(request.resource.data,id);
+      allow delete: if false;
+    }
+
+    // Prospective creator operational events. Not a tamper-proof security audit.
+    match /studioActivityEvents/{id} {
+      allow get: if admin();
+      allow list: if admin() && request.query.limit != null && request.query.limit <= 30;
+      allow create: if admin()
+        && id.matches('^[A-Za-z0-9]{20}$')
+        && request.resource.data.keys().hasOnly(['action','at'])
+        && request.resource.data.keys().hasAll(['action','at'])
+        && request.resource.data.action in [
+          'project_created','project_updated','project_archived','project_restored','project_deleted',
+          'preview_published','preview_unpublished','client_access_removed','quote_created','quote_updated',
+          'invoice_created','invoice_updated','receipt_recorded'
+        ]
+        && request.resource.data.at is timestamp
+        && request.resource.data.at == request.time;
+      allow update, delete: if false;
+    }
+
     match /{other=**} { allow read, write: if false; }
   }
 }
+

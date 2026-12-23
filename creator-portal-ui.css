@@ -1,0 +1,160 @@
+/* Creator portal refinement. Shared public-site typography and brand assets stay intact. */
+:root {
+  --text-muted:#b0b9b4; --text-dim:#9ca7a0; --green-light:#65d89a;
+  --sidebar-bg:#101713; --dark-card:#171f1b; --card2:#1b2520;
+  --off-black:#101612; --border:#334139; --border-light:#46594e;
+}
+body {font-family:var(--portal-font,Montserrat,Arial,sans-serif);color-scheme:dark;}
+body a{color:var(--green-light);}
+body .sidebar-brand{font-size:1.1rem;font-weight:700;letter-spacing:-.025em}
+body .sidebar-role{font-size:.8rem;letter-spacing:0;text-transform:none;}
+body .sidebar-section-label{font-size:.8rem;letter-spacing:0;text-transform:none;font-weight:700;color:var(--text-muted)}
+body .sidebar-nav a{min-height:44px;padding:10px 12px;gap:10px;border-radius:10px;font-size:.9rem;color:var(--text);}
+body .sidebar-nav a.active{background:#203b2b;color:#9be9b8;}
+body .sidebar-nav a .nav-icon{width:20px;flex:0 0 20px;font-size:16px;}
+.sidebar-nav a:not(:has(.nav-icon)){padding-left:42px}
+.sidebar-user>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.sidebar-logo{padding:18px 20px;}
+.sidebar #installCreatorApp{min-height:44px;order:1;margin-bottom:14px!important;}
+.sidebar #creatorInstallHelp{order:1;}
+body .topbar-title{font-size:1.3rem;line-height:1.25;letter-spacing:-.03em}
+body .panel-title,body .modal-title,body .pv-card-title{font-family:var(--portal-font);font-weight:700;letter-spacing:-.035em;line-height:1.3;}
+body .panel-title{font-size:1.1rem}
+body .modal-title{font-size:1.5rem}
+body .stat-card-val,body .progress-val{font:700 clamp(1.8rem,3vw,2.4rem)/1.2 var(--portal-font);letter-spacing:-.045em;overflow-wrap:anywhere}
+body .stat-card-label,body .form-label,body .pv-pub-badge,body .pv-card-meta-label,body .pv-items-count{letter-spacing:0;text-transform:none}
+body .stat-card,body .panel,body .modal,body .pv-card{border-radius:14px;}
+body .form-input,body .form-select,body .form-textarea{border-radius:9px;min-width:0;min-height:44px}
+body .btn-sm,body .action-btn,body .btn-pv,body .copy-btn,body .link-action-btn,body .topbar-notif{min-height:44px;border-radius:9px;font-weight:700;white-space:normal;}
+button:disabled{opacity:.55;cursor:not-allowed;}
+body button:focus-visible,body a:focus-visible,body input:focus-visible,body select:focus-visible,body textarea:focus-visible{outline:2px solid #9be9b8;outline-offset:3px}
+body .btn-green{background:#267848;color:white;}
+body .btn-outline,body .action-btn{color:var(--text);}
+body .proj-table th{color:var(--text-muted);letter-spacing:0;text-transform:none;}
+body .main,body .content,body .page,body .panel,body .panel-body,body .two-col>*,body .editor-grid>*,body .stat-card{min-width:0}
+body .panel-header,body .action-btns{flex-wrap:wrap;gap:8px}
+body .action-btns .action-btn{flex:0 1 auto}
+body .panel-body:has(>.proj-table){overflow-x:auto}
+.portal-shortcuts{margin-bottom:24px;}
+.portal-shortcuts h2{font-size:1.05rem;margin:0 0 12px}
+.portal-shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.portal-shortcut-grid button{min-height:54px;display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;background:var(--dark-card);color:var(--text);border:1px solid var(--border);border-radius:12px;font-weight:700;font-size:0.92rem;word-break:normal;overflow-wrap:anywhere;}
+.portal-shortcut-grid button:hover{border-color:var(--green-light);}
+.portal-shortcut-grid svg{width:20px;height:20px;flex:none;stroke:var(--green-light);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body .modal-close,body .logout-btn{min-width:44px;min-height:44px;border-radius:9px}
+body .modal-close{top:8px;right:8px}
+body .modal-title{padding-right:42px}
+body .modal-overlay{overscroll-behavior:contain}
+body .quote-grid,body .quote-line,body .hp-fields{min-width:0}
+body .quote-editor label,body #billWorkspace label{overflow-wrap:anywhere}
+body #billWorkspace>*{min-width:0}
+body #billWorkspace a{overflow-wrap:anywhere}
+body .quote-list li{flex-wrap:wrap}
+body dialog{margin:auto;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+body #clientInviteDialog{width:calc(100% - 24px)}
+body #clientInviteDialog input,body #clientInviteDialog textarea{border-radius:8px;background:var(--off-black);color:var(--text);border:1px solid var(--border-light)}
+body #clientInviteDialog h2{margin-bottom:10px}
+body #clientInviteDialog p{margin:0 0 10px}
+body .hp-actions{flex-wrap:wrap}
+body .pv-item-caption-disp{white-space:normal;overflow-wrap:anywhere}
+body .pv-card-head>*{min-width:0;overflow-wrap:anywhere}
+body #pricing-owner-list summary{cursor:pointer;font-weight:700;padding:12px 10px;background:var(--card2);border-radius:8px;min-height:44px}
+body #pricing-owner-list button{background:var(--green);color:white}
+body #pricing-owner-list input{background:var(--off-black);color:var(--text);border:1px solid var(--border-light);border-radius:8px;min-height:44px}
+/* Login: allow all controls to remain reachable above the soft keyboard. */
+body:has(.login-wrap){display:grid;min-height:100vh;min-height:100svh;align-items:center;justify-items:center;overflow-x:hidden;overflow-y:auto;background:radial-gradient(ellipse at 50% 0,#1a3023 0%,#101612 65%);padding:24px 16px}
+body .login-wrap{max-width:480px;padding:0;}
+body .login-card{padding:32px;border-radius:20px;box-shadow:0 12px 45px #0003;}
+body .login-logo{margin-bottom:24px;}
+body .login-brand{font:700 1.3rem/1.2 var(--portal-font);letter-spacing:-.03em;}
+body .login-title{font:700 clamp(1.65rem,5vw,2.2rem)/1.15 var(--portal-font);letter-spacing:-.035em;}
+body .login-subtitle{margin-bottom:22px;font-size:.95rem;color:var(--text-muted)}
+body .creator-badge{margin-bottom:10px;letter-spacing:0;text-transform:none;background:transparent;border:none;padding:0;color:var(--green-light);font-weight:700;}
+body .login-card .form-label{font-weight:700;margin-bottom:5px;color:var(--text);}
+body .login-card .form-input{font-size:16px;min-height:50px;border-radius:10px}
+body .login-card .form-input::placeholder{color:#a7b3aa}
+body .login-btn{font-size:1rem;min-height:50px;border-radius:10px;}
+body #googleBtn{background:#f5f8f5;color:#18231b;}
+body #googleBtn:hover{background:#e1efe5}
+body .toggle-pw{min-height:44px;min-width:44px;right:4px;font-size:.8rem;color:var(--text-muted)}
+body .login-divider{margin:20px 0}
+body .back-link{min-height:44px;font-size:.9rem}
+body .security-note{padding:0;background:none;margin-top:14px;color:var(--text-muted)}
+body .login-card #installCreatorApp{min-height:44px;margin:12px 0 0!important;font-weight:600;border-radius:10px!important;}
+body .bg-grid,body .bg-corner,body .bg-corner2,body .bg-topleft{display:none}
+.portal-login-method{font-size:.9rem;font-weight:600;margin:0 0 12px}
+@media(max-width:1000px){
+ body .topbar{padding:14px 20px}
+ body .content{padding:20px}
+}
+@media(max-width:860px){
+ body .sidebar{width:min(340px,calc(100vw - 42px));padding-bottom:env(safe-area-inset-bottom);transition:transform .2s ease,visibility .2s;overscroll-behavior:contain}
+ body .sidebar.open{visibility:visible;box-shadow:12px 0 36px #0005}
+ body.creator-menu-open{overflow:hidden}
+ body #sidebarClose{margin:0 14px 0 auto;min-height:44px}
+ body #menuToggle{min-width:44px;min-height:44px;padding:8px 12px;gap:7px;}
+ body .topbar{padding:12px 16px;align-items:flex-start;background:#101713}
+ body .topbar>div:first-child{min-width:0;flex:1 1 100%}
+ body .topbar-right{flex:1 1 100%;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:8px}
+ body .topbar-right>*{width:100%;font-size:.85rem;justify-content:center;line-height:1.35}
+ body .topbar-title{font-size:1.25rem;letter-spacing:-.035em}
+ body .content{padding:18px 16px calc(28px + env(safe-area-inset-bottom));}
+ body .stats-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:24px}
+ body .stat-card{padding:14px}
+ body .stat-card-label{font-size:.825rem;line-height:1.35}
+ body .stat-card-sub{font-size:.8rem;line-height:1.45}
+ body .stat-card-val{font-size:1.8rem}
+ body .panel-header{padding:14px 16px}
+ body .panel-header>div[style*="display:flex"]{min-width:0;flex-wrap:wrap}
+ body .panel-body{padding:16px!important}
+ body .panel-body:has(>.proj-table){padding:0!important;overflow:visible}
+ body .two-col,body .three-col,body .editor-grid{grid-template-columns:minmax(0,1fr)}
+ body .proj-table{display:block;width:100%;border-collapse:initial}
+ body .proj-table thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;}
+ body .proj-table tbody{display:block;}
+ body .proj-table tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:16px;border-top:1px solid var(--border)}
+ body .proj-table tbody td{display:block;border:0;padding:0;overflow-wrap:anywhere;min-width:0;text-align:left;}
+ body .proj-table tbody td:first-child,body .proj-table tbody td:last-child,body .proj-table tbody td[colspan]{grid-column:1/-1}
+ body .proj-table td:not([colspan])::before{display:block;font-size:.75rem;color:var(--text-muted);font-weight:600;margin-bottom:3px}
+ body #overviewProjectsBody td:nth-child(1):not([colspan])::before,body #allProjectsBody td:nth-child(1):not([colspan])::before{content:"Client"}
+ body #overviewProjectsBody td:nth-child(2)::before,body #allProjectsBody td:nth-child(3)::before{content:"Service"}
+ body #overviewProjectsBody td:nth-child(3)::before,body #allProjectsBody td:nth-child(4)::before{content:"Progress"}
+ body #overviewProjectsBody td:nth-child(4)::before,body #allProjectsBody td:nth-child(5)::before,body #linksTableBody td:nth-child(4)::before{content:"Status"}
+ body #allProjectsBody td:nth-child(2)::before,body #linksTableBody td:nth-child(1):not([colspan])::before{content:"Project code"}
+ body #allProjectsBody td:nth-child(6)::before{content:"Started"}
+ body #linksTableBody td:nth-child(2)::before{content:"Client"}
+ body #linksTableBody td:nth-child(3)::before{content:"Tracker"}
+ body .proj-table .mini-bar{max-width:100%;margin-bottom:5px}
+ body .proj-table .action-btns{display:flex;flex-wrap:wrap;gap:7px}
+ body .proj-table .action-btns button{flex:1 1 122px}
+ body .proj-name{font-size:1rem;font-weight:700}
+ body .booking-row{flex-wrap:wrap;gap:10px}
+ body .booking-row>*{min-width:0;overflow-wrap:anywhere}
+ body .quote-grid,body .hp-fields{grid-template-columns:minmax(0,1fr)!important}
+ body .quote-line{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid var(--border);border-radius:12px;}
+ body .quote-line label:first-child{grid-column:1/-1}
+ body .quote-line button{grid-column:1/-1;justify-self:end}
+ body .quote-actions h2{flex:1 1 100%}
+ body .quote-editor{padding:16px}
+ body .stage-row{grid-template-columns:minmax(0,1fr) minmax(60px,.45fr);gap:7px}
+ body .stage-row .remove-stage-btn{justify-self:end}
+ body .complete-banner{flex-wrap:wrap;padding:16px}
+ body .modal-overlay{padding:10px;align-items:center}
+ body .modal{max-height:calc(100dvh - 20px)!important;padding:24px 16px 18px;overflow:auto}
+ body .toast{bottom:12px;right:12px;max-width:calc(100vw - 24px)}
+ body .logout-btn{margin-left:auto}
+ body .link-box{flex-wrap:wrap}
+ body .link-url{white-space:normal;overflow-wrap:anywhere}
+ body #pricing-owner-list form>span{flex-basis:100%;min-width:0!important}
+ body #pricing-owner-list form>small{flex-basis:100%}
+ .portal-shortcut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:400px){
+ body .login-card{padding:24px 18px}
+ body:has(.login-wrap){padding:14px 12px}
+ body .topbar{padding:10px 12px}
+ body .content{padding-inline:12px}
+ body .stat-card{padding:12px 10px}
+ .portal-shortcut-grid button{padding:10px;gap:7px;font-size:.85rem}
+}
+@media(prefers-reduced-motion:reduce){body .sidebar,body .login-card,body .login-btn{transition:none;animation:none}}

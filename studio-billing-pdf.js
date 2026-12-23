@@ -86,8 +86,25 @@ function build(jsPDF,a,kind,b,paymentId){
     notes:p?'':i.notes,deposit:p?'':'A 50% deposit is required before work commences. Required deposit: K'+money(Math.ceil(i.totalMinor/2))+'. '+(paid<Math.ceil(i.totalMinor/2)?'Remaining deposit: K'+money(Math.ceil(i.totalMinor/2)-paid)+'. ':'Deposit requirement satisfied. ')+'\nAirtel Money: +260 971 009 632.',disclaimer:p?'Acknowledgement of payment only. Not a fiscal receipt; refer to the official ZRA Smart Invoice for tax purposes.':'This is a draft billing record, not a fiscal tax invoice. Issue the official sales invoice through ZRA Smart Invoice when required.'};
   return renderDocument(jsPDF,a,o);
 }
-if(typeof module==='object'&&module.exports){module.exports={build};return;}
+ function buildStandalone(jsPDF,a,v,id){
+   const receipt=v.kind==='receipt';
+   if(!['invoice','receipt'].includes(v.kind))throw Error('Invalid standalone record.');
+   const prefix=receipt?'Receipt reference: ':'Invoice reference: ';
+   const displayId=receipt?'RCPT-'+id.slice(5,21).toUpperCase():id;
+   const o={title:receipt?'Payment receipt':'Invoice draft',meta:[prefix+displayId,(receipt?'Date received: ':'Document date: ')+v.documentDate,...(receipt?[]:['Due date: '+v.dueDate])],
+      client:v.client,service:v.service,sample:/^(?:QA )?SAMPLE\b/i.test(v.client),
+      notice:receipt?'':'DRAFT - NOT A TAX INVOICE',
+      items:receipt?[{description:'Payment received for '+v.service,quantity:1,unitCents:v.amountMinor}]:v.items,
+      extra:receipt?['Payment method: '+v.method,'Payment reference: '+v.reference,...(v.officialRef?['Official fiscal reference: '+v.officialRef]:[])]:v.officialRef?['Official Smart Invoice reference: '+v.officialRef]:[],
+      totals:receipt?[['Amount received:',v.amountMinor,true]]:[['Draft total:',v.totalMinor,true]],
+      notes:v.notes,deposit:receipt?'':'A 50% deposit is required before work commences. Required deposit: K'+money(Math.ceil(v.totalMinor/2))+'.\nAirtel Money: +260 971 009 632.',
+      messageTitle:receipt?'Payment confirmation':'',message:receipt?'Received with thanks K'+money(v.amountMinor)+' from '+v.client+' on '+v.documentDate+' for '+v.service+'. This is a standalone payment acknowledgement.':'',
+      disclaimer:receipt?'Acknowledgement of payment only. Not a fiscal receipt; refer to the official ZRA Smart Invoice for tax purposes.':'This is a draft billing record, not a fiscal tax invoice. Issue the official sales invoice through ZRA Smart Invoice when required.'};
+   return renderDocument(jsPDF,a,o);
+ }
+if(typeof module==='object'&&module.exports){module.exports={build,buildStandalone};return;}
 let assets;async function bytes(path){const r=await fetch(path,{credentials:'same-origin'});if(!r.ok)throw Error('Brand asset unavailable');const b=new Uint8Array(await r.arrayBuffer());let a='';for(let j=0;j<b.length;j+=8192)a+=String.fromCharCode(...b.subarray(j,j+8192));return btoa(a);}
 function brand(){return assets||=(Promise.all([bytes('/billing-montserrat-regular.ttf'),bytes('/billing-montserrat-bold.ttf'),bytes('/brand-assets/erthdot-stamp-colour.png')]).then(([regular,bold,logo])=>({regular,bold,logo:'data:image/png;base64,'+logo})).catch(e=>{assets=null;throw e;}));}
-root.studioBillingPDF={async download(kind,b,id){if(!root.jspdf?.jsPDF)throw Error('PDF engine unavailable');const a=await brand();const d=build(root.jspdf.jsPDF,a,kind,b,id);d.save(kind==='payment'?'Erthdot-Payment-Acknowledgement-'+id+'.pdf':'Erthdot-Invoice-'+b.invoice.id+'.pdf');}};
+root.studioBillingPDF={async downloadStandalone(v,id){if(!root.jspdf?.jsPDF)throw Error('PDF engine unavailable');const a=await brand();buildStandalone(root.jspdf.jsPDF,a,v,id).save('Erthdot-'+(v.kind==='receipt'?'Payment-Acknowledgement':'Invoice-Draft')+'-'+id+'.pdf');},async download(kind,b,id){if(!root.jspdf?.jsPDF)throw Error('PDF engine unavailable');const a=await brand();const d=build(root.jspdf.jsPDF,a,kind,b,id);d.save(kind==='payment'?'Erthdot-Payment-Acknowledgement-'+id+'.pdf':'Erthdot-Invoice-'+b.invoice.id+'.pdf');}};
 })(globalThis);
+

@@ -1,0 +1,12 @@
+#page-activity .activity-heading { font: 700 clamp(1.25rem,4vw,1.6rem)/1.25 Montserrat, sans-serif; margin:0 0 .65rem; letter-spacing:normal; }
+#page-activity .activity-content { padding:clamp(1rem,4vw,1.5rem); }
+#page-activity .activity-content p { font-size: .94rem; line-height:1.6; margin:.65rem 0; }
+#page-activity .activity-content .activity-status { color:inherit; opacity:.86; }
+#page-activity .activity-actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; margin:1rem 0 0; }
+#page-activity .activity-actions > * { min-height:44px; display:inline-flex; align-items:center; }
+#page-activity .activity-feed { list-style:none; padding:0; margin:1rem 0 0; }
+#page-activity .activity-row { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:.5rem 1rem; padding:.85rem 0; border-top:1px solid var(--border, #d4d7d5); }
+#page-activity .activity-copy { display:grid; gap:.3rem; }
+#page-activity .activity-copy strong { font-size:.95rem; line-height:1.45; }
+#page-activity .activity-copy span,.activity-time,#page-activity .activity-empty { font-size:.875rem; line-height:1.4; }
+#page-activity .activity-time { opacity:.84; }

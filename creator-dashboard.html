@@ -310,6 +310,10 @@
 </style>
 <link rel="stylesheet" href="studio-homepage-progress.css">
 <link rel="stylesheet" href="./erthdot-portal-typography.css?v=20261223-2">
+<link rel="stylesheet" href="./creator-portal-ui.css?v=20261224-1">
+<link rel="stylesheet" href="./studio-activity.css?v=20261224-1">
+<script defer src="./studio-activity.js?v=20261224-1"></script>
+<script defer src="./studio-activity-log.js?v=20261224-1"></script>
 </head>
 <body>
 
@@ -320,7 +324,7 @@
 </div>
 
 <!-- SIDEBAR -->
-<aside class="sidebar" id="sidebar" hidden inert>
+<aside class="sidebar" id="sidebar" aria-label="Creator navigation" hidden inert>
   <button type="button" id="installCreatorApp" style="margin:10px 14px 0;padding:9px;border:1px solid var(--border);border-radius:6px;background:transparent;color:var(--text);cursor:pointer">Install Creator app</button><p id="creatorInstallHelp" role="status" style="padding:5px 14px;color:var(--text-muted);font-size:12px" hidden></p>
 
   <div class="sidebar-logo">
@@ -334,7 +338,8 @@
   <button type="button" id="sidebarClose" onclick="toggleSidebar(false,true)">Close menu</button>
   <div class="sidebar-section-label">Main</div>
   <ul class="sidebar-nav">
-    <li><a href="#overview" onclick="event.preventDefault();showPage('overview')" class="active" id="nav-overview"><span class="nav-icon">◈</span> Overview <span class="nav-badge" id="badge-active">0</span></a></li>
+    <li><a href="#overview" onclick="event.preventDefault();showPage('overview')" class="active" aria-current="page" id="nav-overview"><span class="nav-icon">◈</span> Overview <span class="nav-badge" id="badge-active">0</span></a></li>
+    <li><a href="#activity" onclick="event.preventDefault();showPage('activity')" id="nav-activity"><span class="nav-icon" aria-hidden="true">↗</span> Activity</a></li>
     <li><a href="#projects" onclick="event.preventDefault();showPage('projects')" id="nav-projects"><span class="nav-icon">⬡</span> Projects</a></li>
     <li><a href="#bookings" onclick="event.preventDefault();showPage('bookings')" id="nav-bookings"><span class="nav-icon">📅</span> Bookings <span class="nav-badge" id="badge-bookings" hidden>0</span></a></li>
     <li><a href="#pricing" onclick="event.preventDefault();showPage('pricing')" id="nav-pricing">Price List</a></li><li><a href="#home-progress" onclick="event.preventDefault();showPage('home-progress')" id="nav-home-progress">Homepage Progress</a></li>
@@ -362,7 +367,7 @@
       <div class="user-name" id="sidebarName">Admin</div>
       <div class="user-role-tag" id="sidebarRole">Administrator</div>
     </div>
-    <button class="logout-btn" onclick="logout()" title="Sign out">⏻</button>
+    <button class="logout-btn" onclick="logout()" title="Sign out" aria-label="Sign out">⏻</button>
   </div>
 </aside>
 
@@ -374,11 +379,11 @@
   <!-- TOPBAR -->
   <div class="topbar">
     <div style="display:flex; align-items:center; gap:14px;">
-      <button type="button" id="menuToggle" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()">Menu</button>
+      <button type="button" id="menuToggle" aria-label="Open creator menu" aria-controls="sidebar" aria-expanded="false" onclick="toggleSidebar()"><span aria-hidden="true">☰</span> Menu</button>
       <div class="topbar-title" id="pageTitle" tabindex="-1">Overview</div>
     </div>
     <div class="topbar-right">
-      <button class="topbar-notif" onclick="showPage('notifications')">🔔</button>
+      <button class="topbar-notif" type="button" aria-label="Notifications" onclick="showPage('notifications')">🔔</button>
       <button id="dashCheckCmsBtn" onclick="refreshProjects(true)" style="display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--border);color:var(--text-muted);padding:8px 13px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;transition:0.2s;" onmouseover="this.style.borderColor='var(--green)';this.style.color='var(--green-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">⟳ Refresh Projects</button>
       <button class="btn-sm btn-green" onclick="openNewProjectModal()">+ New Project</button>
     </div>
@@ -390,6 +395,7 @@
 
     <!-- ═══ OVERVIEW PAGE ═══ -->
     <div class="page active" id="page-overview">
+      <nav class="portal-shortcuts" aria-label="Quick actions"><h2>Quick actions</h2><div class="portal-shortcut-grid"><button type="button" onclick="showPage('projects')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h7l2 2h9v12H3z"/></svg><span>Projects</span></button><button type="button" onclick="showPage('previews')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m9 9 6 3-6 3z"/></svg><span>Client previews</span></button><button type="button" onclick="showPage('quotations')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM10 11h4m-4 4h4"/></svg><span>Quotations</span></button><button type="button" onclick="showPage('billing')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6m-6 4h6"/></svg><span>Invoices &amp; receipts</span></button><button type="button" onclick="showPage('pricing')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="9" r="1"/></svg><span>Price list</span></button><button type="button" onclick="showPage('home-progress')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v11H3zM9 21v-6h6v6"/></svg><span>Homepage progress</span></button><button type="button" onclick="showPage('activity')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M4 15l5-5 4 3 7-8"/></svg><span>Activity</span></button><button type="button" onclick="showPage('notifications')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 6-3 6-3 8h18c0-2-3-2-3-8M10 20h4"/></svg><span>Notifications</span></button></div></nav>
       <div class="stats-row" aria-label="Dashboard counts">
         <div class="stat-card">
           <div class="stat-card-label">Active Projects</div>
@@ -438,6 +444,32 @@
     </div>
 
     <!-- ═══ PROJECTS PAGE ═══ -->
+    <section class="page" id="page-activity" aria-label="Activity">
+      <div class="panel activity-content">
+        <h2 class="activity-heading">Website visits</h2>
+        <p><strong>Not connected</strong></p>
+        <p>Visitor analytics are not yet linked. No visitor totals are available here.</p>
+        <div class="activity-actions"><a class="btn-sm btn-outline" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Open Cloudflare Analytics</a></div>
+      </div>
+      <div class="panel activity-content">
+        <h2 class="activity-heading">Recent record snapshots</h2>
+        <p>Recent project creation, recorded progress milestones and latest quotation saves. This is a snapshot of saved records, not a complete activity or security log. Times in Zambia.</p>
+        <p class="activity-status" id="studioActivityStatus" aria-live="polite">Sign in with an authorized creator account.</p>
+        <ul class="activity-feed" id="studioActivityRows"></ul>
+        <div class="activity-actions">
+          <button class="btn-sm btn-outline" type="button" onclick="showPage('projects')">Projects</button>
+          <button class="btn-sm btn-outline" type="button" onclick="showPage('quotations')">Quotations</button>
+        </div>
+      </div>
+      <div class="panel activity-content">
+        <h2 class="activity-heading">Operational activity log</h2>
+        <p>Records confirmed creator actions from this update onward. This is not a complete or tamper-proof security audit.</p>
+        <p id="studioOperationalStatus" role="status" aria-live="polite">Sign in with an authorized creator account.</p>
+        <p id="studioOperationalWarning" hidden aria-live="polite"></p>
+        <ul class="activity-feed" id="studioOperationalRows"></ul>
+        <button type="button" class="btn-sm btn-outline" onclick="window.studioActivityLog?.open()">Refresh activity</button>
+      </div>
+    </section>
     <div class="page" id="page-projects">
       <div class="panel">
         <div class="panel-header">
@@ -462,7 +494,7 @@
       </div>
     </div>
 
-    <section class="page" id="page-billing" aria-label="Invoices and receipts"><div class="panel"><div class="panel-header"><div class="panel-title">Invoices &amp; Receipts</div><button id="billRefresh" class="btn-sm btn-outline" type="button">Refresh</button></div><div class="panel-body" id="billWorkspace" style="padding:18px 24px;display:grid;gap:16px;max-width:850px;">
+    <section class="page" id="page-billing" aria-label="Invoices and receipts"><div class="panel"><div class="panel-body" id="standaloneBilling" style="display:grid;gap:12px;padding:18px 24px"></div></div><div class="panel"><div class="panel-header"><div class="panel-title">From a saved quotation</div><button id="billRefresh" class="btn-sm btn-outline" type="button">Refresh</button></div><div class="panel-body" id="billWorkspace" style="padding:18px 24px;display:grid;gap:16px;max-width:850px;">
     <p style="color:var(--text-muted)">Create a branded invoice draft from a saved quotation, then record payments actually received and download payment acknowledgements. Records are private and live across your devices. <strong>This is not a tax invoice or fiscal receipt issuing system.</strong> Use <a href="https://www.zra.org.zm/smart-invoice-registration-guide/" target="_blank" rel="noopener noreferrer">ZRA Smart Invoice</a> for official fiscal documents.</p>
     <label class="form-label">Select saved quotation<select id="billQuote" class="form-select"><option value="">— Select a saved quotation —</option></select></label><p id="billStatus" role="status" aria-live="polite"></p>
     <div id="billDetails" hidden><div id="billSummary" style="display:grid;gap:8px;padding:14px;background:var(--off-black);border-radius:8px"></div>
@@ -777,6 +809,8 @@ let studioUser=null;
 window.enterStudio = function(user){
   if(studioUser)return;
   studioUser=user;
+  window.studioActivity?.authorize();
+  window.studioActivityLog?.authorize(_db(),window.__firestoreAPI);
   const name=user.displayName || user.email || 'Erthdot';
   document.getElementById('sidebarName').textContent=name;
   document.getElementById('sidebarRole').textContent='Administrator';
@@ -799,7 +833,7 @@ let projects=[], projectReadState='loading', projectFilter='', projectUnsubscrib
 function mapSharedProject(d){
  const p=d.data(); if(!/^[A-Za-z0-9_-]{1,100}$/.test(d.id)||!p||typeof p.clientName!=='string')return null;
  const pct=Math.max(0,Math.min(100,Number(p.progress)||0));
- return {id:d.id,client:p.clientName,pkg:p.package||p.projectTitle||'',pct,status:p.archived===true?'archived':(p.status||'active'),started:p.started||'',createdAt:Number(p.createdAt)||0,published:p.published===true,clientUid:typeof p.clientUid==='string'?p.clientUid:'',stages:Array.isArray(p.stages)?p.stages:[]};
+ return {id:d.id,client:p.clientName,pkg:p.package||p.projectTitle||'',pct,status:p.archived===true?'archived':(p.status||'active'),started:p.started||'',createdAt:Number(p.createdAt)||0,published:p.published===true,clientUid:typeof p.clientUid==='string'?p.clientUid:'',stages:Array.isArray(p.stages)?p.stages:[],progressUpdatedAt:p.progressUpdatedAt,lastNotifiedMilestone:p.lastNotifiedMilestone};
 }
 function showProjectRows(snapshot){projects=snapshot.docs.map(mapSharedProject).filter(Boolean).sort((a,b)=>b.createdAt-a.createdAt);projectReadState='ready';renderProjectViews();}
 function projectFailure(){projects=[];projectReadState='error';renderProjectViews();}
@@ -811,6 +845,7 @@ function renderProjectViews(){
  if(projects.some(p=>p.id===selected&&p.status!=='archived'))sel.value=selected;
  const hint=document.getElementById('sharedProjectStatus');
  if(hint)hint.textContent=projectReadState==='error'?'Could not reach live projects. Retry Refresh.':projectReadState==='loading'?'Loading shared projects…':'Live Firebase projects · synced across devices';
+ window.studioActivity?.setProjects(projects.map(({createdAt,progressUpdatedAt,lastNotifiedMilestone})=>({createdAt,progressUpdatedAt,lastNotifiedMilestone})),projectReadState);
 }
 function initDashboard(){
  projectReadState='loading';renderProjectViews();
@@ -826,19 +861,22 @@ async function refreshProjects(showFeedback=false){
 }
 
 // ─── PAGES ───────────────────────────────────────────────
-const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', quotations:'Quotations', billing:'Invoices & Receipts', pricing:'Price List', 'home-progress':'Homepage Progress', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
+const pageTitles = { overview:'Overview', activity:'Activity', projects:'Projects', bookings:'Bookings', quotations:'Quotations', billing:'Invoices & Receipts', pricing:'Price List', 'home-progress':'Homepage Progress', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
 
 function showPage(name) {
+  if(name!=='activity')window.studioActivityLog?.close();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll('.sidebar-nav a').forEach(a => { a.classList.remove('active'); a.removeAttribute('aria-current'); });
   document.getElementById('page-' + name).classList.add('active');
   const navEl = document.getElementById('nav-' + name);
-  if (navEl) navEl.classList.add('active');
+  if (navEl) { navEl.classList.add('active'); navEl.setAttribute('aria-current','page'); }
   document.getElementById('pageTitle').textContent = pageTitles[name] || '';
   if (document.getElementById('sidebar').classList.contains('open')) {
     toggleSidebar(false);
     document.getElementById('pageTitle').focus();
   }
+  if (window.matchMedia('(max-width:860px)').matches) window.scrollTo({top:0,behavior:'instant'});
+  if (name === 'activity' && studioUser) { void window.studioActivityLog?.open(); window.studioActivity?.render(); if(window.studioActivity?.shouldLoadQuotes())window.quoteDesk?.open(_db(),window.__firestoreAPI); }
   if (name === 'account') populateAccountPage();
   if (name === 'previews') renderPreviews();
   if (['overview','projects','editor','links'].includes(name)) void refreshProjects();
@@ -846,7 +884,7 @@ function showPage(name) {
   if (name === 'pricing' && studioUser) window.studioPricing?.open(_db(),window.__firestoreAPI);
   if (name === 'home-progress' && studioUser) window.homepageProgress?.open(_db(),window.__firestoreAPI);
   if (name === 'quotations' && studioUser) window.quoteDesk?.open(_db(),window.__firestoreAPI);
-  if (name === 'billing' && studioUser) window.studioBilling?.open(_db(),window.__firestoreAPI);
+  if (name === 'billing' && studioUser) {window.studioBilling?.open(_db(),window.__firestoreAPI);window.studioStandaloneBilling?.open(_db(),window.__firestoreAPI);}
 }
 
 function populateAccountPage() {
@@ -886,9 +924,9 @@ function loadProjectIntoEditor(){const id=document.getElementById('editorProject
 function openNewProjectModal(){showPage('previews');openNewPreviewModal();}
 function closeModal(id){document.getElementById(id)?.classList.remove('open');}
 async function archiveProject(id){if(!studioUser||!studioClientInvites.validId(id)||!confirm('Archive this project and unpublish its tracker? The record is retained.'))return;
- try{const {doc,updateDoc}=window.__firestoreAPI;await updateDoc(doc(_db(),'previews',id),{archived:true,published:false});await refreshProjects();void renderPreviews();showToast('✓','Project archived. Restore it from Archived if needed.');}catch{showToast('⚠','Archive failed. No project was deleted.');}}
+ try{const {doc,updateDoc}=window.__firestoreAPI;await updateDoc(doc(_db(),'previews',id),{archived:true,published:false});void window.studioActivityLog?.record('project_archived');await refreshProjects();void renderPreviews();showToast('✓','Project archived. Restore it from Archived if needed.');}catch{showToast('⚠','Archive failed. No project was deleted.');}}
 async function restoreProject(id){if(!studioUser||!studioClientInvites.validId(id))return;
- try{const {doc,updateDoc}=window.__firestoreAPI;await updateDoc(doc(_db(),'previews',id),{archived:false,published:false});await refreshProjects();void renderPreviews();showToast('✓','Restored as a private draft.');}catch{showToast('⚠','Restore failed.');}}
+ try{const {doc,updateDoc}=window.__firestoreAPI;await updateDoc(doc(_db(),'previews',id),{archived:false,published:false});void window.studioActivityLog?.record('project_restored');await refreshProjects();void renderPreviews();showToast('✓','Restored as a private draft.');}catch{showToast('⚠','Restore failed.');}}
 
 // Verified studio staff share a single booking queue in Firestore.
 let currentBookings=[];
@@ -988,6 +1026,7 @@ async function trackerFromBooking(idx,button) {
   try {
     const result=await window.bookingHandoff.prepare(_db(),window.__firestoreAPI,b.id);
     if (!result) {showToast('!','Confirm this booking before creating a private tracker.');return;}
+    if(result.created)void window.studioActivityLog?.record('project_created');
     showPage('previews');
     try { await openEditPreview(result.id); } catch (_) {
       showToast('!','The tracker is saved. Open it from Client Previews.');return;
@@ -1064,6 +1103,7 @@ async function savePreview(preview,notifyMilestone=false) {
         return !!send;
       }else{if(snap.exists())throw Error('Project already exists');tx.set(ref,{...content,published:false,revision:1});}
     });
+    void window.studioActivityLog?.record(preview===_editingPreviewData?'project_updated':'project_created');
     if(preview===_editingPreviewData)preview.revision=revision+1;
     if(alert){
       try{const {pushApi}=await import('./push-client.mjs');await pushApi(studioUser,id)('notify',{kind:'milestone',id});}
@@ -1205,6 +1245,7 @@ async function togglePublish(id, pub) {
     if(snap.data().archived===true){showToast('!','Restore the archived project first.');return;}
     if(pub&&!snap.data().clientUid){await openClientInvite(id);return;}
     await updateDoc(ref,{published:pub});
+    if(snap.data().published!==pub)void window.studioActivityLog?.record(pub?'preview_published':'preview_unpublished');
     await renderPreviews();
     showToast('OK',pub?'Preview restored for the assigned client.':'Preview unpublished.');
     if(pub)await openSharePreview(id);
@@ -1215,6 +1256,7 @@ async function togglePublish(id, pub) {
 async function deletePreview(id) {
   if (!confirm('Delete this preview room? The client link will stop working.')) return;
   if(!await deletePreviewDoc(id))return;
+  void window.studioActivityLog?.record('project_deleted');
   await renderPreviews();
   showToast('✕', 'Preview room deleted.');
 }
@@ -1461,6 +1503,7 @@ async function removeClientAccess(id=currentShareId){
     batch.update(api.doc(db,'previews',id),{clientUid:'',published:false});
     batch.delete(api.doc(db,'previewInvites',id));
     await batch.commit();
+    void window.studioActivityLog?.record('client_access_removed');
     closeModal('sharePreviewModal');
     await renderPreviews();
     showToast('OK','Client access removed. You can invite a different client.');
@@ -1546,16 +1589,32 @@ function esc(s) {
 // Shared bookings load only after the owner check or explicit navigation.
 
 // ─── MOBILE SIDEBAR ──────────────────────────────────────
+const mobileMenu = window.matchMedia('(max-width:860px)');
 function toggleSidebar(force, restoreFocus=false) {
   const menu=document.getElementById('sidebar'), trigger=document.getElementById('menuToggle');
-  const opened=menu.classList.toggle('open',typeof force==='boolean'?force:!menu.classList.contains('open'));
+  if(!studioUser || menu.hidden)return;
+  const opened=mobileMenu.matches && (typeof force==='boolean'?force:!menu.classList.contains('open'));
+  menu.classList.toggle('open',opened);
   trigger.setAttribute('aria-expanded',String(opened));
+  trigger.setAttribute('aria-label',opened?'Close creator menu':'Open creator menu');
   document.getElementById('sidebarShade').hidden=!opened;
+  document.getElementById('mainContent').inert=opened;
+  document.body.classList.toggle('creator-menu-open',opened);
   if(opened)document.getElementById('sidebarClose').focus();
   else if(restoreFocus)trigger.focus();
 }
+mobileMenu.addEventListener('change',()=>toggleSidebar(false));
 document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&document.getElementById('sidebar').classList.contains('open'))toggleSidebar(false,true);
+  const menu=document.getElementById('sidebar');
+  if(!menu.classList.contains('open'))return;
+  if(event.key==='Escape'){toggleSidebar(false,true);return;}
+  if(event.key==='Tab'){
+    const controls=[...menu.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')].filter(el=>el.getClientRects().length);
+    const first=controls[0],last=controls.at(-1);
+    if(!first)return;
+    if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+  }
 });
 
 document.querySelectorAll('.modal-overlay').forEach(m => {
@@ -1573,11 +1632,11 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 
   window.__firestoreDb  = getFirestore(app);
   window.__firestoreAPI = { collection, doc, getDocs, getDoc, getDocFromServer, setDoc, deleteDoc, updateDoc, query, orderBy, limit, getDocsFromServer, runTransaction, serverTimestamp, writeBatch, onSnapshot };
-  window.studioLogout=async()=>{projectUnsubscribe?.();await signOut(); location.replace('creator-login.html');};
+  window.studioLogout=async()=>{projectUnsubscribe?.();window.studioActivity?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();await signOut(); location.replace('creator-login.html');};
   let returningToLogin = false;
   observe(async user=>{
     if (returningToLogin) return;
-    if (!user) { location.replace('creator-login.html?reason=sign-in-required'); return; }
+    if (!user) { window.studioActivity?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();location.replace('creator-login.html?reason=sign-in-required'); return; }
     try {
       if (await isAdmin(user)) { window.enterStudio(user); return; }
     } catch {
@@ -1585,6 +1644,7 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
       return;
     }
     returningToLogin = true;
+    window.studioActivity?.reset();window.studioActivityLog?.reset();window.studioStandaloneBilling?.clear?.();
     await signOut().catch(() => {});
     location.replace('creator-login.html?reason=creator-access');
   });
@@ -1592,8 +1652,8 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 <script defer src="quote-jspdf-4.2.1.js"></script>
 <script defer src="studio-quotation-pdf.js"></script>
 <script defer src="studio-client-invites.js"></script><script defer src="studio-tracker-milestones.js"></script><script defer src="studio-booking-handoff.js"></script><script defer src="studio-homepage-progress.js"></script>
-<script defer src="studio-quotations.js"></script><script defer src="package-builder.js?v=3"></script><script defer src="studio-pricing.js"></script>
+<script defer src="studio-quotations.js?v=20261224-1"></script><script defer src="package-builder.js?v=3"></script><script defer src="studio-pricing.js"></script>
 <script defer src="creator-install.js"></script>
-<script defer src="studio-billing-pdf.js"></script><script defer src="studio-billing.js"></script>
+<script defer src="studio-billing-pdf.js?v=20261224-1"></script><script defer src="studio-billing.js?v=20261224-1"></script><script defer src="studio-billing-standalone.js?v=20261224-1"></script>
 </body>
 </html>
