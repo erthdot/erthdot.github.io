@@ -1,9 +1,13 @@
+import {handle as privatePreview} from "./server/private-preview-worker.mjs";
 import {ProjectBoard} from "./board.js";
 export {ProjectBoard};
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/private-previews/")) {
+      return privatePreview(request,env);
+    }
     if (url.pathname === "/api/careanne") {
       // The shared CareAnne checklist now lives in the Firebase-authenticated
       // Client Space. Do not reactivate the separate legacy board or accept
