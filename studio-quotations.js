@@ -112,6 +112,7 @@
         if((before.exists()?before.data().revision:0)!==expected || (before.exists()!==Boolean(current)))throw Error('quote-conflict');
         const now=new Date().toISOString();
         const value={...q,schema:1,currency:'ZMW',revision:expected+1,createdAt:before.exists()?before.data().createdAt:now,updatedAt:now};
+        if(before.exists()&&before.data().billing)value.billing=before.data().billing;
         txn.set(ref,value); return value;
       });
       current={id:ref.id,revision:record.revision};saved=record;dirty=false;

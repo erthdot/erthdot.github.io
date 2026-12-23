@@ -338,6 +338,7 @@
     <li><a href="#bookings" onclick="event.preventDefault();showPage('bookings')" id="nav-bookings"><span class="nav-icon">📅</span> Bookings <span class="nav-badge" id="badge-bookings" hidden>0</span></a></li>
     <li><a href="#pricing" onclick="event.preventDefault();showPage('pricing')" id="nav-pricing">Price List</a></li><li><a href="#home-progress" onclick="event.preventDefault();showPage('home-progress')" id="nav-home-progress">Homepage Progress</a></li>
 <li><a href="#quotations" onclick="event.preventDefault();showPage('quotations')" id="nav-quotations">Quotations</a></li>
+<li><a href="#billing" onclick="event.preventDefault();showPage('billing')" id="nav-billing"><span class="nav-icon">▤</span> Invoices &amp; Receipts</a></li>
   </ul>
 
   <div class="sidebar-section-label">Tools</div>
@@ -459,6 +460,14 @@
         </div>
       </div>
     </div>
+
+    <section class="page" id="page-billing" aria-label="Invoices and receipts"><div class="panel"><div class="panel-header"><div class="panel-title">Invoices &amp; Receipts</div><button id="billRefresh" class="btn-sm btn-outline" type="button">Refresh</button></div><div class="panel-body" id="billWorkspace" style="padding:18px 24px;display:grid;gap:16px;max-width:850px;">
+    <p style="color:var(--text-muted)">Create a branded invoice draft from a saved quotation, then record payments actually received and download payment acknowledgements. Records are private and live across your devices. <strong>This is not a tax invoice or fiscal receipt issuing system.</strong> Use <a href="https://www.zra.org.zm/smart-invoice-registration-guide/" target="_blank" rel="noopener noreferrer">ZRA Smart Invoice</a> for official fiscal documents.</p>
+    <label class="form-label">Select saved quotation<select id="billQuote" class="form-select"><option value="">— Select a saved quotation —</option></select></label><p id="billStatus" role="status" aria-live="polite"></p>
+    <div id="billDetails" hidden><div id="billSummary" style="display:grid;gap:8px;padding:14px;background:var(--off-black);border-radius:8px"></div>
+    <h3 style="margin:18px 0 10px">Invoice draft</h3><div class="quote-grid"><label>Due date<input id="billDue" type="date" class="form-input"></label><label>Official Smart Invoice reference (if already issued)<input id="billSmartRef" class="form-input" maxlength="100"></label></div><div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><button id="billDraftButton" type="button" class="btn-sm btn-green">Save or refresh invoice draft</button><button id="billInvoicePdf" type="button" class="btn-sm btn-outline" hidden>Download branded invoice draft</button></div>
+    <h3 style="margin:20px 0 10px">Record actual payment received</h3><form id="billPaymentForm" hidden style="display:grid;gap:12px"><div class="quote-grid"><label>Amount received (ZMW)<input id="billAmount" class="form-input" inputmode="decimal" required maxlength="11"></label><label>Date received<input id="billPaidDate" type="date" class="form-input" required></label><label>Payment method<select id="billMethod" class="form-select"><option>Mobile money</option><option>Bank transfer</option><option>Cash</option><option>Other</option></select></label><label>Payment reference or cash record<input id="billPaymentRef" class="form-input" maxlength="120" required></label><label>Official fiscal receipt reference (optional)<input id="billOfficialReceipt" class="form-input" maxlength="100"></label></div><label style="display:flex;gap:8px;align-items:center"><input id="billConfirmed" type="checkbox" required> I confirm this payment was actually received.</label><button type="submit" class="btn-sm btn-green">Record received payment</button></form>
+    <h3 style="margin:20px 0 10px">Receipts / payment acknowledgements</h3><div id="billPayments" style="display:grid;gap:12px"></div></div></div></div></section>
 
     <!-- ═══ BOOKINGS PAGE ═══ -->
 
@@ -815,7 +824,7 @@ async function refreshProjects(showFeedback=false){
 }
 
 // ─── PAGES ───────────────────────────────────────────────
-const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', quotations:'Quotations', pricing:'Price List', 'home-progress':'Homepage Progress', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
+const pageTitles = { overview:'Overview', projects:'Projects', bookings:'Bookings', quotations:'Quotations', billing:'Invoices & Receipts', pricing:'Price List', 'home-progress':'Homepage Progress', editor:'Project Editor', notifications:'Notifications', links:'Tracker Links', previews:'Client Previews', account:'Account & Password' };
 
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -835,6 +844,7 @@ function showPage(name) {
   if (name === 'pricing' && studioUser) window.studioPricing?.open(_db(),window.__firestoreAPI);
   if (name === 'home-progress' && studioUser) window.homepageProgress?.open(_db(),window.__firestoreAPI);
   if (name === 'quotations' && studioUser) window.quoteDesk?.open(_db(),window.__firestoreAPI);
+  if (name === 'billing' && studioUser) window.studioBilling?.open(_db(),window.__firestoreAPI);
 }
 
 function populateAccountPage() {
@@ -1555,5 +1565,6 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
 <script defer src="studio-client-invites.js"></script><script defer src="studio-tracker-milestones.js"></script><script defer src="studio-booking-handoff.js"></script><script defer src="studio-homepage-progress.js"></script>
 <script defer src="studio-quotations.js"></script><script defer src="package-builder.js?v=3"></script><script defer src="studio-pricing.js"></script>
 <script defer src="creator-install.js"></script>
+<script defer src="studio-billing-pdf.js"></script><script defer src="studio-billing.js"></script>
 </body>
 </html>

@@ -99,7 +99,7 @@
     let raw='';for(let i=0;i<bytes.length;i+=8192)raw+=String.fromCharCode(...bytes.subarray(i,i+8192));
     return btoa(raw);
   };
-  const assetPaths=['quote-lato-regular.ttf','quote-lato-bold.ttf','quote-erthdot-logo.png'];
+  const assetPaths=['quote-lato-regular.ttf','quote-lato-bold.ttf','/brand-assets/erthdot-stamp-colour.png'];
   function assets(){
     return cached ||= Promise.all(assetPaths.map(readBytes)).then(([regular,bold,logo])=>({regular,bold,logo:'data:image/png;base64,'+logo})).catch(e=>{cached=null;throw e;});
   }
@@ -109,7 +109,7 @@
   function append(parent,tag,t){const e=el(tag,t);parent.append(e);return e;}
   function render(q,id){
     const box=$('qPdfPaper');box.replaceChildren();
-    const brand=append(box,'header');const image=append(brand,'img');image.src='quote-erthdot-logo.png';image.alt='';
+    const brand=append(box,'header');const image=append(brand,'img');image.src='/brand-assets/erthdot-stamp-colour.png';image.alt='';
     const info=append(brand,'div');append(info,'strong','ERTHDOT DESIGN');append(info,'small','Lusaka, Zambia  /  Design Studio');
     append(box,'h3','Quotation '+number(id));
     if(stamp(q))append(box,'p',stamp(q)).className='q-pdf-stamp';
