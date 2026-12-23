@@ -916,8 +916,8 @@ body .compact-footer .footer-brand{grid-column:1/-1}
 body .compact-footer .footer-bottom{flex-wrap:wrap}
 }
 </style>
-<link rel="stylesheet" href="/section-share.css?v=1">
-<script defer src="/section-share.js?v=1"></script>
+<link rel="stylesheet" href="/section-share.css?v=2">
+<script defer src="/section-share.js?v=2"></script>
 <style id="public-reliability-polish">
 body .reveal,body .reveal-left,body .reveal-right{opacity:1!important;transform:none!important}
 body .hero{background:radial-gradient(ellipse at 75% 15%,rgba(34,160,96,.12),transparent 58%),var(--black)}
@@ -950,6 +950,63 @@ html[data-theme="light"] #home .hero-motion-layer:after{opacity:.77}
 @media(prefers-reduced-motion:reduce){#home .hero-motion-toggle,#home .hero-tilt-toggle{display:none}#home .hero-eyebrow,#home .hero-title,#home .hero-sub,#home .hero-actions,#home .hero-stats{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 <script defer src="/hero-atmosphere.js?v=20261223-2"></script>
+
+<style id="mobile-spacing-restored">
+@media(max-width:760px){
+ body{--mobile-gutter:clamp(18px,5.2vw,26px)}
+ body section:not(.hero):not(.shop-header){padding-inline:var(--mobile-gutter)}
+ body section .section-inner{min-width:0;max-width:100%;box-sizing:border-box}
+ body .section-title,body .section-sub,body .shop-section-head h2,body .shop-header h1,body .shop-header p,body .shop-banner-copy,body .svc-card,body .ala-card{text-align:left;word-break:normal;overflow-wrap:break-word}
+ body .section-label{line-height:1.5;letter-spacing:.025em}
+ body .section-sub,body .shop-header p{line-height:1.65}
+ body .compact-footer{padding-inline:var(--mobile-gutter);box-sizing:border-box}
+ body .compact-footer .footer-top>*,body .compact-footer .footer-bottom>*{min-width:0}
+ body .resource-link-grid a{padding:16px 18px;line-height:1.55}
+ body .resource-link-grid{gap:12px}
+ body .portfolio-controls{gap:10px}
+ body .portfolio-track{max-width:100%;padding-bottom:14px;scrollbar-width:thin}
+ body .portfolio-card{flex-basis:min(82%,360px);min-width:0;max-width:100%}
+}
+@media(max-width:360px){
+ body #mainNav{padding-inline:12px;gap:5px}
+ body #mainNav .nav-logo{gap:5px}
+ body #mainNav .nav-logo img{width:27px;height:27px}
+ body #mainNav .nav-brand{font-size:15px;letter-spacing:.04em}
+ body #mainNav .nav-right{gap:5px}
+ body #mainNav .nav-cta{padding:8px 9px;font-size:.75rem}
+ body #mainNav .hamburger{width:32px;padding:5px}
+}
+</style>
+<style id="home-mobile-spacing">
+/* Keep the gallery aligned with the same exterior grid as the rest of the page. */
+body #gallery{padding-inline:clamp(20px,5vw,72px)}
+@media(max-width:760px){
+ body #gallery{padding-inline:var(--mobile-gutter)}
+ body #home.hero{padding-inline:var(--mobile-gutter);box-sizing:border-box}
+ body #home .hero-inner{max-width:100%;min-width:0}
+ body #home .hero-title{text-align:left;word-break:normal;overflow-wrap:normal;font-size:clamp(29px,10vw,65px)}
+ body #home .hero-final-line{white-space:nowrap;max-width:100%}
+ body #home .hero-sub{margin-right:0;max-width:100%;text-align:left}
+ body #home .hero-stats{gap:20px 16px}
+ body #home .hero-stats>div{min-width:0}
+ body #home .hero-stats .stat-label{text-align:left;line-height:1.5}
+ body #services .svc-hub-grid{grid-template-columns:minmax(0,1fr);gap:20px}
+ body #services .svc-hub-card,body #services .svc-hub-card.img-left{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;border-radius:14px;overflow:hidden}
+ body #services .svc-hub-card .svc-hub-visual{aspect-ratio:4/3;min-width:0}
+ body #services .svc-hub-card .svc-hub-copy{padding:clamp(20px,6vw,26px);min-width:0;align-items:flex-start;text-align:left}
+ body #services .svc-hub-name{font-size:clamp(1.4rem,6vw,1.8rem);line-height:1.25;margin-bottom:12px;word-break:normal}
+ body #services .svc-hub-desc{font-size:1rem;line-height:1.6;margin-bottom:20px;max-width:100%}
+ body #services .svc-hub-from{font-size:.9375rem;line-height:1.5;margin-bottom:18px;max-width:100%}
+ body #services .svc-hub-cta{line-height:1.35;max-width:100%;min-height:44px;justify-content:center;white-space:normal;text-align:left}
+ body #tracker .tracker-section{gap:22px}
+ body #tracker .tracker-section>div{min-width:0;max-width:100%}
+ body #tracker .tracker-lookup{padding:22px}
+ body #tracker input{max-width:100%;width:100%;box-sizing:border-box}
+ body .sales-quote-inner{gap:20px;min-width:0}
+ body .sales-quote-actions{width:100%;min-width:0}
+ body .sales-quote-actions a{max-width:100%;white-space:normal}
+}
+</style>
 </head>
 <body class="page-enter">
 
