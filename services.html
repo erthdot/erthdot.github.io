@@ -1017,8 +1017,8 @@ body .compact-footer .footer-brand{grid-column:1/-1}
 body .compact-footer .footer-bottom{flex-wrap:wrap}
 }
 </style>
-<link rel="stylesheet" href="/section-share.css?v=1">
-<script defer src="/section-share.js?v=1"></script>
+<link rel="stylesheet" href="/section-share.css?v=2">
+<script defer src="/section-share.js?v=2"></script>
 <style id="public-reliability-polish">
 body .reveal,body .reveal-left,body .reveal-right{opacity:1!important;transform:none!important}
 body .hero{background:radial-gradient(ellipse at 75% 15%,rgba(34,160,96,.12),transparent 58%),var(--black)}
@@ -1030,7 +1030,69 @@ body .mobile-menu a[href="creator-login.html"]{font-size:.875rem;font-weight:500
 body a:focus-visible,body button:focus-visible{outline:2px solid var(--green-light);outline-offset:3px}
 @media(max-width:480px){body .hero-stats{gap:16px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}body .hero-stats .stat-num{font-size:16px}body .hero-stats .stat-label{font-size:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
-</style></head>
+</style>
+<style id="mobile-spacing-restored">
+@media(max-width:760px){
+ body{--mobile-gutter:clamp(18px,5.2vw,26px)}
+ body section:not(.hero):not(.shop-header){padding-inline:var(--mobile-gutter)}
+ body section .section-inner{min-width:0;max-width:100%;box-sizing:border-box}
+ body .section-title,body .section-sub,body .shop-section-head h2,body .shop-header h1,body .shop-header p,body .shop-banner-copy,body .svc-card,body .ala-card{text-align:left;word-break:normal;overflow-wrap:break-word}
+ body .section-label{line-height:1.5;letter-spacing:.025em}
+ body .section-sub,body .shop-header p{line-height:1.65}
+ body .compact-footer{padding-inline:var(--mobile-gutter);box-sizing:border-box}
+ body .compact-footer .footer-top>*,body .compact-footer .footer-bottom>*{min-width:0}
+ body .resource-link-grid a{padding:16px 18px;line-height:1.55}
+ body .resource-link-grid{gap:12px}
+ body .portfolio-controls{gap:10px}
+ body .portfolio-track{max-width:100%;padding-bottom:14px;scrollbar-width:thin}
+ body .portfolio-card{flex-basis:min(82%,360px);min-width:0;max-width:100%}
+}
+@media(max-width:360px){
+ body #mainNav{padding-inline:12px;gap:5px}
+ body #mainNav .nav-logo{gap:5px}
+ body #mainNav .nav-logo img{width:27px;height:27px}
+ body #mainNav .nav-brand{font-size:15px;letter-spacing:.04em}
+ body #mainNav .nav-right{gap:5px}
+ body #mainNav .nav-cta{padding:8px 9px;font-size:.75rem}
+ body #mainNav .hamburger{width:32px;padding:5px}
+}
+</style>
+<style id="service-mobile-spacing">
+@media(max-width:900px){
+ body .services-grid{gap:18px}
+ body .ala-grid{gap:16px}
+}
+@media(max-width:760px){
+ body .shop-header{padding:104px var(--mobile-gutter) 36px}
+ body .shop-section{padding:38px var(--mobile-gutter) 46px}
+ body .shop-jumpnav{gap:10px;margin-top:24px}
+ body .shop-jumpnav a{min-height:48px;padding:11px 9px;line-height:1.35;text-align:center;overflow-wrap:break-word}
+ body .shop-banner,body .shop-banner.img-left{margin-bottom:24px;border-radius:14px;min-width:0;max-width:100%}
+ body .shop-banner .shop-banner-visual,body .shop-banner.img-left .shop-banner-visual{aspect-ratio:4/3}
+ body .shop-banner .shop-banner-copy{padding:clamp(20px,6vw,26px);min-width:0;max-width:100%;justify-content:flex-start}
+ body .shop-banner h2{font-size:clamp(1.4rem,5.9vw,1.75rem);line-height:1.25}
+ body .shop-banner p{font-size:1rem;line-height:1.65;margin:0}
+ body .services-grid{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+ body .svc-card{padding:clamp(19px,5.6vw,25px);border-radius:14px;box-sizing:border-box}
+ body .svc-card .svc-name{font-size:1.2rem;line-height:1.3}
+ body .svc-card .bestseller{margin:0 0 12px}
+ body .svc-desc{font-size:1rem;line-height:1.65;margin-bottom:22px}
+ body .svc-list{padding-inline-start:1.12em;margin-bottom:10px}
+ body .svc-list li{font-size:.97rem;line-height:1.65;margin-bottom:9px}
+ body .svc-tagline{font-size:.9375rem;line-height:1.55;display:block}
+ body .svc-action-row{display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:14px;padding-top:17px}
+ body .svc-card .svc-price{flex:0 0 auto;min-width:0;font-size:1.4rem;line-height:1.3}
+ body .svc-card .svc-btn{flex:0 0 auto;width:100%;min-width:0;min-height:48px;text-align:center;font-size:.9375rem;padding:13px 15px;white-space:normal;line-height:1.4}
+ body .ala-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ body .ala-card{padding:20px;border-radius:12px}
+ body .ala-card .ala-name{font-size:1.1rem;line-height:1.35}
+ body .ala-card .ala-desc{font-size:.9375rem;line-height:1.6;margin-bottom:12px}
+ body .ala-card .ala-enquire{display:flex;width:100%;min-height:44px;align-items:center;justify-content:center;padding:12px;text-align:center;white-space:normal}
+ body .ala-card .ala-price{margin-bottom:12px}
+ body .shop-note{font-size:.9375rem;line-height:1.65;overflow-wrap:break-word}
+}
+</style>
+</head>
 <body class="page-enter">
 
 <button id="themeToggle" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">

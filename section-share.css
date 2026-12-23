@@ -31,3 +31,22 @@ body .erd-share-dialog h2{color:#173725}
 body .erd-share-dialog textarea{color:#173725;background:#fff;border:1px solid #bfcec1;border-radius:8px}
 body .erd-share-dialog .erd-share-actions button,body .erd-share-dialog .erd-share-whatsapp{font-size:.9375rem;min-height:44px}
 @media(max-width:600px){body .erd-share-dialog{padding:16px}body .erd-share-actions{display:grid;grid-template-columns:1fr 1fr}body .erd-share-actions button,body .erd-share-actions a{justify-content:center;text-align:center;padding:8px;line-height:1.35}body .erd-share-preview{width:min(100%,194px)}}
+
+/* Title and share button now use a genuine aligned row rather than an
+   absolutely positioned action which squeezed long titles and descriptions. */
+body .erd-share-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;min-width:0;max-width:100%;margin:0 0 12px}
+body .erd-share-title-row>.svc-name,body .erd-share-title-row>.ala-name,body .erd-share-title-row>h2{flex:1 1 auto;min-width:0;min-height:0!important;max-width:100%;padding:0!important;margin:0!important;line-height:1.25;overflow-wrap:break-word;word-break:normal;text-align:left}
+body .erd-share-title-row>button.erd-share-button{position:static;flex:0 0 42px;width:42px;height:42px;margin:0;align-self:flex-start;box-sizing:border-box}
+body .shop-banner-copy .erd-share-title-row{align-items:center}
+body .section-inner>.erd-share-title-row{margin-bottom:12px;align-items:center}
+@media(max-width:600px){
+ body .erd-share-title-row{gap:10px;margin-bottom:14px}
+ body .erd-share-title-row>button.erd-share-button{flex-basis:40px;width:40px;height:40px}
+ body .erd-share-title-row>.svc-name,body .erd-share-title-row>.ala-name{align-self:center}
+ body .section-inner>.erd-share-title-row{align-items:flex-start}
+}
+
+body .erd-format-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 16px;color:#173725;font-weight:600;font-size:.9375rem}
+body .erd-format-row select{min-height:42px;max-width:100%;border:1px solid #bfcec1;background:#fff;color:#173725;border-radius:8px;padding:8px 11px;font:inherit}
+body .erd-share-preview{width:min(100%,300px);max-height:38vh;object-fit:contain}
+@media(max-width:600px){body .erd-share-preview{width:min(100%,260px);max-height:34vh}}
