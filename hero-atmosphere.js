@@ -14,6 +14,11 @@
     x:(random()-.5)*4.6,y:(random()-.5)*3.2,z:(random()-.5)*3,
     size:.55+Math.pow(random(),1.8)*4.2,alpha:.20+random()*.58,phase:random()*TAU
   }));
+  // Sampled from the real Erthdot stamp's opaque pixels, not an invented shape.
+  const logoCoordinates=Uint8Array.from(atob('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'),c=>c.charCodeAt(0));
+  const logoImages={dark:new Image(),light:new Image()};
+  logoImages.dark.src='/hero-logo-white.png';logoImages.light.src='/hero-logo-colour.png';
+  const smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t);};
   function ring(major,minor,uCount,vCount){
     const lines=[],point=(u,v)=>({x:(major+minor*Math.cos(v))*Math.cos(u),y:(major+minor*Math.cos(v))*Math.sin(u),z:minor*Math.sin(v)});
     // Smooth concentric curves, with just a few curved meridians, avoid a boxy wireframe.
@@ -47,8 +52,15 @@
     ctx.clearRect(0,0,width,height);
     light=document.documentElement.getAttribute('data-theme')==='light';
     const mobile=phone(),intro=Math.exp(-elapsed/1.10);
+    const dissolve=reduced.matches?1:smooth((elapsed-.22)/1.50);
+    const logoFade=reduced.matches?0:1-smooth((elapsed-.14)/.64);
     const scale=Math.min(width*(mobile?.61:.38),height*.56)*(1+.18*intro);
     const cx=width*(mobile?.68:.76),cy=height*(mobile?.43:.45);
+    const logoSize=Math.min(width*(mobile?.39:.22),height*.42,mobile?190:255);
+    const logoImage=logoImages[light?'light':'dark'];
+    const logoLoaded=logoImage.complete&&logoImage.naturalWidth>0;
+    if(dissolve<1)canvas.style.filter='blur('+(dissolve*(mobile?2:1.4)).toFixed(2)+'px)';
+    else if(canvas.style.filter)canvas.style.removeProperty('filter');
     // Treat gesture/tilt as a camera movement. A near particle moves more in
     // the opposite direction than a far one, like looking through a window.
     const project=(p,weight=1)=>{
@@ -74,20 +86,29 @@
           if(line.minor!==minor)continue;
           line.points.forEach((point,i)=>{const p=project(transform(point),.48);if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);});
         }
-        ctx.lineWidth=minor?.75:1.3;ctx.strokeStyle='rgba('+rgb+','+(r.alpha*(minor?.36:1))+')';ctx.stroke();
+        ctx.lineWidth=minor?.75:1.3;ctx.strokeStyle='rgba('+rgb+','+(r.alpha*(minor?.36:1)*dissolve)+')';ctx.stroke();
       }
     }
     const transform=rotation(angle*.15-driftY*.16,angle*.42-driftX*.20,angle*.30);
     const dot=sprites[light?'light':'dark'];
     for(let i=0;i<(mobile?380:particles.length);i++){
       const particle=particles[i],p=project(transform(particle));
-      const r=particle.size*p[2]*(mobile?.9:1.12)*2.2*(.72+.75*p[3]);
-      const alpha=clamp(particle.alpha*(light?.64:1)*(.78+.22*Math.sin(elapsed*.9+particle.phase))*(.60+.45*p[3]),0,1);
+      if(dissolve<1){
+        const lx=(logoCoordinates[i*2]/255-.5)*logoSize;
+        const ly=(logoCoordinates[i*2+1]/255-.5)*logoSize;
+        const plume=Math.sin(Math.PI*dissolve)*.09*logoSize;
+        p[0]=cx+lx+(p[0]-cx-lx)*dissolve+Math.cos(particle.phase)*plume;
+        p[1]=cy+ly+(p[1]-cy-ly)*dissolve+Math.sin(particle.phase)*plume;
+      }
+      const orbitRadius=particle.size*p[2]*(mobile?.9:1.12)*2.2*(.72+.75*p[3]);
+      const r=(logoSize*.013)*(1-dissolve)+orbitRadius*dissolve;
+      const alpha=clamp((logoLoaded?1-logoFade*.85:1)*particle.alpha*(light?.64:1)*(.78+.22*Math.sin(elapsed*.9+particle.phase))*(.60+.45*p[3]),0,1);
       if(p[0]<-12||p[0]>width+12||p[1]<-12||p[1]>height+12)continue;
       if(dot){ctx.globalAlpha=alpha;ctx.drawImage(dot,p[0]-r,p[1]-r,r*2,r*2);}
       else{ctx.fillStyle='rgba('+rgb+','+alpha.toFixed(3)+')';ctx.beginPath();ctx.arc(p[0],p[1],r*.30,0,TAU);ctx.fill();}
     }
     ctx.globalAlpha=1;
+    if(logoLoaded&&logoFade>0){ctx.globalAlpha=logoFade*.87;ctx.drawImage(logoImage,cx-logoSize/2,cy-logoSize/2,logoSize,logoSize);ctx.globalAlpha=1;}
   }
   function announce(message){
     if(!status||!phone()||reduced.matches||paused||document.hidden)return;
