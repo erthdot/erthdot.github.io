@@ -31,7 +31,8 @@ async function notify(endpoint,keys){
   return res.status
 }
 export class ProjectBoard{
-  constructor(ctx){
+  constructor(ctx,env={}){
+    this.env=env
     this.ctx=ctx
     this.sql=ctx.storage.sql
     this.sql.exec('CREATE TABLE IF NOT EXISTS board (id INTEGER PRIMARY KEY, json TEXT)')
@@ -56,6 +57,35 @@ export class ProjectBoard{
     if([404,410].includes(status))s.subs=s.subs.filter(x=>x!==found)
     else found.failed=status<200||status>=300
     this.save(s)
+  }
+  // Set CAREANNE_WA as a Worker secret only after both participants opt in.
+  // Template: CareAnne · {{1}} completed “{{2}}”. {{3}} of {{4}} tasks done.
+  // Great teamwork! Check the next step at https://erthdot.com/careanne
+  whatsapp(){
+    try{
+      const c=JSON.parse(this.env.CAREANNE_WA)
+      if(!c.token||!/^v\d+\.\d+$/.test(c.version)||!/^\d+$/.test(c.sender)||
+         !c.template||!c.language||!Array.isArray(c.numbers)||c.numbers.length!==2||
+         new Set(c.numbers).size!==2||!c.numbers.every(n=>typeof n==='string'&&/^[1-9]\d{7,14}$/.test(n)))return
+      return c
+    }catch{}
+  }
+  async sendWhatsApp(config,event,all,count){
+    const parameters=[event.name,all[event.id],count,all.length].map(value=>({type:'text',text:String(value).replace(/\s+/g,' ').trim()}))
+    const results=await Promise.allSettled(config.numbers.map(async to=>{
+      const response=await fetch('https://graph.facebook.com/'+config.version+'/'+config.sender+'/messages',{
+        method:'POST',redirect:'error',signal:AbortSignal.timeout(10000),
+        headers:{Authorization:'Bearer '+config.token,'Content-Type':'application/json'},
+        body:JSON.stringify({messaging_product:'whatsapp',to,type:'template',
+          template:{name:config.template,language:{code:config.language},components:[{type:'body',parameters}]}})
+      })
+      return response.ok&&!!(await response.json()).messages?.[0]?.id
+    }))
+    const latest=this.read()
+    if(latest.wa?.seq===event.seq){
+      latest.wa.status=results.every(r=>r.value)?'Both messages accepted by WhatsApp.':'WhatsApp did not confirm both messages.'
+      this.save(latest)
+    }
   }
   async fetch(req){
     const reply=(body,status=200,cookie)=>Response.json(body,{status,headers:{'Cache-Control':'no-store',...(cookie?{'Set-Cookie':'__Host-careanne='+cookie+'; Secure; HttpOnly; Path=/; SameSite=Strict; Max-Age=31536000'}:{})}})
@@ -86,7 +116,10 @@ export class ProjectBoard{
         const event={id,done,name,at:Date.now(),seq:(s.events[0]?.seq||0)+1}
         s.tasks[id]=event
         s.events=[event,...s.events].slice(0,200)
+        const config=done&&this.whatsapp()
+        if(config)s.wa={seq:event.seq,status:"Sending completion messages…"}
         this.save(s)
+        if(config)this.ctx.waitUntil(this.sendWhatsApp(config,event,data.flatMap(g=>g[2]),Object.values(s.tasks).filter(t=>t.done).length))
         for(const sub of s.subs)this.ctx.waitUntil(this.send(sub,s.keys))
       }
     }else if(op==='subscribe'){
@@ -96,7 +129,7 @@ export class ProjectBoard{
       s.subs.push({name,endpoint})
       this.save(s)
     }else if(op!=='state')return reply({},400)
-    return reply({name,data,events:s.events,tasks:s.tasks,key:s.keys.publicKey,
+    return reply({wa:this.whatsapp()?(s.wa?.status||"Completion messages enabled for both members."):"WhatsApp is not connected yet.",name,data,events:s.events,tasks:s.tasks,key:s.keys.publicKey,
       active:[...new Set(s.subs.filter(x=>!x.failed).map(x=>x.name))],
       subscribed:s.subs.some(x=>x.name===name&&x.endpoint===endpoint&&!x.failed)},200,token)
   }

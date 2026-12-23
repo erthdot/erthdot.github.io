@@ -31,6 +31,7 @@ summary{cursor:pointer;font-weight:700}details p{border-top:1px solid #dae1dc;pa
 <article><small id="who"></small><div class="row"><h1>CareAnne</h1><strong id="percent"></strong></div>
 <progress max="40" value="0" aria-label="Project completion"></progress><div id="count"></div></article>
 <section class="row" id="alerts"><div><b>Device notifications</b><p id="devices"></p></div><button id="enable">Enable alerts</button></section>
+<section><b>WhatsApp updates</b><p id="wa"></p></section>
 <section><details id="activity"><summary>Recent activity</summary><div id="history"></div></details></section>
 <div class="row"><select id="owner" aria-label="Filter by owner"><option value="">All owners</option><option>Natasha</option><option>Erthdot</option><option>Joint</option></select>
 <select id="status" aria-label="Filter by status"><option value="">All tasks</option><option>Open</option><option>Completed</option></select></div>
@@ -50,6 +51,7 @@ const date=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',ho
 function render(){
  const {name,data,tasks,events,active,subscribed}=state
  const all=data.flatMap(g=>g[2]),total=Object.values(tasks).filter(t=>t.done).length
+ $('#wa').textContent=state.wa||'WhatsApp is not connected yet.'
  $('#who').textContent='SHARED CHECKLIST   /   '+name.toUpperCase()
  $('#percent').textContent=Math.round(100*total/all.length)+'%'
  $('progress').value=total
@@ -102,15 +104,21 @@ async function sync(body={op:'state'}){
      return
    }
    if(res.status===409){$('#msg').textContent='This task changed on another device. Refreshing…';busy=false;return await sync()}
+   if(res.status===405){
+     if(state)render()
+     $('#msg').textContent='The project server is unavailable. Changes cannot be saved.'
+     $('#welcome').textContent='Please try again after Erthdot reconnects the project server.'
+     return
+   }
    if(!res.ok)throw Error()
    const next=await res.json(),seq=next.events[0]?.seq||0
-   const changed=seq!==last||state?.subscribed!==next.subscribed||String(state?.active)!==String(next.active)
+   const changed=state?.wa!==next.wa||seq!==last||state?.subscribed!==next.subscribed||String(state?.active)!==String(next.active)
    state=next
    $('#gate').hidden=true;$('#portal').hidden=false
    if(changed||body.op!=='state')render()
    if(seq!==last&&last>=0){
      const e=state.events[0]
-     $('#msg').textContent=e.name+(e.done?' completed “':' reopened “')+state.data.flatMap(g=>g[2])[e.id]+'”'
+     $('#msg').textContent=e.name+(e.done?' completed “':' reopened “')+state.data.flatMap(g=>g[2])[e.id]+'”'+(e.done?' Great teamwork!':'')
      setTimeout(()=>$('#msg').textContent='',5500)
    }else if($('#msg').textContent.startsWith('Connection'))$('#msg').textContent=''
    last=seq
