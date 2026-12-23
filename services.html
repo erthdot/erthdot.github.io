@@ -892,6 +892,66 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
 <link rel="stylesheet" href="./erthdot-typography.css?v=20261223-3">
 <link rel="stylesheet" href="/public-site-search.css?v=20261223-1">
 <script defer src="/public-site-search.js?v=20261223-1"></script>
+<style id="services-editorial-cleanup">
+/* Keep service photography and category colours. Remove visual noise from rate cards. */
+body .shop-header{padding-bottom:50px}
+body .shop-header p{max-width:44ch}
+body .shop-jumpnav{gap:8px;margin-top:24px}
+body .shop-jumpnav a{justify-content:center;text-align:center;min-height:44px;border-radius:8px;padding:10px 16px;background:transparent;color:var(--text);font-weight:600;letter-spacing:0}
+body .shop-jumpnav a:hover{transform:none;background:var(--dark-card)}
+body .shop-section{padding-block:64px}
+body .shop-banner{min-height:270px;margin-bottom:20px;border-radius:12px}
+body .shop-banner-copy{padding:30px 34px}
+body .shop-banner-badge{font-size:.8125rem;letter-spacing:.02em;margin-bottom:8px}
+body .shop-banner h2{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.15;margin:0 0 10px}
+body .shop-banner p{max-width:42ch;line-height:1.5}
+body .services-grid{background:transparent;gap:14px;border-radius:0;overflow:visible}
+body .svc-card{display:flex;flex-direction:column;min-width:0;position:relative;overflow:visible;background:var(--dark-card);border:1px solid var(--border);border-radius:12px;padding:24px;gap:0}
+body .svc-card::before,body .svc-card::after,body .svc-list li::before{content:none}
+body .svc-card:hover{background:var(--dark-card);border-color:var(--accent,var(--green-light));transform:none}
+body .svc-card .svc-name{font-family:var(--erthdot-body-font);font-size:1.16rem;font-weight:700;line-height:1.25;letter-spacing:-.025em;margin:0 0 14px;overflow-wrap:break-word}
+body .svc-card .bestseller{position:static;align-self:flex-start;margin:0 0 10px;padding:3px 8px;border:1px solid var(--border);background:transparent;color:var(--text);border-radius:5px;font-size:.8125rem;letter-spacing:0;font-weight:600;text-transform:none}
+body .svc-desc{font-size:.9375rem;line-height:1.6;margin:0 0 20px;color:var(--text-muted)}
+body .svc-list{list-style:disc;display:block;margin:0 0 7px;padding-inline-start:1.03rem}
+body .svc-list li{font-size:.9375rem;line-height:1.5;padding:0;margin:0 0 7px}
+body .svc-list li:last-child{margin-bottom:0}
+body .svc-list li::marker{color:var(--text-muted);font-size:.75em}
+body .svc-tagline{font-size:.875rem;color:var(--text-muted);font-style:normal;margin-top:9px}
+body .svc-action-row{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:15px;border-top:1px solid var(--border)}
+body .svc-card .svc-price{color:var(--white);font-size:1.4rem;font-weight:700;line-height:1.2;letter-spacing:-.025em;overflow-wrap:normal}
+body .svc-price small{font-family:var(--erthdot-body-font);font-size:.8125rem;font-weight:500;margin-top:5px;line-height:1.45;letter-spacing:0}
+body .svc-card .svc-btn{width:100%;min-height:42px;margin:0;padding:10px 12px;font-size:.875rem;font-weight:600;letter-spacing:0;border-radius:7px;line-height:1.3}
+body .ala-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+body .ala-card{min-width:0;padding:15px;border-radius:8px;background:transparent}
+body .ala-name{font-weight:700;color:var(--white);line-height:1.35}
+body .ala-desc{line-height:1.5}
+body .ala-price{color:var(--white);font-weight:700}
+@media(max-width:900px){body .shop-section{padding-block:40px}body .services-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}}
+@media(max-width:600px){
+body .shop-header{padding:94px 20px 28px}
+body .shop-crumb{font-size:.875rem;letter-spacing:0;text-transform:none;margin-bottom:13px}
+body .shop-header h1{font-size:clamp(2rem,9vw,2.8rem);margin-bottom:12px}
+body .shop-header p{font-size:1rem;line-height:1.55}
+body .shop-jumpnav{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+body .shop-jumpnav a{justify-content:center;text-align:center;padding:9px 8px;min-height:44px;font-size:.875rem}
+body .shop-section{padding:30px 20px 34px}
+body .shop-banner,body .shop-banner.img-left{margin-bottom:16px;min-height:0}
+body .shop-banner .shop-banner-visual,body .shop-banner.img-left .shop-banner-visual{aspect-ratio:16/10}
+body .shop-banner-copy{padding:18px 20px}
+body .shop-banner-badge{margin-bottom:6px}
+body .shop-banner h2{font-size:1.5rem;line-height:1.2}
+body .shop-banner p{font-size:.9375rem}
+body .svc-card{padding:20px;gap:0}
+body .svc-card .svc-name{font-size:1.125rem;margin-bottom:12px}
+body .svc-card .bestseller{margin-bottom:9px}
+body .svc-desc{margin-bottom:16px}
+body .svc-action-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+body .svc-card .svc-price{flex:1 1 108px;min-width:0;font-size:1.3rem}
+body .svc-card .svc-btn{flex:1 1 122px;width:auto;min-width:0}
+body .ala-grid{grid-template-columns:minmax(0,1fr)}
+body .shop-note{padding:15px;margin-top:16px;font-size:.875rem}
+}
+</style>
 </head>
 <body class="page-enter">
 
@@ -952,13 +1012,12 @@ function toggleTheme(){
 <section class="shop-header">
   <a class="shop-crumb" href="index.html">&larr; Back to Home</a>
   <h1>The <span>Shop.</span></h1>
-  <p>Every package, every rate card, in one clean place. Pick a category, pick a tier, and book straight through &mdash; no long meetings.</p>
-  <p style="font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);margin-top:30px;">Color-coded by category — spot your bundle at a glance</p>
+  <p>Browse our services, compare packages and book the one that fits your business.</p>
   <div class="shop-jumpnav">
-    <a class="cat-logo" href="#logos"><span class="cat-dot"></span>Logo Design</a>
-    <a class="cat-brandkit" href="#brandkits"><span class="cat-dot"></span>Company Brand Kits</a>
-    <a class="cat-social" href="#social"><span class="cat-dot"></span>Social Media Mgmt</a>
-    <a class="cat-web" href="#websites"><span class="cat-dot"></span>Web Building</a>
+    <a class="cat-logo" href="#logos">Logo Design</a>
+    <a class="cat-brandkit" href="#brandkits">Company Brand Kits</a>
+    <a class="cat-social" href="#social">Social Media</a>
+    <a class="cat-web" href="#websites">Web Building</a>
   </div>
 </section>
 
@@ -967,7 +1026,6 @@ function toggleTheme(){
   <div class="section-inner">
     <div class="shop-banner reveal" style="--panel-bg:#EF761B;--panel-fg:#0f0800;--panel-fg-soft:rgba(15,8,0,.62);">
       <div class="shop-banner-copy">
-        <div class="shop-banner-badge">Identity</div>
         <h2>Logo Design</h2>
         <p>From a single mark to a full brand system &mdash; pick the tier that matches where your business is right now.</p>
       </div>
@@ -976,46 +1034,26 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid">
-      <div class="svc-card" onclick="goToBook('logo','Identity Lite','K1,500',1500)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Logo Design</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <div class="svc-name">Identity Lite</div>
+      <div class="svc-card" onclick="goToBook('logo','Identity Lite','K1,500',1500)">
+        <h3 class="svc-name">Identity Lite</h3>
         <div class="svc-desc"><ul class="svc-list"><li>2 primary logo concepts</li><li>High-res PNG/JPG + basic color palette</li><li>2 revisions included</li></ul><span class="svc-tagline">Perfect for individuals and side projects.</span></div>
-        <div class="svc-price">K1,500 <small>USD $76 &middot; Feb 2026</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K1,500</div><button class="svc-btn" type="button" aria-label="Select and book Identity Lite">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('logo','Startup Foundation','K4,000',4000)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Logo Design</div>
-        <div class="bestseller">&#9733; Best Seller</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-        </div>
-        <div class="svc-name">Startup Foundation</div>
+      <div class="svc-card" onclick="goToBook('logo','Startup Foundation','K4,000',4000)">
+        <div class="bestseller">Best Seller</div>
+        <h3 class="svc-name">Startup Foundation</h3>
         <div class="svc-desc"><ul class="svc-list"><li>3 logo concepts + variations</li><li>Vector files (AI/SVG/PDF)</li><li>Company profile + social starter pack</li><li>4 revisions included</li></ul></div>
-        <div class="svc-price">K4,000 <small>USD $200 &middot; Feb 2026</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K4,000</div><button class="svc-btn" type="button" aria-label="Select and book Startup Foundation">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('logo','Corporate Growth Suite','K9,500',9500)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Logo Design</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        </div>
-        <div class="svc-name">Corporate Growth Suite</div>
+      <div class="svc-card" onclick="goToBook('logo','Corporate Growth Suite','K9,500',9500)">
+        <h3 class="svc-name">Corporate Growth Suite</h3>
         <div class="svc-desc"><ul class="svc-list"><li>Multiple premium concepts</li><li>Full stationery: letterhead, email signature, biz card</li><li>Social brand kit + mini style guide</li><li>6 revisions included</li></ul></div>
-        <div class="svc-price">K9,500 <small>USD $486 &middot; Feb 2026</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K9,500</div><button class="svc-btn" type="button" aria-label="Select and book Corporate Growth Suite">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('logo','Elite Executive','K17,500',17500)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Logo Design</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        </div>
-        <div class="svc-name">Elite Executive</div>
+      <div class="svc-card" onclick="goToBook('logo','Elite Executive','K17,500',17500)">
+        <h3 class="svc-name">Elite Executive</h3>
         <div class="svc-desc"><ul class="svc-list"><li>Everything pack — all logo variants</li><li>Full corporate stationery</li><li>Brand bible (15+ pages)</li><li>30 days social media management + basic website</li></ul></div>
-        <div class="svc-price">K17,500+ <small>USD $895+ &middot; Feb 2026</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K17,500+</div><button class="svc-btn" type="button" aria-label="Select and book Elite Executive">Select &amp; Book</button></div>
       </div>
     </div>
   </div>
@@ -1026,7 +1064,6 @@ function toggleTheme(){
   <div class="section-inner">
     <div class="shop-banner img-left reveal" style="--panel-bg:#f4f1ea;--panel-fg:#141410;--panel-fg-soft:rgba(20,20,16,.6);">
       <div class="shop-banner-copy">
-        <div class="shop-banner-badge">Bundles</div>
         <h2>Company Brand Kits</h2>
         <p>Logo, profile and stationery, bundled together at a better rate than buying piece by piece.</p>
       </div>
@@ -1035,56 +1072,31 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid">
-      <div class="svc-card" onclick="goToBook('brandkit','Foundation Kit','K950',950)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Brand Kit</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <div class="svc-name">Foundation Kit</div>
+      <div class="svc-card" onclick="goToBook('brandkit','Foundation Kit','K950',950)">
+        <h3 class="svc-name">Foundation Kit</h3>
         <div class="svc-desc">Essential logo (1 concept) + business card design (front &amp; back). The essential starter.</div>
-        <div class="svc-price">K950 <small>Local price</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K950 </div><button class="svc-btn" type="button" aria-label="Select and book Foundation Kit">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Company Profile','K1,500',1500)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Brand Kit</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-        </div>
-        <div class="svc-name">Company Profile</div>
+      <div class="svc-card" onclick="goToBook('brandkit','Company Profile','K1,500',1500)">
+        <h3 class="svc-name">Company Profile</h3>
         <div class="svc-desc">Professional company profile design (up to 4 pages), print &amp; digital ready. Great for tenders, pitches and partner decks.</div>
-        <div class="svc-price">K1,500 <small>Local price</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K1,500 </div><button class="svc-btn" type="button" aria-label="Select and book Company Profile">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Professional Kit','K1,900',1900)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Brand Kit</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        </div>
-        <div class="svc-name">Professional Kit</div>
+      <div class="svc-card" onclick="goToBook('brandkit','Professional Kit','K1,900',1900)">
+        <h3 class="svc-name">Professional Kit</h3>
         <div class="svc-desc">Company profile design (up to 4 pages) + letterhead design (digital-ready).</div>
-        <div class="svc-price">K1,900 <small>Local price</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K1,900 </div><button class="svc-btn" type="button" aria-label="Select and book Professional Kit">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Identity Kit','K2,300',2300)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Brand Kit</div>
+      <div class="svc-card" onclick="goToBook('brandkit','Identity Kit','K2,300',2300)">
         <div class="bestseller">Popular</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-        </div>
-        <div class="svc-name">Identity Kit</div>
+        <h3 class="svc-name">Identity Kit</h3>
         <div class="svc-desc">Professional logo design + company profile design (up to 4 pages).</div>
-        <div class="svc-price">K2,300 <small>Local price</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K2,300 </div><button class="svc-btn" type="button" aria-label="Select and book Identity Kit">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('brandkit','Full Suite Kit','K3,500',3500)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Brand Kit</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
-        <div class="svc-name">Full Suite Kit</div>
+      <div class="svc-card" onclick="goToBook('brandkit','Full Suite Kit','K3,500',3500)">
+        <h3 class="svc-name">Full Suite Kit</h3>
         <div class="svc-desc">Professional logo + company profile (4 pages) + complete stationery documentation set (letterhead, biz card, invoice, quotation, receipt, envelope &amp; more) &mdash; a larger set than the à la carte Quick-Pack.</div>
-        <div class="svc-price">K3,500 <small>Local price</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K3,500 </div><button class="svc-btn" type="button" aria-label="Select and book Full Suite Kit">Select &amp; Book</button></div>
       </div>
     </div>
     <div style="margin-top:24px;padding:20px;background:var(--dark-card);border:1px solid var(--border);border-radius:8px;">
@@ -1103,7 +1115,6 @@ function toggleTheme(){
   <div class="section-inner">
     <div class="shop-banner reveal" style="--panel-bg:#0c2426;--panel-fg:#ffffff;--panel-fg-soft:rgba(255,255,255,.65);">
       <div class="shop-banner-copy">
-        <div class="shop-banner-badge">Growth</div>
         <h2>Social Media Management</h2>
         <p>Content, scheduling and strategy, run for you month to month. Longer plans save more.</p>
       </div>
@@ -1112,37 +1123,20 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
-      <div class="svc-card" onclick="goToBook('social','Starter Sprint','K5,000',5000)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Social Mgmt</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        </div>
-        <div class="svc-name">Starter Sprint</div>
+      <div class="svc-card" onclick="goToBook('social','Starter Sprint','K5,000',5000)">
+        <h3 class="svc-name">Starter Sprint</h3>
         <div class="svc-desc"><ul class="svc-list"><li>1 month · 12 posts + 2 reels</li><li>Up to 2 platforms</li><li>Audit, content calendar &amp; scheduling</li><li>Monthly analytics</li></ul></div>
-        <div class="svc-price">K5,000 <small>1 month &middot; April 2026</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K5,000 <small>1 month</small></div><button class="svc-btn" type="button" aria-label="Select and book Starter Sprint">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('social','Growth Momentum','K9,400',9400)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Social Mgmt</div>
-        <div class="bestseller">Save K600</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        </div>
-        <div class="svc-name">Growth Momentum</div>
+      <div class="svc-card" onclick="goToBook('social','Growth Momentum','K9,400',9400)">
+        <h3 class="svc-name">Growth Momentum</h3>
         <div class="svc-desc"><ul class="svc-list"><li>2 months · 16 posts + 4 reels + 10 stories</li><li>Up to 3 platforms</li><li>Action plan &amp; brand theme</li><li>Community engagement</li></ul></div>
-        <div class="svc-price">K9,400 <small>2 months &mdash; save K600</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K9,400 <small>2 months &mdash; save K600</small></div><button class="svc-btn" type="button" aria-label="Select and book Growth Momentum">Select &amp; Book</button></div>
       </div>
-      <div class="svc-card" onclick="goToBook('social','Market Authority','K17,000',17000)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Social Mgmt</div>
-        <div class="bestseller">Save K3,000</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        </div>
-        <div class="svc-name">Market Authority</div>
+      <div class="svc-card" onclick="goToBook('social','Market Authority','K17,000',17000)">
+        <h3 class="svc-name">Market Authority</h3>
         <div class="svc-desc"><ul class="svc-list"><li>4 months · 22 posts + 8 reels + 15 stories</li><li>Up to 4 platforms</li><li>Full multi-channel strategy</li><li>Priority design &amp; revisions</li></ul></div>
-        <div class="svc-price">K17,000 <small>4 months &mdash; save K3,000</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K17,000 <small>4 months &mdash; save K3,000</small></div><button class="svc-btn" type="button" aria-label="Select and book Market Authority">Select &amp; Book</button></div>
       </div>
     </div>
     <div class="shop-note"><strong style="color:var(--accent,var(--green-light));">Ad Boosting:</strong> Standard (you pay Meta directly) or Managed Budget (K2,000 advance, we handle distribution). Contact <strong>+260971009632</strong></div>
@@ -1154,7 +1148,6 @@ function toggleTheme(){
   <div class="section-inner">
     <div class="shop-banner img-left reveal" style="--panel-bg:#dcefe9;--panel-fg:#0f2b22;--panel-fg-soft:rgba(15,43,34,.62);">
       <div class="shop-banner-copy">
-        <div class="shop-banner-badge">Web</div>
         <h2>Web Building</h2>
         <p>A live website with your domain and hosting handled from day one. Starts basic, scales with what your business needs.</p>
       </div>
@@ -1163,15 +1156,10 @@ function toggleTheme(){
       </div>
     </div>
     <div class="services-grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));">
-      <div class="svc-card" onclick="goToBook('website','Website Basic','K7,500',7500)" onmousemove="cardGlow(event,this)">
-        <div class="cat-chip"><span class="cat-dot"></span>Web Building</div>
-        <div class="svc-icon">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        </div>
-        <div class="svc-name">Website Basic</div>
+      <div class="svc-card" onclick="goToBook('website','Website Basic','K7,500',7500)">
+        <h3 class="svc-name">Website Basic</h3>
         <div class="svc-desc"><ul class="svc-list"><li>Domain name registration — 1st year included</li><li>1 year of hosting included</li><li>Core pages built &amp; live (home, about, services, contact)</li><li>Mobile-friendly, ready to share</li></ul><span class="svc-tagline">The foundation — everything you need to be live online.</span></div>
-        <div class="svc-price">K7,500 <small>Domain + hosting &middot; 1st year</small></div>
-        <button class="svc-btn">Select &amp; Book &rarr;</button>
+        <div class="svc-action-row"><div class="svc-price">K7,500 <small>Domain + hosting &middot; 1st year</small></div><button class="svc-btn" type="button" aria-label="Select and book Website Basic">Select &amp; Book</button></div>
       </div>
     </div>
     <div class="shop-note"><strong style="color:var(--accent,var(--green-light));">Scales with your needs:</strong> the Basic build covers a standard site — price goes up from there for extras like e-commerce, booking systems, member logins, or more pages. Contact <strong>+260971009632</strong> for a tailored quote.</div>
