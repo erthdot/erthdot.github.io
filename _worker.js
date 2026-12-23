@@ -5,8 +5,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/careanne") {
-      if (request.method !== "POST" || request.headers.get("Origin") !== url.origin || request.headers.get("Content-Type") !== "application/json") return new Response(null,{status:403});
-      return env.BOARD.get(env.BOARD.idFromName("careanne")).fetch(request);
+      // The shared CareAnne checklist now lives in the Firebase-authenticated
+      // Client Space. Do not reactivate the separate legacy board or accept
+      // old invitation tokens; keep the Durable Object class/data intact.
+      return Response.json(
+        { error: "This project now uses Erthdot Client Space.", clientSpace: "https://erthdot.com/client-preview.html" },
+        { status: 410, headers: { "Cache-Control": "no-store" } }
+      );
     }
 
     if (url.pathname === "/client-manifest.json") {
