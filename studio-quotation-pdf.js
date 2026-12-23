@@ -79,7 +79,7 @@
     const count=d.getNumberOfPages();
     for(let i=1;i<=count;i++){
       d.setPage(i);rule(274);face(8,false,muted);
-      text('erthdot@gmail.com  |  +260 971 009 632  |  www.erthdot.com',16,281);
+      text('caleb@erthdot.com  |  +260 971 009 632  |  www.erthdot.com',16,281);
       text(i+' / '+count,194,281,{align:'right'});
     }
     return d;
@@ -124,7 +124,7 @@
     const body=append(table,'tbody');for(const l of q.items){const row=append(body,'tr');for(const v of [l.description,l.quantity,money(l.unitCents),money(l.unitCents*l.quantity)])append(row,'td',v);}
     append(box,'p','Quoted total: ZMW '+money(total(q))).className='q-pdf-total';
     if(q.notes){append(box,'h4','Notes / terms');append(box,'p',q.notes).className='q-pdf-notes';}
-    append(box,'footer','erthdot@gmail.com  ·  +260 971 009 632  ·  www.erthdot.com');
+    append(box,'footer','caleb@erthdot.com  ·  +260 971 009 632  ·  www.erthdot.com');
   }
   function reset(){
     generation++;
