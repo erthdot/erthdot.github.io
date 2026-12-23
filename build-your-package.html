@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Build Your Package | Erthdot</title>
-<link rel="stylesheet" href="./package-builder.css?v=3">
-<script defer src="./package-builder.js?v=3"></script>
+<link rel="stylesheet" href="./package-builder.css?v=4">
+<script defer src="./package-builder.js?v=4"></script>
 <link rel="stylesheet" href="./erthdot-typography.css?v=20261223-3">
 <link rel="stylesheet" href="/public-site-search.css?v=20261223-1">
 <script defer src="/public-site-search.js?v=20261223-1"></script>
@@ -15,7 +15,7 @@
 <main class="frame">
   <div class="intro">
     <p class="eyebrow">DESIGN &amp; PRINT</p><h1>Build your package</h1>
-    <p>Choose a category, then tick the services you need. Prices are shown beside each service and your subtotal updates as you go.</p>
+    <p>Choose a category or view all services. Tick the items you need and watch your estimate update.</p>
   </div>
   <p class="note" id="pricing-status" role="status">Checking current prices...</p><nav id="category-links" class="category-links" aria-label="Service categories"></nav>
   <div class="layout">
@@ -44,5 +44,12 @@
   <div><small id="mobile-count"></small><strong id="mobile-total"></strong></div>
   <a href="#summary-heading">View package</a>
 </div>
+<dialog id="item-share-dialog" aria-labelledby="item-share-title">
+  <div class="item-share-heading"><h2 id="item-share-title">Share service</h2><button type="button" id="item-share-close" aria-label="Close share">×</button></div>
+  <p id="item-share-description"></p><p class="item-share-price" id="item-share-price"></p>
+  <label for="item-share-text">Share message</label><textarea rows="5" id="item-share-text" readonly></textarea>
+  <div class="item-share-actions"><button type="button" id="item-share-copy">Copy message</button><a id="item-share-whatsapp" target="_blank" rel="noopener noreferrer">Share on WhatsApp</a><button type="button" id="item-share-native" hidden>More sharing options</button></div>
+  <p id="item-share-status" role="status" aria-live="polite"></p>
+</dialog>
 </body>
 </html>

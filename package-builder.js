@@ -72,7 +72,18 @@
     }
     return result;
   }
-  const shared={catalog,summarize,makeRequest,whatsAppUrl,pricingMap,pricingCollection,parsePrice,money};
+  function itemShareDetails(id,prices) {
+    const record=itemById.get(id);if(!record)return null;
+    const [,title,,description,print]=record;
+    const line=summarize(new Map([[id,print?null:1]]),prices).lines[0];
+    const amount=line.amount;
+    const price=amount===null?'Quote needed':money(amount);
+    const url='https://erthdot.com/package-items/'+id+'.html';
+    const details=description||'Request a tailored quote from Erthdot.';
+    const text=[title,details,amount===null?'Price: Quote needed':'Current listed price: '+price+' (confirm scope and price when requesting a quote).','Select this item and request your quote:'].join('\n');
+    return {id,title,details,price,url,text};
+  }
+  const shared={catalog,summarize,makeRequest,whatsAppUrl,pricingMap,pricingCollection,parsePrice,money,itemShareDetails};
   if(typeof module==='object'&&module.exports){module.exports=shared;return;}
   window.erthdotPricing=shared;
   if(!document.getElementById('catalog'))return;
@@ -81,6 +92,40 @@
   const prep=byId('prepare'), share=byId('share'), request=byId('request'), feedback=byId('feedback');
   const notes=byId('notes'), mobile=byId('mobile-package');
   const marks=new Map(), wa=byId('send-whatsapp');
+  const groupNodes=new Map(), filters=new Map(), itemControls=new Map();
+  const itemDialog=byId('item-share-dialog'), itemShareText=byId('item-share-text'), itemShareStatus=byId('item-share-status');
+  let sharedItem=null, activeFilter='all';
+  function applyFilter(key,{scroll=false}={}){
+    if(key!=='all'&&!groupNodes.has(key))return;
+    activeFilter=key;
+    for(const [id,group] of groupNodes){group.hidden=key!=='all'&&id!==key;if(!group.hidden)group.open=true;}
+    for(const [id,filter] of filters)filter.setAttribute('aria-pressed',String(id===key));
+    if(scroll&&key!=='all'){const group=groupNodes.get(key);group?.scrollIntoView({block:'start',behavior:'smooth'});}
+  }
+  function refreshItemShare(){
+    const info=itemShareDetails(sharedItem,prices);if(!info)return null;
+    byId('item-share-title').textContent=info.title;byId('item-share-description').textContent=info.details;
+    byId('item-share-price').textContent=info.price;itemShareText.value=info.text+'\n'+info.url;
+    byId('item-share-whatsapp').href='https://wa.me/?text='+encodeURIComponent(itemShareText.value);
+    return info;
+  }
+  function openItemShare(id){
+    sharedItem=id;itemShareStatus.textContent='';refreshItemShare();itemDialog.showModal();
+  }
+  byId('item-share-close').addEventListener('click',()=>itemDialog.close());
+  itemDialog.addEventListener('close',()=>{sharedItem=null;});
+  byId('item-share-copy').addEventListener('click',async()=>{
+    refreshItemShare();
+    try{await navigator.clipboard.writeText(itemShareText.value);itemShareStatus.textContent='Copied. Nothing was sent.';}
+    catch{itemShareText.focus();itemShareText.select();itemShareStatus.textContent='Text selected. Copy it to share.';}
+  });
+  const nativeShare=byId('item-share-native');
+  nativeShare.hidden=typeof navigator.share!=='function';
+  nativeShare.addEventListener('click',async()=>{
+    const info=refreshItemShare();if(!info)return;
+    try{await navigator.share({title:info.title+' | Erthdot',text:info.text,url:info.url});}
+    catch(e){if(e.name!=='AbortError')itemShareStatus.textContent='Use Copy or WhatsApp to share instead.';}
+  });
   let prices=new Map();prices.unavailable=true;
   function showRequest(result) {
     request.value=makeRequest(result,notes.value);wa.href=whatsAppUrl(request.value);feedback.textContent='';
@@ -95,7 +140,7 @@
       const item=itemById.get(id), amount=prices.unavailable||item[4]?null:prices.has(id)?prices.get(id):item[2];
       mark.textContent=amount===null?'Quote needed':money(amount);
     }
-    render();
+    render();if(itemDialog.open&&sharedItem)refreshItemShare();
   }
   function render() {
     const result=summarize(selected,prices);
@@ -117,15 +162,16 @@
   function make(tag,cls,text) {
     const x=document.createElement(tag); if(cls)x.className=cls; if(text)x.textContent=text; return x;
   }
+  const allFilter=make('button','category-link','All');allFilter.type='button';allFilter.setAttribute('aria-controls','catalog');allFilter.addEventListener('click',()=>applyFilter('all'));filters.set('all',allFilter);byId('category-links').append(allFilter);
   catalog.forEach(([title,records],groupIndex)=>{
     const group=make('details','group'), header=make('summary',null,title);
     const count=make('span',null,records.length+' items'), rows=make('div','rows');
-    group.id='category-'+(groupIndex+1); group.open=groupIndex===0; header.append(count);
+    group.id='category-'+(groupIndex+1);group.open=true;header.append(count);groupNodes.set(group.id,group);
     const shortcut=make('button','category-link',title);
     shortcut.type='button';
     shortcut.setAttribute('aria-controls',group.id);
-    shortcut.addEventListener('click',()=>{group.open=true;header.focus({preventScroll:true});group.scrollIntoView({block:'start'});});
-    byId('category-links').append(shortcut);
+    shortcut.addEventListener('click',()=>applyFilter(group.id));
+    filters.set(group.id,shortcut);byId('category-links').append(shortcut);
     function setCount() {
       const n=records.filter(([id])=>selected.has(id)).length;
       count.textContent=n ? n+' selected' : records.length+' items';
@@ -136,7 +182,10 @@
       description.append(make('strong',null,title)); if(desc)description.append(make('small',null,desc));
       const mark=make('span','row-price',print?'Quote needed':'Checking...');
       marks.set(id,mark);label.append(check,description,mark);
-      row.append(label);
+      const mainRow=make('div','item-row-main'), itemShareButton=make('button','item-share-button');
+      itemShareButton.type='button';itemShareButton.setAttribute('aria-label','Share '+title);itemShareButton.title='Share '+title;
+      itemShareButton.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+      itemShareButton.addEventListener('click',()=>openItemShare(id));mainRow.append(label,itemShareButton);row.append(mainRow);
       const qty=make('input');qty.type='number'; qty.min='1';qty.max='100000';qty.step='1';qty.inputMode='numeric';qty.placeholder='If known';
       let qtyRow;
       if (print) {
@@ -148,6 +197,7 @@
         if(check.checked)selected.set(id,print?validQty(qty.valueAsNumber):1);else selected.delete(id);
         row.classList.toggle('selected',check.checked); if(qtyRow)qtyRow.hidden=!check.checked;setCount();render();
       });
+      itemControls.set(id,{check,groupId:group.id,row});
       rows.append(row);
     }
     group.append(header,rows);byId('catalog').append(group);
@@ -158,6 +208,15 @@
     try {await navigator.clipboard.writeText(request.value);feedback.textContent='Copied. Nothing was sent.';}
     catch {request.focus();request.select();feedback.textContent='Text selected. Copy it to use later.';}
   });
-  render();
-  loadPrices();
+  function chooseHashCategory(){
+    const id=location.hash.slice(1);
+    if(groupNodes.has(id))applyFilter(id,{scroll:true});
+  }
+  applyFilter('all');
+  const incoming=new URLSearchParams(location.search).get('item');
+  if(incoming&&itemControls.has(incoming)){
+    const item=itemControls.get(incoming);applyFilter(item.groupId);item.check.checked=true;item.check.dispatchEvent(new Event('change'));
+  }else chooseHashCategory();
+  window.addEventListener('hashchange',chooseHashCategory);
+  render();loadPrices();
 })();
