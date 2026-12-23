@@ -12,7 +12,8 @@
     "run_worker_first": [
       "/api/careanne",
       "/api/private-previews/*",
-      "/api/push/*"
+      "/api/push/*",
+      "/api/visitor-metrics"
     ]
   },
   "compatibility_flags": [

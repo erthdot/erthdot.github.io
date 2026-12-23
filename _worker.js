@@ -1,3 +1,4 @@
+import {handleVisitorMetrics} from './server/visitor-metrics-worker.mjs';
 import {route as pushRoute,PushState} from './server/push-worker.mjs';
 export {PushState};
 import {handle as privatePreview} from "./server/private-preview-worker.mjs";
@@ -7,6 +8,9 @@ export {ProjectBoard};
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/visitor-metrics") {
+      return handleVisitorMetrics(request,env);
+    }
     if (url.pathname.startsWith("/api/push/")) {
       return pushRoute(request,env);
     }
