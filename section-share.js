@@ -34,10 +34,10 @@ function fitLines(ctx,value,width,limit){
 
 const POSTER_FORMATS={square:{width:1080,height:1080,label:'Square · 1:1'},portrait:{width:1080,height:1350,label:'Portrait · 4:5'}};
 const POSTER_PALETTES={
- logos:{label:'Logo design',background:'#EF761B',foreground:'#172019'},
- brandkits:{label:'Company branding',background:'#DED8C8',foreground:'#20241D'},
- social:{label:'Social media',background:'#0C2426',foreground:'#FFFFFF'},
- websites:{label:'Website design',background:'#DCEFE9',foreground:'#102C22'},
+ logos:{label:'Logo design',background:'#EF761B',foreground:'#0f0800',imageLeft:false},
+ brandkits:{label:'Company branding',background:'#f4f1ea',foreground:'#141410',imageLeft:true},
+ social:{label:'Social media',background:'#0c2426',foreground:'#ffffff',imageLeft:false},
+ websites:{label:'Website design',background:'#dcefe9',foreground:'#0f2b22',imageLeft:true},
  gallery:{label:'Portfolio',background:'#DCEFE9',foreground:'#102C22'},
  resources:{label:'Free resources',background:'#DCEFE9',foreground:'#102C22'},
  services:{label:'Design services',background:'#DCEFE9',foreground:'#102C22'}
@@ -57,35 +57,47 @@ function renderPoster(ctx,data,format,img,stamp,family='Montserrat'){
  ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
  if(stamp){contain(stamp,M,46,64,64);ctx.fillStyle=ink;font(37,700);ctx.fillText('ERTHDOT',M+80,93);}
  else {ctx.fillStyle=ink;font(37,700);ctx.fillText('ERTHDOT',M,93);}
- ctx.fillStyle=muted;font(25,400);ctx.textAlign='right';ctx.fillText('Lusaka, Zambia',W-M,93);ctx.textAlign='left';
+
  // Feature panel follows the original category colour and supplied portfolio artwork.
- const top=142,panelH=portrait?590:454,panelW=inner,hasImg=!!img,imgSize=hasImg?(portrait?468:408):0;
+ const top=142,hasImg=!!img,panelH=hasImg?(portrait?700:508):(portrait?490:374),panelW=inner;
+ const imageH=hasImg?(portrait?472:300):0,imageBottom=top+imageH;
+ const tx=M+36,price=clean(data.price,100),amount=price.match(/^(K[\d,]+\+?)(?:\s+(.*))?$/i);
+ const titleW=price?panelW-398:panelW-72;
  rounded(M,top,panelW,panelH,26);ctx.fillStyle=p.background;ctx.fill();
- const tx=M+36,tw=hasImg?panelW-imgSize-86:panelW-72;
  if(hasImg){
-  const ix=M+panelW-imgSize-24,iy=top+(panelH-imgSize)/2;
-  ctx.save();rounded(ix,iy,imgSize,imgSize,18);ctx.clip();
-  ctx.fillStyle=paper;ctx.fillRect(ix,iy,imgSize,imgSize);contain(img,ix,iy,imgSize,imgSize);ctx.restore();
+  // Use the website's MOBILE card composition: full-width artwork above the
+  // title/price, with its bottom fading directly into the category colour.
+  const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+  const scale=Math.max(panelW/iw,imageH/ih),sw=panelW/scale,sh=imageH/scale;
+  const focal=data.category==='social'?.25:.50;
+  const sy=Math.min(ih-sh,Math.max(0,(ih-sh)*focal));
+  ctx.save();rounded(M,top,panelW,panelH,26);ctx.clip();
+  ctx.drawImage(img,(iw-sw)/2,sy,sw,sh,M,top,panelW,imageH);
+  const fade=ctx.createLinearGradient(M,imageBottom-imageH*.28,M,imageBottom);
+  fade.addColorStop(0,p.background+'00');fade.addColorStop(1,p.background);
+  ctx.fillStyle=fade;ctx.fillRect(M,imageBottom-imageH*.28,panelW,imageH*.28);
+  ctx.restore();
  }
- const label=p.label.toUpperCase();
- font(23,700);ctx.fillStyle=p.foreground;ctx.fillText(label,tx,top+53);
- const price=clean(data.price,100),amount=price.match(/^(K[\d,]+\+?)(?:\s+(.*))?$/i);
- const titleY=top+128;let titleSize=portrait?65:60,wrapped;
- for(;titleSize>=43;titleSize-=2){font(titleSize,700);wrapped=lines(ctx,data.title,tw);if(wrapped.length<=3&&clean(data.title).split(' ').every(word=>ctx.measureText(word).width<=tw))break;}
- const titleLeading=Math.round(titleSize*1.105);
- text(data.title,tx,titleY,tw,titleSize,700,titleLeading,3,p.foreground);
- const titleBottom=titleY+(Math.min(3,wrapped.length)-1)*titleLeading;
- const priceY=Math.max(titleBottom+73,top+panelH-82);
+ const label=p.label.toUpperCase(),labelY=imageBottom+40;
+ font(23,700);ctx.fillStyle=p.foreground;ctx.fillText(label,tx,labelY);
+ const titleY=imageBottom+104;let titleSize=portrait?64:59,wrapped;
+ for(;titleSize>=42;titleSize-=2){font(titleSize,700);wrapped=lines(ctx,data.title,titleW);if(wrapped.length<=2&&clean(data.title).split(' ').every(word=>ctx.measureText(word).width<=titleW))break;}
+ const titleLeading=Math.round(titleSize*1.10);
+ text(data.title,tx,titleY,titleW,titleSize,700,titleLeading,2,p.foreground);
  if(price){
-  if(amount){font(56,700);if(ctx.measureText(amount[1]).width>tw)font(44,700);ctx.fillStyle=p.foreground;ctx.fillText(amount[1],tx,Math.min(priceY,top+panelH-62));if(amount[2])text(amount[2],tx,Math.min(priceY+37,top+panelH-22),tw,25,400,30,1,p.foreground);}
-  else text(price==='Enquire'?'Request a quote':price,tx,Math.min(priceY,top+panelH-48),tw,34,700,39,1,p.foreground);
+  const px=M+panelW-36,priceW=302,priceY=imageBottom+106;
+  ctx.textAlign='right';ctx.fillStyle=p.foreground;
+  if(amount){font(50,700);if(ctx.measureText(amount[1]).width>priceW)font(43,700);ctx.fillText(amount[1],px,priceY);
+    if(amount[2])text(amount[2],px,priceY+36,priceW,25,400,31,2,p.foreground);}
+  else text(price==='Enquire'?'Request a quote':price,px,priceY,priceW,31,700,39,2,p.foreground);
+  ctx.textAlign='left';
  }
  // Give the inclusions explicit visual breathing room; the unabridged caption
  // contains every package detail if a long list cannot fit the poster cleanly.
- const footerTop=H-112,bodyTop=top+panelH+62,bodyEnd=footerTop-46;
+ const footerTop=H-112,bodyTop=top+panelH+49,bodyEnd=footerTop-28;
  const bullets=(data.bullets||[]).filter(Boolean),bodyLabel=bullets.length||data.price?'WHAT’S INCLUDED':'ABOUT THIS SERVICE';
  font(25,700);ctx.fillStyle=green;ctx.fillText(bodyLabel,M,bodyTop);
- const start=bodyTop+53;
+ const start=bodyTop+48;
  if(bullets.length){
   const single=bullets.length<=(portrait?4:3),cols=single?1:2,gap=48,cw=(inner-gap*(cols-1))/cols;
   const bodySize=single?(portrait?37:34):(portrait?32:29),leading=single?(portrait?49:43):(portrait?41:37);
