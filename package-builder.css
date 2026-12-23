@@ -40,3 +40,24 @@ button{min-height:2.7rem;padding:.55rem .8rem;border:1px solid var(--green);back
  .mobile-package a:focus-visible{outline-color:white}
 }
 .wh-link{display:block;text-decoration:none;border-radius:.55rem;padding:.65rem;text-align:center;font-weight:750;margin:.4rem 0} #pricing-status:empty{display:none}
+
+/* Category filters and discreet per-item sharing. */
+.category-link[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.item-row-main{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;align-items:center}
+.item-row-main .pick{min-width:0}
+.item-share-button{display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;margin:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--green)}
+.item-share-button:hover{background:var(--wash);border-color:var(--green)}
+#item-share-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(520px,calc(100% - 28px));max-height:calc(100% - 28px);border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--cream);color:var(--ink);box-shadow:0 12px 40px #0004;overflow:auto;font-family:var(--erthdot-body-font,Montserrat,Arial,sans-serif)}
+#item-share-dialog::backdrop{background:#0008}
+.item-share-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.item-share-heading h2{margin:0;font-size:1.25rem;line-height:1.3}
+#item-share-close{display:grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;margin:0;border-color:var(--line);font-size:1.35rem;flex-shrink:0}
+#item-share-description{margin:10px 0;color:var(--muted);font-size:.9375rem}
+.item-share-price{color:var(--green);font-weight:750;font-size:1.125rem;margin:8px 0 14px}
+#item-share-dialog label{display:block;font-size:.875rem;margin-bottom:5px}
+#item-share-text{font-size:1rem;resize:vertical}
+.item-share-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.item-share-actions button,.item-share-actions a{display:inline-flex;align-items:center;justify-content:center;flex:1 1 auto;min-height:2.7rem;box-sizing:border-box;padding:.55rem .8rem;margin:0;font:inherit;font-weight:700;text-align:center;text-decoration:none;border-radius:.5rem;border:1px solid var(--green);color:var(--green);background:#fff}
+.item-share-actions a{background:var(--green);color:white}
+#item-share-status{font-size:.875rem;color:var(--muted);margin:10px 0 0}
+@media(max-width:600px){.item-row-main{gap:4px}.item-share-actions{display:grid;grid-template-columns:1fr}.item-share-actions a,.item-share-actions button{width:100%}}
