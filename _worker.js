@@ -1,15 +1,13 @@
-// ═══════════════════════════════════════════════════════════
-// Erthdot site Worker
-// Serves the static site as-is, EXCEPT for one dynamic route:
-// /client-manifest.json?id=XXXX — returns a Web App Manifest
-// scoped to a single client project, so that when that client
-// taps "Add to Home Screen" / installs the app, the shortcut on
-// their phone opens their project directly (no ID entry screen).
-// ═══════════════════════════════════════════════════════════
+import {ProjectBoard} from "./board.js";
+export {ProjectBoard};
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/careanne") {
+      if (request.method !== "POST" || request.headers.get("Origin") !== url.origin || request.headers.get("Content-Type") !== "application/json") return new Response(null,{status:403});
+      return env.BOARD.get(env.BOARD.idFromName("careanne")).fetch(request);
+    }
 
     if (url.pathname === "/client-manifest.json") {
       return handleClientManifest(url);

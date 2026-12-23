@@ -16,3 +16,16 @@ self.addEventListener("fetch", (event) => {
     fetch(event.request).catch(() => caches.match(event.request))
   );
 });
+
+// A wake-up contains no client information. Details stay in the private board.
+self.addEventListener('push',event=>{
+  event.waitUntil(self.registration.showNotification('Erthdot · CareAnne',{
+    body:'Your shared checklist changed. Tap to view the latest activity.',
+    icon:'/apple-touch-icon.png',data:{project:'careanne'}
+  }))
+})
+self.addEventListener('notificationclick',event=>{
+  if(event.notification.data?.project!=='careanne')return
+  event.notification.close()
+  event.waitUntil(self.clients.openWindow('/careanne#activity'))
+})

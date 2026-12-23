@@ -12,5 +12,21 @@
   },
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "BOARD",
+        "class_name": "ProjectBoard"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "project-v1",
+      "new_sqlite_classes": [
+        "ProjectBoard"
+      ]
+    }
   ]
 }

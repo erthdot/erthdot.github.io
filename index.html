@@ -818,6 +818,7 @@ footer{background:var(--off-black);border-top:1px solid var(--border);padding:60
    "Root Sisters" and "root-sisters" all match). Add a new tool = add one line.
    Keep this block identical in index.html and client-preview.html. */
 var ERTHDOT_TOOLS = {
+  'CAREANNE': '/careanne',
   'ROOTSISTERS': 'colorways.html',
   'PVEKZ6W': 'colorways.html'   /* private link: client-preview.html?id=PV-EKZ6W */
 };
@@ -1822,7 +1823,7 @@ function toggleTheme(){
           <p style="font-size:14px;color:var(--text-muted);margin-bottom:26px;">Enter the code from your booking confirmation, or the phone number you used to book.</p>
           <div class="form-group">
             <label class="form-label">Project Code</label>
-            <input type="text" class="form-input" placeholder="e.g. ERT-2604-007" id="projectCodeInput">
+            <input type="text" class="form-input" placeholder="e.g. ERT-2604-007" id="projectCodeInput" onkeydown="if(event.key==='Enter') lookupProject()">
           </div>
           <button class="btn-primary" style="width:100%;margin-bottom:14px;" onclick="lookupProject()">View My Project &rarr;</button>
           <div style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:14px;">&mdash; or &mdash;</div>
