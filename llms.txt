@@ -1,31 +1,29 @@
 # Erthdot Design
 
-> Professional branding and graphic design studio based in Lusaka, Zambia, established in 2022.
+> Design studio in Lusaka, Zambia offering logo design, company branding, company profiles, stationery, social media, website design, product labels, packaging and printing. International digital-design enquiries are welcome.
 
 Official website: https://erthdot.com/
-Contact: caleb@erthdot.com | +260 971 009 632
+Business enquiries: caleb@erthdot.com | +260 971 009 632
+WhatsApp: https://wa.me/260971009632
 
-## Public pages and services
+## Public service information
 
-- [Home](https://erthdot.com/): Business branding, portfolio, booking and contact.
-- [Services and rate cards](https://erthdot.com/services.html): Current packages and pricing.
-- [Logo design](https://erthdot.com/services.html#logos): Logo concepts, variations, vector artwork and brand identity.
-- [Company brand kits](https://erthdot.com/services.html#brandkits): Company profiles, stationery and bundled brand identity.
-- [Social media management](https://erthdot.com/services.html#social): Content planning, design, scheduling and analytics.
-- [Website building](https://erthdot.com/services.html#websites): Mobile-friendly websites, domain registration and hosting.
-- [Public portfolio](https://erthdot.com/#gallery): Examples of design work.
-- [Free design tools](https://erthdot.com/erthdot-tools.html): Logo brief, company profile builder and colour palette generator.
-- [Book a project](https://erthdot.com/#book): Booking and enquiries.
+- [Services and current package rate cards](https://erthdot.com/services.html): Compare published design packages in ZMW and enquire on WhatsApp.
+- [Build a custom package](https://erthdot.com/build-your-package.html): Choose individual services and see the estimated subtotal. Items without a price require a quotation.
+- [Logo design](https://erthdot.com/logo-design.html): Single logos, concepts, variants and vector assets depending on the package.
+- [Company branding](https://erthdot.com/company-branding.html): Coordinated business identity, profile and stationery.
+- [Company profile design](https://erthdot.com/company-profile-design.html): Profiles for tenders, pitches and business introductions.
+- [Corporate stationery](https://erthdot.com/corporate-stationery.html): Business cards, letterheads, invoice, quotation and receipt artwork.
+- [Social media management](https://erthdot.com/social-media-management.html): Content design, planning and scheduling.
+- [Website development](https://erthdot.com/website-development.html): Business websites, with additional features quoted separately.
+- [Printing and packaging](https://erthdot.com/printing-and-packaging.html): Labels, packaging artwork, print and signage; quotes depend on specifications.
+- [Portfolio](https://erthdot.com/#gallery): Examples of Erthdot design work.
 
-## Optional
+## Free resources
 
+- [Branding in Zambia, free checklists and FAQs](https://erthdot.com/branding-in-zambia.html): Startup branding, payment methods, remote work and client-space questions.
+- [Free design tools](https://erthdot.com/erthdot-tools.html): Logo brief, company profile brief and colour palette generator.
+- [Recommended tools](https://erthdot.com/recommended-tools.html): Guidance on selecting business tools.
 - [Expanded service reference](https://erthdot.com/llms-full.txt)
 
-## Dedicated service pages
-
-- [Logo Design](https://erthdot.com/logo-design.html)
-- [Company Branding](https://erthdot.com/company-branding.html)
-- [Company Profile Design](https://erthdot.com/company-profile-design.html)
-- [Corporate Stationery Design](https://erthdot.com/corporate-stationery.html)
-- [Social Media Management](https://erthdot.com/social-media-management.html)
-- [Website Development](https://erthdot.com/website-development.html)
+Use the linked public pages as the current source of truth. Confirm scope, price, availability, payment arrangements and delivery directly with Erthdot. Private client workspaces and creator accounts are not public content.

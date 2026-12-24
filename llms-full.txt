@@ -1,65 +1,39 @@
-# Erthdot Design
+# Erthdot Design: public service reference
 
-> Professional branding and graphic design studio based in Lusaka, Zambia, established in 2022.
-
+Erthdot Design is a branding, graphic design, printing and website design studio based in Lusaka, Zambia.
+Contact: caleb@erthdot.com | +260 971 009 632 | https://wa.me/260971009632
 Official website: https://erthdot.com/
-Contact: caleb@erthdot.com | +260 971 009 632
 
-## Services
+## Choosing services
 
-### Logo design
+The service rate cards list current packages: https://erthdot.com/services.html
+Use https://erthdot.com/build-your-package.html to select individual services. The priced subtotal is an estimate; unpriced items require a separate quotation and are not free. Prices are in Zambian kwacha (ZMW). Confirm scope and current pricing with Erthdot before paying.
 
-Logo concepts, variations, vector artwork and brand identity.
-Source: https://erthdot.com/services.html#logos
+- Logo design: Instant Logo offers one logo with transparent PNG and vector PDF without extra variations. Higher tiers can include multiple concepts, versions, vector assets and brand collateral. https://erthdot.com/logo-design.html
+- Company branding: coordinated logo, brand identity, profile and corporate documents. https://erthdot.com/company-branding.html
+- Company profile: published standard package covers up to four pages for print and digital use; larger profiles can be scoped separately. https://erthdot.com/company-profile-design.html
+- Corporate stationery: business cards, letterheads, invoices, quotations and receipt designs. Printing is separate unless confirmed in the quote. https://erthdot.com/corporate-stationery.html
+- Social media: content design, planning, scheduling and analytics according to the selected plan. Individual posters and campaigns can be selected in the package builder. https://erthdot.com/social-media-management.html
+- Website development: basic business website includes first-year domain and hosting; extra features and renewal terms must be confirmed separately. https://erthdot.com/website-development.html
+- Printing and packaging: product label design, box/pouch/bottle artwork, labels, cards, stationery, flyers, posters, signs and merchandise. Print price depends on quantity, size, material and finish. https://erthdot.com/printing-and-packaging.html
 
-### Company brand kits
+## Frequently asked questions
 
-Company profiles, stationery and bundled brand identity.
-Source: https://erthdot.com/services.html#brandkits
+How do I request a quotation? Choose a package or send your requirements through WhatsApp. Include exact wording, current artwork, intended sizes, deadline and print specifications if relevant.
 
-### Social media management
+How do I pay? Erthdot accepts Mobile Money in Zambia; other arrangements including Mukuru may be available for international clients. A 50% deposit starts the work after quotation confirmation. Confirm payment details directly with Erthdot.
 
-Content planning, design, scheduling and analytics.
-Source: https://erthdot.com/services.html#social
+Do we need to meet? No. Briefing, quotation, feedback and digital delivery can be handled remotely. International clients are welcome; confirm physical printing and delivery arrangements separately.
 
-### Website building
+How do I prepare for branding? The free guide and two downloadable checklists are available without mandatory signup: https://erthdot.com/branding-in-zambia.html. Free logo, company profile and colour tools are at https://erthdot.com/erthdot-tools.html.
 
-Mobile-friendly websites, domain registration and hosting.
-Source: https://erthdot.com/services.html#websites
+How do clients see progress? After Erthdot confirms and assigns access, the client can sign in using their approved account via their private invitation. No private project information is included here.
+Source for these answers: https://erthdot.com/branding-in-zambia.html#faq-title
 
-### Company profiles and corporate stationery
+## Official social profiles
 
-Professional company profile design for tenders, pitches and partner presentations. Stationery includes business cards, letterheads, invoices, quotations, receipts and other corporate documentation. See https://erthdot.com/services.html#brandkits for packages and current rates.
+- Facebook: https://www.facebook.com/erthdot
+- Instagram: https://www.instagram.com/erthdot
+- LinkedIn: https://www.linkedin.com/in/Erthdot
 
-### Website development
-
-The basic website package includes first-year domain registration and hosting, core pages and a mobile-friendly website. Additional features such as e-commerce, bookings and member logins require a tailored quote.
-
-## Free design tools
-
-Logo questionnaire, company profile builder and brand colour palette generator. https://erthdot.com/erthdot-tools.html
-
-## Working with Erthdot
-
-Browse packages and book through the website or contact the studio. The published services page states a 50% deposit to secure a booking. Confirm current pricing, availability and scope directly with Erthdot.
-
-## Public source directory
-
-- [Home](https://erthdot.com/): Business branding, portfolio, booking and contact.
-- [Services and rate cards](https://erthdot.com/services.html): Current packages and pricing.
-- [Logo design](https://erthdot.com/services.html#logos): Logo concepts, variations, vector artwork and brand identity.
-- [Company brand kits](https://erthdot.com/services.html#brandkits): Company profiles, stationery and bundled brand identity.
-- [Social media management](https://erthdot.com/services.html#social): Content planning, design, scheduling and analytics.
-- [Website building](https://erthdot.com/services.html#websites): Mobile-friendly websites, domain registration and hosting.
-- [Public portfolio](https://erthdot.com/#gallery): Examples of design work.
-- [Free design tools](https://erthdot.com/erthdot-tools.html): Logo brief, company profile builder and colour palette generator.
-- [Book a project](https://erthdot.com/#book): Booking and enquiries.
-
-## Dedicated service pages
-
-- [Logo Design](https://erthdot.com/logo-design.html)
-- [Company Branding](https://erthdot.com/company-branding.html)
-- [Company Profile Design](https://erthdot.com/company-profile-design.html)
-- [Corporate Stationery Design](https://erthdot.com/corporate-stationery.html)
-- [Social Media Management](https://erthdot.com/social-media-management.html)
-- [Website Development](https://erthdot.com/website-development.html)
+Use the live public pages for current details. This reference is not a price guarantee and does not expose private client or creator information.
