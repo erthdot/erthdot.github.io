@@ -1,3 +1,5 @@
+# Public site is crawlable, including Googlebot, Bingbot and OAI-SearchBot.
+# Private account pages use noindex and authentication; robots.txt is not access control.
 User-agent: *
 Allow: /
 
