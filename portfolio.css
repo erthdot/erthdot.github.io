@@ -1,0 +1,36 @@
+#gallery{position:relative;isolation:isolate;padding:clamp(52px,8vw,104px) clamp(20px,5vw,72px);background:#121917;color:#f7faf8}
+#gallery::before{content:"";position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center;opacity:.08;pointer-events:none}
+#gallery .work-intro{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:32px}
+#gallery .work-intro h2{font-family:var(--erthdot-body-font);font-size:clamp(30px,4.6vw,62px);line-height:1.08;letter-spacing:-.055em;margin:0;color:#fff}
+#gallery .work-intro p{color:#d1dad3;line-height:1.65;margin:0;max-width:37ch}
+#gallery .work-label{font-size:.9rem;font-weight:700;color:#a9ddb4;margin:0 0 13px}
+#gallery .work-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(22px,3vw,44px) clamp(16px,2.5vw,30px)}
+#gallery .work-card{display:block;text-align:left;grid-column:span 6;background:transparent;border:0;color:#f7faf8;padding:0;min-width:0;cursor:pointer;font:inherit}
+#gallery .work-card:nth-child(4n+1){grid-column:span 7}#gallery .work-card:nth-child(4n+2){grid-column:span 5}
+#gallery .work-card:nth-child(4n+3){grid-column:span 5}#gallery .work-card:nth-child(4n+4){grid-column:span 7}
+#gallery .work-cover{display:grid;place-items:center;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#202b27;position:relative}
+#gallery .work-cover img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.65,.3,1)}
+#gallery .work-card:hover img{transform:scale(1.035)}
+#gallery .work-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 1px 0}
+#gallery .work-caption strong{font-size:clamp(18px,2vw,25px);font-weight:700;line-height:1.25;display:block}
+#gallery .work-caption small{color:#c8d2cc;font-size:.9rem;line-height:1.5;display:block;margin-top:4px}
+#gallery .work-arrow{font-size:24px;color:#a9ddb4;flex:none}
+#gallery .work-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:36px}
+#gallery .work-more,#gallery .work-cta,#portfolioStory button,#portfolioStory .work-cta{font:inherit;border:1px solid #a3b7a580;background:transparent;border-radius:9px;color:#f7faf8;padding:12px 18px;cursor:pointer;text-decoration:none}
+#gallery .work-cta,#portfolioStory .work-cta{background:#a9ddb4;color:#132218;font-weight:700;border:0}
+#gallery button:focus-visible,#portfolioStory button:focus-visible,#portfolioStory a:focus-visible{outline:3px solid #adcfae;outline-offset:4px}
+#portfolioStory{margin:auto;width:min(94vw,960px);max-height:94dvh;overflow:auto;background:#151d19;color:#f7faf8;padding:clamp(18px,4vw,40px);border:1px solid #53655b;border-radius:16px}
+#portfolioStory::backdrop{background:#000c}
+#portfolioStory .story-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+#portfolioStory h2{font-family:var(--erthdot-body-font);font-size:clamp(28px,5vw,48px);line-height:1.15;letter-spacing:-.04em;margin:6px 0 12px}
+#portfolioStory p{color:#d3dcd6;max-width:65ch;margin:0 0 25px}
+#portfolioStory .story-category{color:#a9ddb4;font-size:.95rem;font-weight:700}
+#portfolioStory .story-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#portfolioStory .story-images figure{margin:0;background:#202b27;border-radius:12px;overflow:hidden}
+#portfolioStory .story-images img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain}
+#portfolioStory .story-images figure:first-child,#portfolioStory .story-images[data-layout="full"] figure{grid-column:1/-1}
+#portfolioStory .story-images[data-layout="comparison"] figure{grid-column:auto}
+#portfolioStory .story-end{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;margin-top:26px}
+#gallery .work-card[hidden],#gallery .work-more[hidden]{display:none!important}
+@media(max-width:700px){#gallery .work-intro{grid-template-columns:1fr;gap:12px}#gallery .work-grid{grid-template-columns:1fr;gap:30px}#gallery .work-card:nth-child(n){grid-column:1}#gallery .work-cover{aspect-ratio:4/3}#gallery .work-footer{align-items:stretch}#gallery .work-footer>*{text-align:center;flex:1 1 100%}#portfolioStory .story-images{grid-template-columns:1fr}#portfolioStory .story-images[data-layout="comparison"] figure{grid-column:1}}
+@media(prefers-reduced-motion:reduce){#gallery .work-cover img{transition:none!important;transform:none!important}}
