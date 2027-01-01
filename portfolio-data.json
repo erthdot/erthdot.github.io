@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "projects": [
+    {"id":"saola","title":"Saola Logistics","category":"Brand identity","summary":"A consistent identity presented across stationery, packaging and vehicle graphics.","layout":"editorial","featured":true,"images":[{"src":"projects/er-8.avif","alt":"Saola stationery and identity mockups"},{"src":"projects/er-9.avif","alt":"Saola branded cups"},{"src":"projects/er-13.avif","alt":"Saola identity applied to a delivery vehicle"}]},
+    {"id":"sophon","title":"Sophon Security","category":"Brand identity","summary":"A high-contrast visual identity with a bold lime accent, shown on corporate stationery and cards.","layout":"editorial","featured":true,"images":[{"src":"projects/er-3.avif","alt":"Sophon Security brand stationery"},{"src":"projects/er-5.avif","alt":"Sophon Security business card compositions"}]},
+    {"id":"soup-ole","title":"Soup Ole","category":"Product visualization","summary":"A vivid orange product concept brought to life through dramatic motion-inspired imagery.","layout":"full","featured":true,"images":[{"src":"projects/er-2.avif","alt":"Orange canned product suspended in water droplets"},{"src":"projects/er-4.avif","alt":"Orange product brand graphic with splashing water"}]},
+    {"id":"threemen","title":"Threemen Travel & Tours","category":"Campaign design","summary":"Travel campaign artwork using warm photography and a cohesive blue graphic system.","layout":"editorial","featured":true,"images":[{"src":"projects/er-6.avif","alt":"Travel campaign poster with a family"},{"src":"projects/er-12.avif","alt":"Travel campaign poster with a passenger"}]},
+    {"id":"architectural-visual","title":"Architectural visualization","category":"3D visualization","summary":"An exterior scene exploring material, landscape and atmosphere.","layout":"full","featured":false,"images":[{"src":"projects/er-1.avif","alt":"Architectural exterior with landscaped drive and vehicles"}]},
+    {"id":"visual-studies","title":"Visual studies","category":"Creative exploration","summary":"Two expressive portrait compositions exploring form, rhythm and pattern.","layout":"editorial","featured":false,"images":[{"src":"projects/er-7.avif","alt":"Portrait framed by sculptural geometric forms"},{"src":"projects/er-11.avif","alt":"Portrait framed by graphic folded forms"}]}
+  ]
+}
