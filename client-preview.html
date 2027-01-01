@@ -472,8 +472,8 @@ function buildCard(item) {
     card.append(player);
   }else if(url){
     const link=document.createElement('a');
-    link.href=url;link.textContent=item.type==='website'?'Open website preview':'Open attachment';link.target='_blank';link.rel='noopener noreferrer';
-    link.className='item-link-wrap';card.append(link);
+    link.href=url;link.textContent=item.type==='website'?'Open interactive website':'Open attachment';link.target='_blank';link.rel='noopener noreferrer';
+    link.className='item-link-wrap';card.append(link);if(item.type==='website'){const note=document.createElement('p');note.textContent='Opens a separate review website. Its own access protection and sign-in may apply.';note.style.cssText='font-size:14px;line-height:1.45;padding:8px 12px;color:var(--text-muted)';card.append(note);}
   }
   const footer=document.createElement('div');
   footer.className='item-footer';footer.textContent=caption;card.append(footer);

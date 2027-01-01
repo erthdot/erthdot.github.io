@@ -3,11 +3,11 @@ import {createPrivatePreviewClient} from './private-preview-client.mjs';
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n;};
 export function mountPrivatePreviewPanel({container,origin,code,user,owner,readOnly=false,onFeedback}){
  const api=createPrivatePreviewClient({origin,project:code,user});
- let stopped=false,activeUrl=null;
+ let stopped=false,activeUrl=null,disposeSite=null;
  const title=el('h3','Larger private previews'),status=el('p','Connecting to private file storage…'),list=el('div'),viewer=el('div');
  status.setAttribute('role','status');container.replaceChildren(title,status,list,viewer);
  const message=t=>{if(!stopped)status.textContent=t};
- const closeViewer=()=>{viewer.replaceChildren();if(activeUrl){api.release(activeUrl);activeUrl=null}};
+ const closeViewer=()=>{if(disposeSite){disposeSite();disposeSite=null}viewer.replaceChildren();if(activeUrl){api.release(activeUrl);activeUrl=null}};
  const refresh=async()=>{
   try{
    const files=await api.list();if(stopped)return;
@@ -24,8 +24,8 @@ export function mountPrivatePreviewPanel({container,origin,code,user,owner,readO
        const note=el('p','Private review copy · Do not reproduce or redistribute.');
        if(file.mime===SITE_MIME){
         const data=await fetch(url).then(r=>r.blob());if(stopped)return;
-        viewer.append(head,close,note,el('p','Static website review · switch pages below. Scripts, forms and external connections are disabled.'));
-        await renderSitePreview(data,viewer);
+        viewer.append(head,close,note,el('p','Protected website review · navigate included pages with links or the selector. Uploaded scripts, forms and external connections remain disabled. Full-function websites need a separately protected staging address.'));
+        disposeSite=await renderSitePreview(data,viewer,{watermark:'Private review copy · '+(user.email||'Authorized viewer')});
         viewer.scrollIntoView({block:'nearest',behavior:'smooth'});return;
        }
        let media;
@@ -51,10 +51,10 @@ export function mountPrivatePreviewPanel({container,origin,code,user,owner,readO
   container.insertBefore(form,list);
   const siteForm=el('form'),siteTitleLabel=el('label','Website preview title'),siteTitle=el('input');siteTitle.required=true;siteTitle.maxLength=120;siteTitleLabel.append(siteTitle);
   const siteFolderLabel=el('label','Choose exported website folder (HTML, CSS, images and fonts, up to 8 MiB)'),folder=el('input');folder.type='file';folder.multiple=true;folder.setAttribute('webkitdirectory','');folder.required=true;siteFolderLabel.append(folder);
-  const confirmLabel=el('label'),confirmSite=el('input');confirmSite.type='checkbox';confirmSite.required=true;confirmSite.style.width='auto';confirmLabel.append(confirmSite,document.createTextNode(' This is a prepared client review copy. Interactive scripts, external assets and forms will be disabled.'));
+  const confirmLabel=el('label'),confirmSite=el('input');confirmSite.type='checkbox';confirmSite.required=true;confirmSite.style.width='auto';confirmLabel.append(confirmSite,document.createTextNode(' This is a prepared client review copy. Internal page links work; uploaded scripts, external assets and forms will be disabled. For full JavaScript features, link an independently protected staging website.'));
   const siteSubmit=el('button','Package and upload website preview');siteSubmit.type='submit';
   siteForm.append(siteTitleLabel,siteFolderLabel,confirmLabel,siteSubmit);
-  siteForm.onsubmit=async e=>{e.preventDefault();siteSubmit.disabled=true;try{message('Building private static website preview…');const blob=await packageSite([...folder.files]);if(stopped)return;await api.upload(blob,siteTitle.value,confirmSite.checked);siteForm.reset();await refresh()}catch(e){message(e.message)}finally{siteSubmit.disabled=false}};
+  siteForm.onsubmit=async e=>{e.preventDefault();siteSubmit.disabled=true;try{message('Building protected click-through website preview…');const blob=await packageSite([...folder.files]);if(stopped)return;await api.upload(blob,siteTitle.value,confirmSite.checked);siteForm.reset();await refresh()}catch(e){message(e.message)}finally{siteSubmit.disabled=false}};
   container.insertBefore(siteForm,list);
  }
  const reload=el('button','Refresh previews');reload.type='button';reload.onclick=refresh;container.insertBefore(reload,list);
