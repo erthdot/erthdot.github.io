@@ -736,7 +736,7 @@
             <option value="image">🖼 Image (URL)</option>
             <option value="video">▶ Video (URL)</option>
             <option value="link">🔗 Link</option>
-            <option value="website">🌐 Embedded Website</option>
+            <option value="website">🌐 Interactive website (protected link)</option>
           </select>
         </div>
         <div class="form-group" style="margin-bottom:0;">
@@ -746,7 +746,7 @@
       </div>
       <div class="form-group" style="margin-bottom:10px;">
         <label class="form-label" id="addItemUrlLabel">URL</label>
-        <input type="url" class="form-input" id="addItemUrl" placeholder="https://...">
+        <input type="url" class="form-input" id="addItemUrl" placeholder="https://..."><p id="addWebsiteHint" hidden style="font-size:14px;line-height:1.5;margin-top:8px;color:var(--text-muted)">Use an independently protected staging website with sample data. It opens in a separate tab and retains its own login. Client Space cannot make an external website private. Never paste a credential, access token or production admin link.</p>
       </div>
       <button class="btn-sm" style="background:var(--border-light); color:var(--text); border:none;" onclick="addPreviewItem()">+ Add to Preview</button>
     </div>
@@ -1332,9 +1332,10 @@ function onAddTypeChange() {
     video:   'https://example.com/video.mp4  (direct video URL)',
     pdf:     'https://example.com/document.pdf  (direct PDF URL)',
     link:    'https://example.com',
-    website: 'https://example.com  (embedded in iframe)'
+    website: 'https://your-protected-preview.example.com'
   };
   input.placeholder = placeholders[type] || 'https://...';
+  document.getElementById('addWebsiteHint').hidden = type !== 'website';
 }
 
 async function addPreviewItem() {
@@ -1342,6 +1343,11 @@ async function addPreviewItem() {
   const caption = document.getElementById('addItemCaption').value.trim();
   const type    = document.getElementById('addItemType').value;
   if (!url) { showToast('⚠', 'URL is required.'); return; }
+  if (type === 'website') {
+    try { const target = new URL(url); if (target.protocol !== 'https:' || target.username || target.password) throw Error('Invalid website link'); }
+    catch { showToast('⚠', 'Enter an absolute HTTPS staging website address without credentials.'); return; }
+    if (!confirm('This website must already have independent access protection. Client Space does not protect its URL. Confirm this is a separate review build with no production secrets, and that the intended client is authorized to view it.')) return;
+  }
 
   if (!_editingPreviewData) return;
   if (!_editingPreviewData.items) _editingPreviewData.items = [];
